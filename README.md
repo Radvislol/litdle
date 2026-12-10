@@ -21,7 +21,7 @@ Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a
 
 ### Features
 - **Daily mode** with a puzzle number, countdown to the next person and yesterday's answer.
-- **Endless mode** with a random person, play as many as you like, and a "give up" option.
+- **Endless mode** that deals from a shuffled deck (crypto RNG): everyone comes up once before anyone repeats, and today's daily answer is never dealt. You can filter by field (Sportas, Muzika, Politika…), skip a person or give up, and it has its own stats.
 - **Share button** that copies an emoji grid without spoilers:
   ```
   Litdle #12 🇱🇹
@@ -32,20 +32,24 @@ Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a
   🟩🟩🟧⬆️🟩🟩
   🟩🟩🟩🟩🟩🟩
   ```
-- **Stats**: wins, average guesses, current and longest streak, guess distribution (kept in `localStorage`).
-- **Diacritic-insensitive search**: `sarunas` finds *Šarūnas*, and aliases work (`Donatas Montvydas` → Donny Montell, `Jonas Mačiulis` → Maironis).
-- Portraits from Wikimedia Commons, falling back to initials when there's no photo.
-- Mobile friendly, keyboard navigable, honours reduced-motion.
+- **Stats** for both modes: wins, average guesses, streaks, guess distribution (kept in `localStorage`).
+- **Diacritic-insensitive search** that highlights the match: `sarunas` finds *Šarūnas*, and aliases work (`Donatas Montvydas` → Donny Montell).
+- **Portraits** stored locally in `img/` (240×300 JPEG crops from Wikimedia Commons), with an author and licence credit for every photo.
+- **Phone layout:** each guess becomes a compact card (portrait and name, then 6 labelled tiles), so there's no sideways scrolling.
+- Confetti on a win, keyboard navigation, and reduced motion respected.
 
 ## Data
 
-77 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata**, not from memory. The **field, roles and clue** are written by hand.
+77 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata and Commons**, not from memory. The **field, roles and clue** are written by hand.
 
 ```
 scripts/people.json     ← edit this: lt.wikipedia title, field, roles, clue (+ optional overrides)
 scripts/build_data.py   ← fetches Wikidata facts and writes js/data.js
 js/data.js              ← generated, don't edit by hand
+img/Q….jpg              ← generated portrait crops (+ author/licence in data.js)
 ```
+
+The script caches Wikidata responses in `scripts/.cache/` and skips portraits that already exist. Wikimedia rate-limits heavily, so a first run can take a while. Just run it again if a few images fail.
 
 To add a person, append an entry to `scripts/people.json` and run `python3 scripts/build_data.py`:
 

@@ -5,7 +5,7 @@ Hand-written fields (people.json): wiki (lt.wikipedia title), field, roles, clue
 Fetched from Wikidata: name, gender, birth/death dates, birthplace, county
 or country, portrait. Run: python3 scripts/build_data.py
 """
-import json, sys, time, urllib.error, urllib.parse, urllib.request, pathlib
+import html, io, json, re, sys, time, urllib.error, urllib.parse, urllib.request, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "scripts" / "people.json"
@@ -123,6 +123,53 @@ def county_and_country(place_id, depth=5):
         level = list(dict.fromkeys(nxt))
     return None, country
 
+IMG_DIR = ROOT / "img"
+THUMB_W = 240  # px; cards are 84 CSS px, so this stays sharp on 2x screens
+
+def commons_credits(files):
+    """File name -> {author, license, page} from the Commons API (needed for CC attribution)."""
+    out = {}
+    for batch in chunks(list(dict.fromkeys(files))):
+        d = get("https://commons.wikimedia.org/w/api.php", {"action": "query", "prop": "imageinfo",
+                "iiprop": "extmetadata", "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl",
+                "titles": "|".join("File:" + f for f in batch)})["query"]
+        alias = {x["to"]: x["from"] for x in d.get("normalized", [])}
+        for page in d["pages"]:
+            meta = (page.get("imageinfo") or [{}])[0].get("extmetadata", {})
+            val = lambda k: re.sub(r"<[^>]+>", "", html.unescape(meta.get(k, {}).get("value", ""))).strip()
+            name = alias.get(page["title"], page["title"])[len("File:"):]
+            out[name] = {"author": re.sub(r"\s+", " ", val("Artist")) or "nežinomas",
+                         "license": val("LicenseShortName") or "žr. Commons",
+                         "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_"))}
+    return out
+
+def download_thumb(file_name, dest):
+    """Save a cropped, resized JPEG portrait; skip if it already exists."""
+    if dest.exists():
+        return True
+    from PIL import Image, ImageOps
+    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(file_name.replace(" ", "_")) + f"?width={THUMB_W * 2}"
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                data = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == 3:
+                print("  image failed:", file_name, e.code, file=sys.stderr)
+                return False
+            time.sleep(15 * (attempt + 1))
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+    w, h = im.size
+    # crop to 4:5, keeping the top (faces are usually in the upper part of portraits)
+    th = min(h, int(w * 5 / 4)); tw = min(w, int(th * 4 / 5))
+    left = (w - tw) // 2; top = max(0, min(int(h * 0.08), h - th)) if h > th else 0
+    im = im.crop((left, top, left + tw, top + th)).resize((THUMB_W, int(THUMB_W * 5 / 4)), Image.LANCZOS)
+    IMG_DIR.mkdir(exist_ok=True)
+    im.save(dest, "JPEG", quality=82, optimize=True, progressive=True)
+    time.sleep(1)
+    return True
+
 def main():
     people = json.loads(SRC.read_text())
     qids = qids_for_titles([p["wiki"] for p in people])
@@ -160,7 +207,7 @@ def main():
             "place": place,
             "region": region if country == "Lietuva" else None,
             "country": country,
-            "img": ("https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(imgs[0].replace(" ", "_")) + "?width=160") if imgs else None,
+            "img": imgs[0] if imgs else None,  # Commons file name; replaced by a local path below
             "clue": p["clue"],
             "aka": p.get("aka", []),
         }
@@ -169,6 +216,18 @@ def main():
             if k in p:
                 entry[k] = p[k]
         out.append(entry)
+    # Portraits: artifact pages may only load their own files, so keep local copies + credits.
+    credits = commons_credits([e["img"] for e in out if e["img"] and not e["img"].startswith("img/")])
+    for e in out:
+        f = e["img"]
+        if not f or f.startswith("img/"):
+            continue
+        dest = IMG_DIR / f"{e['id']}.jpg"
+        if download_thumb(f, dest):
+            e["img"] = f"img/{dest.name}"
+            e["credit"] = credits.get(f.replace("_", " ")) or credits.get(f)
+        else:
+            e["img"] = None
     if missing:
         print("MISSING on lt.wikipedia:", missing, file=sys.stderr)
     bad = [e["name"] for e in out if not (e["born"] and e["place"])]

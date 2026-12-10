@@ -15,9 +15,14 @@ window.PEOPLE = [
   "place": "Klaipėda",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Gitanas_Naus%C4%97da%2C_2025.06.26_%28cropped%29.jpg?width=160",
+  "img": "img/Q9268379.jpg",
   "clue": "Prieš tapdamas politiku dirbo banko vyriausiuoju ekonomistu.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "European Union",
+   "license": "Attribution",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGitanas_Naus%C4%97da%2C_2025.06.26_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q57379",
@@ -35,9 +40,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2019-05-30_Dalia_Grybauskait%C4%97-5948.jpg?width=160",
+  "img": "img/Q57379.jpg",
   "clue": "Prieš grįždama į Lietuvą buvo Europos Komisijos narė, atsakinga už biudžetą.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Olaf Kosinsky",
+   "license": "CC BY-SA 3.0 de",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2019-05-30_Dalia_Grybauskait%C4%97-5948.jpg"
+  }
  },
  {
   "id": "Q153167",
@@ -54,9 +64,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Valdas_Adamkus_portretas.jpg?width=160",
+  "img": "img/Q153167.jpg",
   "clue": "Ilgus metus dirbo JAV aplinkos apsaugos agentūroje.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Blowwhite",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AValdas_Adamkus_portretas.jpg"
+  }
  },
  {
   "id": "Q164582",
@@ -75,9 +90,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Landsbergis%2C_Vytautas-0085.jpg?width=160",
+  "img": "img/Q164582.jpg",
   "clue": "Muzikologas, ilgai tyrinėjęs M. K. Čiurlionio kūrybą.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Foto-AG Gymnasium Melle",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALandsbergis%2C_Vytautas-0085.jpg"
+  }
  },
  {
   "id": "Q212751",
@@ -95,9 +115,14 @@ window.PEOPLE = [
   "place": "Rokiškis",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Litauens_statsminister%2C_Algirdis_Mykolas_Brazauskas%2C_vid_presskonferens_under_Nordiska_radets_session_i_Stockholm.jpg?width=160",
+  "img": "img/Q212751.jpg",
   "clue": "Buvo ir prezidentas, ir ministras pirmininkas.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Magnus Fröderberg",
+   "license": "CC BY 2.5 dk",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALitauens_statsminister%2C_Algirdis_Mykolas_Brazauskas%2C_vid_presskonferens_under_Nordiska_radets_session_i_Stockholm.jpg"
+  }
  },
  {
   "id": "Q437096",
@@ -116,9 +141,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ingrida_Simonyte_2019.jpg?width=160",
+  "img": "img/Q437096.jpg",
   "clue": "Dukart pateko į antrąjį prezidento rinkimų turą.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Rokasdarulis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AIngrida_Simonyte_2019.jpg"
+  }
  },
  {
   "id": "Q17118365",
@@ -136,9 +166,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Landsbergis_by_Mindaugas_Mikulenas_26.jpg?width=160",
+  "img": "img/Q17118365.jpg",
   "clue": "Žinomo politiko anūkas, vadovavęs užsienio reikalų ministerijai.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Mindaugas Mikulėnas",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALandsbergis_by_Mindaugas_Mikulenas_26.jpg"
+  }
  },
  {
   "id": "Q1797508",
@@ -157,9 +192,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Saulius_Skvernelis.jpg?width=160",
+  "img": "img/Q1797508.jpg",
   "clue": "Prieš ateidamas į politiką vadovavo Lietuvos policijai.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "EU2016 NL from The Netherlands",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASaulius_Skvernelis.jpg"
+  }
  },
  {
   "id": "Q296956",
@@ -178,9 +218,14 @@ window.PEOPLE = [
   "place": "Telšiai",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rolandas_Paksas_EU.jpg?width=160",
+  "img": "img/Q296956.jpg",
   "clue": "Akrobatinio skraidymo lakūnas, buvęs Vilniaus meras.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Christian CREUTZ",
+   "license": "European Parliament",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARolandas_Paksas_EU.jpg"
+  }
  },
  {
   "id": "Q270330",
@@ -197,9 +242,14 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Viktorija_%C4%8Cmilyt%C4%97-Nielsen_2023_%28cropped%29.jpg?width=160",
+  "img": "img/Q270330.jpg",
   "clue": "Tarptautinė šachmatų didmeistrė, tapusi Seimo pirmininke.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AViktorija_%C4%8Cmilyt%C4%97-Nielsen_2023_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q296950",
@@ -216,9 +266,14 @@ window.PEOPLE = [
   "place": "Užulėnis",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Antanas_Smetona_2.jpg?width=160",
+  "img": "img/Q296950.jpg",
   "clue": "Pirmasis Lietuvos Respublikos prezidentas.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Owned by the National Museum of Lithuania",
+   "license": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAntanas_Smetona_2.jpg"
+  }
  },
  {
   "id": "Q257779",
@@ -236,9 +291,14 @@ window.PEOPLE = [
   "place": "Vasiuliškė",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kazimira_Prunskien%C4%97_2010.jpg?width=160",
+  "img": "img/Q257779.jpg",
   "clue": "Pirmoji ministrė pirmininkė po 1990 m. kovo 11-osios.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Baltic Development Forum from Denmark",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKazimira_Prunskien%C4%97_2010.jpg"
+  }
  },
  {
   "id": "Q57663",
@@ -256,9 +316,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kubilius_EC_Portrait_2024.jpg?width=160",
+  "img": "img/Q57663.jpg",
   "clue": "Pirmasis Europos Komisijos narys, atsakingas už gynybą ir kosmosą.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "European Commission Audiovisual Service",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKubilius_EC_Portrait_2024.jpg"
+  }
  },
  {
   "id": "Q1397662",
@@ -276,9 +341,14 @@ window.PEOPLE = [
   "place": "Tauragė",
   "region": "Tauragės",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Remigijus_Simasius_by_Augustas_Didzgalvis_%28cropped%29.jpg?width=160",
+  "img": "img/Q1397662.jpg",
   "clue": "Sostinės meras 2015–2023 m., garsėjęs drąsiais miesto projektais.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARemigijus_Simasius_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q719281",
@@ -296,9 +366,14 @@ window.PEOPLE = [
   "place": "Lazdijai",
   "region": "Alytaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Arunas_Valinskas.jpg?width=160",
+  "img": "img/Q719281.jpg",
   "clue": "Televizijos šoumenas, kurį laiką buvęs Seimo pirmininku.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "http://www.senat.gov.pl",
+   "license": "CC BY-SA 3.0 pl",
+   "page": "https://commons.wikimedia.org/wiki/File%3AArunas_Valinskas.jpg"
+  }
  },
  {
   "id": "Q363949",
@@ -315,9 +390,14 @@ window.PEOPLE = [
   "place": "Ožkabaliai",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jonas_Basanavicius_%281851-1927%29.jpg?width=160",
+  "img": "img/Q363949.jpg",
   "clue": "Vadinamas tautos patriarchu, leido laikraštį „Aušra“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Aleksandras Jurašaitis (1859-1915)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Basanavicius_%281851-1927%29.jpg"
+  }
  },
  {
   "id": "Q342580",
@@ -335,7 +415,7 @@ window.PEOPLE = [
   "place": "Vilkaviškis",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kudirka3.jpg?width=160",
+  "img": null,
   "clue": "Sukūrė Lietuvos himno žodžius ir muziką.",
   "aka": []
  },
@@ -353,9 +433,14 @@ window.PEOPLE = [
   "place": "Darius",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/S.Darius.jpg?width=160",
+  "img": "img/Q1291574.jpg",
   "clue": "1933 m. lėktuvu „Lituanica“ perskrido Atlantą (vado vietoje).",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AS.Darius.jpg"
+  }
  },
  {
   "id": "Q1072577",
@@ -371,7 +456,7 @@ window.PEOPLE = [
   "place": "Vytogala",
   "region": "Tauragės",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/S.Girenas.jpg?width=160",
+  "img": null,
   "clue": "Lakūnas, kurio pavardė visada tariama antra po draugo.",
   "aka": []
  },
@@ -390,9 +475,14 @@ window.PEOPLE = [
   "place": "Palanga",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/JZemaitis.JPG?width=160",
+  "img": "img/Q887802.jpg",
   "clue": "Partizanų generolas, po mirties pripažintas valstybės vadovu.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "User:Henkt",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJZemaitis.JPG"
+  }
  },
  {
   "id": "Q4684193",
@@ -409,11 +499,16 @@ window.PEOPLE = [
   "place": "Niu Britenas",
   "region": null,
   "country": "Jungtinės Amerikos Valstijos",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Adolfas_Ramanauskas-Vanagas.jpg?width=160",
+  "img": "img/Q4684193.jpg",
   "clue": "Mokytojas, tapęs vienu paskutinių partizanų vadų.",
   "aka": [
    "Vanagas"
-  ]
+  ],
+  "credit": {
+   "author": "unspecified",
+   "license": "GFDL",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAdolfas_Ramanauskas-Vanagas.jpg"
+  }
  },
  {
   "id": "Q627106",
@@ -430,9 +525,14 @@ window.PEOPLE = [
   "place": "Nasrėnai",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Maciej_Wo%C5%82onczewski_%28cropped%29.jpg?width=160",
+  "img": "img/Q627106.jpg",
   "clue": "Žemaičių vyskupas, kūręs blaivybės sąjūdį ir organizavęs knygnešystę.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Szymiel Bucher",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMaciej_Wo%C5%82onczewski_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q738888",
@@ -449,7 +549,7 @@ window.PEOPLE = [
   "place": "Pasandravys",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jonas_Maciulis-Maironis.jpg?width=160",
+  "img": null,
   "clue": "Jo eilėraštis tapo daina „Lietuva brangi“.",
   "aka": [
    "Jonas Mačiulis"
@@ -469,11 +569,16 @@ window.PEOPLE = [
   "place": "Bukantė",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%C5%BDemait%C4%97_su_A._ir_A._Bulotomis_%28cropped%29.jpg?width=160",
+  "img": "img/Q287069.jpg",
   "clue": "Rašytoja, kurios portretas buvo ant 1 lito banknoto.",
   "aka": [
    "Julija Žymantienė"
-  ]
+  ],
+  "credit": {
+   "author": "Blowwhite",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A%C5%BDemait%C4%97_su_A._ir_A._Bulotomis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q467490",
@@ -490,9 +595,14 @@ window.PEOPLE = [
   "place": "Lazdynėliai",
   "region": null,
   "country": "Rusija",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Donelajtis_podgl%C4%85d.jpg?width=160",
+  "img": "img/Q467490.jpg",
   "clue": "Parašė poemą „Metai“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Hyrny",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADonelajtis_podgl%C4%85d.jpg"
+  }
  },
  {
   "id": "Q359563",
@@ -508,9 +618,14 @@ window.PEOPLE = [
   "place": "Važatkiemis",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Justinas_Marcinkevicius_by_Augustas_Didzgalvis.jpg?width=160",
+  "img": "img/Q359563.jpg",
   "clue": "Parašė dramų trilogiją „Mindaugas“, „Mažvydas“, „Katedra“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJustinas_Marcinkevicius_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q6438276",
@@ -526,9 +641,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kristina_Sabaliauskait%C4%97_2.JPG?width=160",
+  "img": "img/Q6438276.jpg",
   "clue": "Romanų ciklo „Silva rerum“ autorė.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Alma Pater",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKristina_Sabaliauskait%C4%97_2.JPG"
+  }
  },
  {
   "id": "Q187907",
@@ -545,9 +665,14 @@ window.PEOPLE = [
   "place": "Klaipėda",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Wp_venclova.jpg?width=160",
+  "img": "img/Q187907.jpg",
   "clue": "Poetas, ilgus metus dėstęs Jeilio universitete.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "ru:User:Russianname",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AWp_venclova.jpg"
+  }
  },
  {
   "id": "Q1899450",
@@ -564,9 +689,14 @@ window.PEOPLE = [
   "place": "Molėtai",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Marius_Ivaskevicius2.JPG?width=160",
+  "img": "img/Q1899450.jpg",
   "clue": "Dramaturgas, parašęs pjesę „Išvarymas“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Alma Pater",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMarius_Ivaskevicius2.JPG"
+  }
  },
  {
   "id": "Q221084",
@@ -583,9 +713,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Prof-Dr-Marija-Gimbutas-Copyright-Foto-Monica-Boirar-aka-Monica-Beurer.jpg?width=160",
+  "img": "img/Q221084.jpg",
   "clue": "Archeologė, iškėlusi kurganų hipotezę.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Monica Boirar",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AProf-Dr-Marija-Gimbutas-Copyright-Foto-Monica-Boirar-aka-Monica-Beurer.jpg"
+  }
  },
  {
   "id": "Q313379",
@@ -602,9 +737,14 @@ window.PEOPLE = [
   "place": "Tula",
   "region": null,
   "country": "Rusija",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Algirdas_Julien_Greimas_2017_stamp_of_Lithuania.jpg?width=160",
+  "img": "img/Q313379.jpg",
   "clue": "Semiotikas, kurio vardu vadinamas semiotinis kvadratas.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "A. Ratkeviciene",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAlgirdas_Julien_Greimas_2017_stamp_of_Lithuania.jpg"
+  }
  },
  {
   "id": "Q297137",
@@ -621,9 +761,14 @@ window.PEOPLE = [
   "place": "Varėna",
   "region": "Alytaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mikalojus_Konstantinas_%C4%8Ciurlionis_photo_portrait.jpg?width=160",
+  "img": "img/Q297137.jpg",
   "clue": "Sukūrė simfoninę poemą „Miške“ ir paveikslų ciklus „Sonatos“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "S.Fleury",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMikalojus_Konstantinas_%C4%8Ciurlionis_photo_portrait.jpg"
+  }
  },
  {
   "id": "Q459219",
@@ -639,11 +784,16 @@ window.PEOPLE = [
   "place": "Jūrė",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Violeta_Urmana.jpg?width=160",
+  "img": "img/Q459219.jpg",
   "clue": "Operos solistė, dainavusi „La Scala“ ir „Metropolitan“ scenose.",
   "aka": [
    "Violeta Urmanavičiūtė"
-  ]
+  ],
+  "credit": {
+   "author": "Photo: Andreas Praefcke",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVioleta_Urmana.jpg"
+  }
  },
  {
   "id": "Q2983565",
@@ -659,7 +809,7 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2006_09_08_Sondeckis.jpg?width=160",
+  "img": null,
   "clue": "Įkūrė Lietuvos kamerinį orkestrą.",
   "aka": []
  },
@@ -679,9 +829,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrius_Mamontovas_by_Augustas_Didzgalvis_%28cropped%29.jpg?width=160",
+  "img": "img/Q471687.jpg",
   "clue": "Grupės „Foje“ lyderis.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAndrius_Mamontovas_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q1898159",
@@ -699,9 +854,14 @@ window.PEOPLE = [
   "place": "Lazdijai",
   "region": "Alytaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Marijonas_Mikutavi%C4%8Dius_during_EuroBasket_2011.jpg?width=160",
+  "img": "img/Q1898159.jpg",
   "clue": "Parašė krepšinio himną „Trys milijonai“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "globalite",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMarijonas_Mikutavi%C4%8Dius_during_EuroBasket_2011.jpg"
+  }
  },
  {
   "id": "Q5110456",
@@ -738,11 +898,16 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/ESC2016_-_Lithuania_Meet_%26_Greet_08_%28crop%29.jpg?width=160",
+  "img": "img/Q379909.jpg",
   "clue": "Du kartus atstovavo Lietuvai „Eurovizijoje“ (2012 ir 2016).",
   "aka": [
    "Donatas Montvydas"
-  ]
+  ],
+  "credit": {
+   "author": "Albin Olsson",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AESC2016_-_Lithuania_Meet_%26_Greet_08_%28crop%29.jpg"
+  }
  },
  {
   "id": "Q288553",
@@ -759,9 +924,14 @@ window.PEOPLE = [
   "place": "Telšiai",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jurga_at_Sostines_dienos_20190831_181927.jpg?width=160",
+  "img": "img/Q288553.jpg",
   "clue": "Debiutinis albumas – „Aukso pieva“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Michael-stanton",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJurga_at_Sostines_dienos_20190831_181927.jpg"
+  }
  },
  {
   "id": "Q19341435",
@@ -777,9 +947,14 @@ window.PEOPLE = [
   "place": "Gargždai",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/20150516_ESC_2015_Monika_Linkyt%C4%97_%26_Vaidas_Baumila_8399_%28cropped%29.jpg?width=160",
+  "img": "img/Q19341435.jpg",
   "clue": "2023 m. „Eurovizijoje“ dainavo „Stay“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Ailura",
+   "license": "CC BY-SA 3.0 at",
+   "page": "https://commons.wikimedia.org/wiki/File%3A20150516_ESC_2015_Monika_Linkyt%C4%97_%26_Vaidas_Baumila_8399_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q54313595",
@@ -795,11 +970,16 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Juste_Arlauskaite-Jazzu_by_Augustas_Didzgalvis_%28cropped%29.jpg?width=160",
+  "img": "img/Q54313595.jpg",
   "clue": "Buvusi grupės „Saulės kliošas“ vokalistė.",
   "aka": [
    "Justė Arlauskaitė"
-  ]
+  ],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJuste_Arlauskaite-Jazzu_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q50410249",
@@ -815,9 +995,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ieva_Zasimauskait%C4%97_%283%29_20180508_EuroVisionary_%28cropped%29.jpg?width=160",
+  "img": "img/Q50410249.jpg",
   "clue": "2018 m. „Eurovizijoje“ dainavo „When We're Old“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Wouter van Vliet, EuroVisionary",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AIeva_Zasimauskait%C4%97_%283%29_20180508_EuroVisionary_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q124516154",
@@ -833,9 +1018,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Silvester_Belt_01_%28cropped%29.jpg?width=160",
+  "img": "img/Q124516154.jpg",
   "clue": "2024 m. „Eurovizijoje“ dainavo „Luktelk“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Pedro J Pacheco",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASilvester_Belt_01_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q598330",
@@ -852,9 +1042,14 @@ window.PEOPLE = [
   "place": "Visaginas",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/A.Orlova.png?width=160",
+  "img": "img/Q598330.jpg",
   "clue": "Albumo „Laukinis šuo dingo“ autorė.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Br.Ale.And",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AA.Orlova.png"
+  }
  },
  {
   "id": "Q11003717",
@@ -871,9 +1066,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaidas_Baumila_by_Augustas_Didzgalvis_%28cropped%29.jpg?width=160",
+  "img": "img/Q11003717.jpg",
   "clue": "2015 m. „Eurovizijoje“ dainavo duetu „This Time“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVaidas_Baumila_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q12648406",
@@ -892,9 +1092,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrius_Tapinas_cropped.png?width=160",
+  "img": "img/Q12648406.jpg",
   "clue": "Įkūrė Laisvės TV ir surinko lėšų „Bayraktar“ dronui Ukrainai.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Andrius_Tapinas.jpg: Eetuatyv derivative work: Homo ergaster (talk)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAndrius_Tapinas_cropped.png"
+  }
  },
  {
   "id": "Q13217623",
@@ -912,9 +1117,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vytautas_Sapranauskas_by_Augustas_Didzgalvis.jpg?width=160",
+  "img": "img/Q13217623.jpg",
   "clue": "Aktorius ir humoristas, miręs 2013 m.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVytautas_Sapranauskas_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q16443385",
@@ -992,9 +1202,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Banionis.jpg?width=160",
+  "img": "img/Q908633.jpg",
   "clue": "Suvaidino pagrindinį vaidmenį A. Tarkovskio filme „Soliaris“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Aviesvaikas",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABanionis.jpg"
+  }
  },
  {
   "id": "Q2992071",
@@ -1010,9 +1225,14 @@ window.PEOPLE = [
   "place": "Liepynai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Juozas_Budraitis06.JPG?width=160",
+  "img": "img/Q2992071.jpg",
   "clue": "Kino aktorius, vėliau dirbęs kultūros atašė Maskvoje.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Alma Pater",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJuozas_Budraitis06.JPG"
+  }
  },
  {
   "id": "Q2525451",
@@ -1028,9 +1248,14 @@ window.PEOPLE = [
   "place": "Pažobris",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Eimuntas_Nekrosius_by_Augustas_Didzgalvis.jpg?width=160",
+  "img": "img/Q2525451.jpg",
   "clue": "Pastatė „Hamletą“, kuriame pagrindinį vaidmenį atliko roko muzikantas.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AEimuntas_Nekrosius_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q435437",
@@ -1046,9 +1271,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ingeborga_Dapnukaite_2009.jpg?width=160",
+  "img": "img/Q435437.jpg",
   "clue": "Vaidino filmuose „Misija neįmanoma“ ir „Hanibalas. Pradžia“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Georges Biard",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AIngeborga_Dapnukaite_2009.jpg"
+  }
  },
  {
   "id": "Q4465413",
@@ -1064,9 +1294,14 @@ window.PEOPLE = [
   "place": "Kelmė",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Rimas_Tuminas_by_Augustas_Didzgalvis_%28cropped%29.jpg?width=160",
+  "img": "img/Q4465413.jpg",
   "clue": "Ilgus metus vadovavo Maskvos Vachtangovo teatrui.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARimas_Tuminas_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q552462",
@@ -1082,9 +1317,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B5%D0%B6%D0%B8%D1%81%D1%81%D0%B5%D1%80_%D0%9E%D1%81%D0%BA%D0%B0%D1%80%D0%B0%D1%81_%D0%9A%D0%BE%D1%80%D1%88%D1%83%D0%BD%D0%BE%D0%B2%D0%B0%D1%81.jpg?width=160",
+  "img": "img/Q552462.jpg",
   "clue": "Teatro režisierius, įkūręs savo vardo teatrą OKT.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Владимир Постнов",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A%D0%A0%D0%B5%D0%B6%D0%B8%D1%81%D1%81%D0%B5%D1%80_%D0%9E%D1%81%D0%BA%D0%B0%D1%80%D0%B0%D1%81_%D0%9A%D0%BE%D1%80%D1%88%D1%83%D0%BD%D0%BE%D0%B2%D0%B0%D1%81.jpg"
+  }
  },
  {
   "id": "Q391277",
@@ -1101,9 +1341,14 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/OIFF_2015-07-18_212746_-_%C5%A0ar%C5%ABnas_Bartas.jpg?width=160",
+  "img": "img/Q391277.jpg",
   "clue": "Kino režisierius, kurio filmai rodyti Kanų festivalyje.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Andriy Makukha (Amakuha)",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AOIFF_2015-07-18_212746_-_%C5%A0ar%C5%ABnas_Bartas.jpg"
+  }
  },
  {
   "id": "Q2025557",
@@ -1120,9 +1365,14 @@ window.PEOPLE = [
   "place": "Dabikinė",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Juozas_Miltinis%2C_1972.jpg?width=160",
+  "img": "img/Q2025557.jpg",
   "clue": "Įkūrė garsųjį dramos teatrą Panevėžyje.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Kazimieras Vitkus",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJuozas_Miltinis%2C_1972.jpg"
+  }
  },
  {
   "id": "Q699702",
@@ -1139,9 +1389,14 @@ window.PEOPLE = [
   "place": "Biržai",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jonas_Mekas.jpg?width=160",
+  "img": "img/Q699702.jpg",
   "clue": "Vadinamas Niujorko avangardinio kino krikštatėviu.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Furiodetti",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Mekas.jpg"
+  }
  },
  {
   "id": "Q297750",
@@ -1157,9 +1412,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Arvydas_Sabonis.jpg?width=160",
+  "img": "img/Q297750.jpg",
   "clue": "Olimpinis čempionas (1988), vėliau žaidęs „Portland Trail Blazers“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Steve Lipofsky www.Basketballphoto.com",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AArvydas_Sabonis.jpg"
+  }
  },
  {
   "id": "Q348032",
@@ -1175,9 +1435,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarunas_Marciulionis_in_Armenia_2.jpg?width=160",
+  "img": "img/Q348032.jpg",
   "clue": "Vienas pirmųjų europiečių NBA, 1992 m. padėjęs rinktinei pasiekti olimpiadą.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "517design",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASarunas_Marciulionis_in_Armenia_2.jpg"
+  }
  },
  {
   "id": "Q316252",
@@ -1194,9 +1459,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%C5%A0ar%C5%ABnas_Jasikevi%C4%8Dius_Fenerbah%C3%A7e_Basketbol_Euroleague_20260925_%282%29_%28cropped%29.JPG?width=160",
+  "img": "img/Q316252.jpg",
   "clue": "Įžaidėjas, vėliau treniravęs „Žalgirį“ ir „Barceloną“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "User:Zafer",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A%C5%A0ar%C5%ABnas_Jasikevi%C4%8Dius_Fenerbah%C3%A7e_Basketbol_Euroleague_20260925_%282%29_%28cropped%29.JPG"
+  }
  },
  {
   "id": "Q72353",
@@ -1212,9 +1482,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Zydrunas_Ilgauskas_Cleveland_Cavaliers.jpg?width=160",
+  "img": "img/Q72353.jpg",
   "clue": "Jo marškinėliai Nr. 11 iškelti „Cleveland Cavaliers“ arenoje.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Keith Allison",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AZydrunas_Ilgauskas_Cleveland_Cavaliers.jpg"
+  }
  },
  {
   "id": "Q380018",
@@ -1230,9 +1505,14 @@ window.PEOPLE = [
   "place": "Utena",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jonas_Valan%C4%8Di%C5%ABnas_17_BC_%C5%BDalgiris_EuroLeague_20261013_%286%29_%28cropped%29.JPG?width=160",
+  "img": "img/Q380018.jpg",
   "clue": "Centras, NBA karjerą pradėjęs „Toronto Raptors“ klube.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "User:Zafer",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Valan%C4%8Di%C5%ABnas_17_BC_%C5%BDalgiris_EuroLeague_20261013_%286%29_%28cropped%29.JPG"
+  }
  },
  {
   "id": "Q5289916",
@@ -1248,9 +1528,14 @@ window.PEOPLE = [
   "place": "Portlandas",
   "region": null,
   "country": "Jungtinės Amerikos Valstijos",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Domantas_Sabonis_by_Augustas_Didzgalvis_%28cropped%29.jpg?width=160",
+  "img": "img/Q5289916.jpg",
   "clue": "Legendinio krepšininko sūnus, „Sacramento Kings“ žvaigždė.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADomantas_Sabonis_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q316261",
@@ -1266,7 +1551,7 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Linas_Kleiza1.2009-07-31_%28cropped%29.jpg?width=160",
+  "img": null,
   "clue": "2010 m. pasaulio čempionato bronzos laimėtojų lyderis.",
   "aka": []
  },
@@ -1285,9 +1570,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2025-12-16_ALBA_Berlin_gegen_Sabah_BC_%28Basketball_Champions_League_2025-26%29_by_Sandro_Halank%E2%80%93096.jpg?width=160",
+  "img": "img/Q311832.jpg",
   "clue": "Pirmasis ne NBA žaidėjas, dalyvavęs NBA tritaškių konkurse.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Sandro Halank, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2025-12-16_ALBA_Berlin_gegen_Sabah_BC_%28Basketball_Champions_League_2025-26%29_by_Sandro_Halank%E2%80%93096.jpg"
+  }
  },
  {
   "id": "Q116407129",
@@ -1303,9 +1593,14 @@ window.PEOPLE = [
   "place": "Čikaga",
   "region": null,
   "country": "Jungtinės Amerikos Valstijos",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Matas_Buzelis_Jan_14_2026.jpg?width=160",
+  "img": "img/Q116407129.jpg",
   "clue": "JAV gimęs lietuvis, „Chicago Bulls“ žaidėjas.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Brady Saylor",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMatas_Buzelis_Jan_14_2026.jpg"
+  }
  },
  {
   "id": "Q213125",
@@ -1321,9 +1616,14 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C5%ABta_Meilutyt%C4%97_portrait.jpg?width=160",
+  "img": "img/Q213125.jpg",
   "clue": "Būdama 15 metų tapo olimpine čempione Londone.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "nrcphotos",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AR%C5%ABta_Meilutyt%C4%97_portrait.jpg"
+  }
  },
  {
   "id": "Q211408",
@@ -1340,9 +1640,14 @@ window.PEOPLE = [
   "place": "Terpeikiai",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Virgilijus_Alekna_2007.jpg?width=160",
+  "img": "img/Q211408.jpg",
   "clue": "Dukart olimpinis disko metimo čempionas.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Radosław Pawłowski, Poland",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVirgilijus_Alekna_2007.jpg"
+  }
  },
  {
   "id": "Q107583947",
@@ -1358,9 +1663,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/2022-08-19_European_Championships_2022_%E2%80%93_Men%27s_Discus_Throw_by_Sandro_Halank%E2%80%93009.jpg?width=160",
+  "img": "img/Q107583947.jpg",
   "clue": "Disko metimo pasaulio rekordininkas, olimpinio čempiono sūnus.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Sandro Halank, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2022-08-19_European_Championships_2022_%E2%80%93_Men%27s_Discus_Throw_by_Sandro_Halank%E2%80%93009.jpg"
+  }
  },
  {
   "id": "Q394378",
@@ -1376,9 +1686,14 @@ window.PEOPLE = [
   "place": "Biržai",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Zydrunas_Savickas_2010.JPG?width=160",
+  "img": "img/Q394378.jpg",
   "clue": "Keturis kartus laimėjo „World's Strongest Man“.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Munsterbusiness.ie",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AZydrunas_Savickas_2010.JPG"
+  }
  },
  {
   "id": "Q260438",
@@ -1394,9 +1709,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Laura_Asadauskaite_by_Augustas_Didzgalvis.jpg?width=160",
+  "img": "img/Q260438.jpg",
   "clue": "2012 m. olimpinė šiuolaikinės penkiakovės čempionė.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALaura_Asadauskaite_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q557827",
@@ -1412,9 +1732,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Berankis_WMQ23_%2853062105425%29.jpg?width=160",
+  "img": "img/Q557827.jpg",
   "clue": "Ilgametis Lietuvos teniso pirmasis numeris.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "si.robi",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABerankis_WMQ23_%2853062105425%29.jpg"
+  }
  },
  {
   "id": "Q380024",
@@ -1431,9 +1756,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Azerbaijan_v_Lithuania_Nations_League%2C_4_Oct_2026_Edgaras_Jankauskas_01.jpg?width=160",
+  "img": "img/Q380024.jpg",
   "clue": "Su FC Porto laimėjo UEFA Čempionų lygą.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Aykhan Zayedzadeh",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAzerbaijan_v_Lithuania_Nations_League%2C_4_Oct_2026_Edgaras_Jankauskas_01.jpg"
+  }
  },
  {
   "id": "Q16445662",
@@ -1449,9 +1779,14 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vanagas_by_Augustas_Didzgalvis.jpg?width=160",
+  "img": "img/Q16445662.jpg",
   "clue": "Ilgametis Dakaro ralio dalyvis.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVanagas_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q2668850",
@@ -1467,8 +1802,13 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Boxing_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Boys%27_bantamweight_Victory_Ceremony_09.jpg?width=160",
+  "img": "img/Q2668850.jpg",
   "clue": "2000 m. Sidnėjaus olimpinė čempionė šaudymo sporte.",
-  "aka": []
+  "aka": [],
+  "credit": {
+   "author": "Marcus Cyron",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABoxing_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Boys%27_bantamweight_Victory_Ceremony_09.jpg"
+  }
  }
 ];
