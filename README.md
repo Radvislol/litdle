@@ -1,0 +1,84 @@
+# Litdle 🇱🇹
+
+**Atspėk dienos lietuvį.** A daily guessing game in the style of Loldle, Marveldle and Wordle, built around famous Lithuanians: presidents, singers, basketball legends, actors, writers, comedians and historical figures.
+
+Plain HTML, CSS and JavaScript. No build step, no dependencies, no server. Open `index.html` or host the folder anywhere (GitHub Pages works as is).
+
+## How to play
+
+Each day everyone gets the same hidden person, and a new one arrives at midnight Lithuanian time. You type a name, pick it from the autocomplete and submit it. A row of cards then flips open, comparing your guess with the answer:
+
+| Card | Green | Orange | Red |
+|---|---|---|---|
+| **Lytis** (gender) | same | – | different |
+| **Sritis** (field: Politika, Muzika, Sportas, Kinas ir teatras, TV ir humoras, Literatūra, Istorija, Mokslas, Menas) | same | – | different |
+| **Veikla** (roles, e.g. Prezidentas, Krepšininkas, TV vedėjas) | identical set | at least one shared | none shared |
+| **Gimė** (birth year + current age, with ↑ / ↓ arrow) | same year | within 5 years | further off |
+| **Gimtinė** (birthplace, with county) | same place | same county (or same foreign country) | different |
+| **Statusas** (alive / deceased) | same | – | different |
+
+Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a written **clue** unlocks, and after 8 the **initials** (`A_____ S______`).
+
+### Features
+- **Daily mode** with a puzzle number, countdown to the next person and yesterday's answer.
+- **Endless mode** with a random person, play as many as you like, and a "give up" option.
+- **Share button** that copies an emoji grid without spoilers:
+  ```
+  Litdle #12 🇱🇹
+  Atspėjau per 4 spėjimus
+
+  🟩🟥🟧⬆️🟥🟩
+  🟩🟩🟥⬇️🟧🟩
+  🟩🟩🟧⬆️🟩🟩
+  🟩🟩🟩🟩🟩🟩
+  ```
+- **Stats**: wins, average guesses, current and longest streak, guess distribution (kept in `localStorage`).
+- **Diacritic-insensitive search**: `sarunas` finds *Šarūnas*, and aliases work (`Donatas Montvydas` → Donny Montell, `Jonas Mačiulis` → Maironis).
+- Portraits from Wikimedia Commons, falling back to initials when there's no photo.
+- Mobile friendly, keyboard navigable, honours reduced-motion.
+
+## Data
+
+77 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata**, not from memory. The **field, roles and clue** are written by hand.
+
+```
+scripts/people.json     ← edit this: lt.wikipedia title, field, roles, clue (+ optional overrides)
+scripts/build_data.py   ← fetches Wikidata facts and writes js/data.js
+js/data.js              ← generated, don't edit by hand
+```
+
+To add a person, append an entry to `scripts/people.json` and run `python3 scripts/build_data.py`:
+
+```json
+{"wiki": "Arvydas Sabonis", "field": "Sportas", "roles": ["basketball"],
+ "clue": "Olimpinis čempionas (1988), vėliau žaidęs „Portland Trail Blazers“."}
+```
+
+- `wiki` is the exact lt.wikipedia.org article title. Disambiguated names need the suffix, e.g. `"Saulius Sondeckis (1928)"`.
+- `roles` are keys from the `ROLES` table at the top of `js/game.js`, which holds the masculine and feminine label for each key. Add a new key there if needed.
+- Optional fields: `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
+- The clue should help without simply giving the name away.
+
+Adding people reshuffles the daily order from that day on. The order is a fixed shuffle of everyone (`SHUFFLE_SEED` in `js/game.js`), so nobody repeats until everyone has had a turn.
+
+## Ideas for later
+- A "Kas pasakė?" quote mode and a blurred-photo mode, like Loldle's extra modes.
+- Difficulty tiers so household names come up more often than niche figures.
+- An English interface toggle.
+- More comedians, influencers and current Eurovision and sports stars.
+
+---
+
+## The original idea, rewritten as a prompt
+
+> Build **Litdle**, a daily browser guessing game in the style of Loldle and Marveldle where players guess a famous Lithuanian: politicians, musicians, athletes, actors, comedians, TV hosts, writers, scientists and historical figures.
+>
+> **Core loop.** Everyone gets the same hidden person each day (rotating at midnight Europe/Vilnius). The player types a name into a search box with autocomplete (diacritic-insensitive, showing a portrait and field), submits it, and a row of attribute cards flips open one by one. Guesses are unlimited; the aim is the fewest guesses.
+>
+> **Attribute cards.** Gender · Field · Roles/occupations · Birth year (show age too) · Birthplace · Alive/deceased. Colour each card **green** when it matches exactly, **orange** when it partly matches (shared role, birth year within 5, same county) and **red** otherwise. Birth year shows an **↑/↓ arrow** pointing toward the answer.
+>
+> **Help when stuck.** A written clue unlocks after 4 guesses and the masked initials after 8.
+>
+> **After winning.** Show the person's portrait, name and clue, a link to Wikipedia, a spoiler-free emoji share grid, and a countdown to tomorrow. Also show yesterday's answer, local stats (streak, average, distribution) and an endless practice mode.
+>
+> **Style and tech.** Lithuanian-language UI, dark theme in flag colours (yellow, green, red), mobile first, simple and fast, like the existing "-dle" sites. Static HTML/CSS/JS with no backend. Person data is checked against Wikidata, and adding a person means adding one line.
