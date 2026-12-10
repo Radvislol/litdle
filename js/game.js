@@ -321,10 +321,12 @@
   }
   async function doShare() {
     const text = shareText();
-    try {
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text });
-      else { await navigator.clipboard.writeText(text); toast("Nukopijuota! Įklijuok draugams."); }
-    } catch { /* user cancelled */ }
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ text }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; /* share sheet unavailable: copy instead */ }
+    }
+    try { await navigator.clipboard.writeText(text); toast("Nukopijuota! Įklijuok draugams."); }
+    catch { toast("Nepavyko nukopijuoti."); }
   }
 
   let toastTimer;
