@@ -3,7 +3,8 @@
 
 Hand-written fields (people.json): wiki (lt.wikipedia title), field, roles, clue.
 Fetched from Wikidata: name, gender, birth/death dates, birthplace, county
-or country, portrait. Run: python3 scripts/build_data.py
+or country, portrait; quotes from lt.wikiquote. Run: python3 scripts/build_data.py
+Options: --replan (re-plan all future days), --no-images (use only portraits already in img/).
 """
 import html, io, json, re, sys, time, urllib.error, urllib.parse, urllib.request, pathlib
 
@@ -128,6 +129,9 @@ THUMB_W = 240  # px; cards are 84 CSS px, so this stays sharp on 2x screens
 
 CREDITS_CACHE = ROOT / "scripts" / ".cache" / "credits.json"
 ARTICLE_CACHE = ROOT / "scripts" / ".cache" / "articles.json"
+QUOTE_CACHE = ROOT / "scripts" / ".cache" / "quotes.json"
+QUOTES_KEPT = 12        # quotes stored per person; the game shows three a day
+QUOTES_MIN = 3          # fewer than this and the person stays out of the quote puzzle
 INTRO_CACHE = ROOT / "scripts" / ".cache" / "intros.json"
 SCHEDULE = ROOT / "js" / "schedule.js"
 EPOCH = "2026-12-10"        # puzzle #1; must match EPOCH in js/game.js
@@ -276,6 +280,7 @@ def write_schedule(people):
         "emoji": [e["id"] for e in ranked if e.get("emoji")],
         "works": [e["id"] for e in ranked if e.get("works")],
         "photo": [i for i in known if next(e for e in people if e["id"] == i)["img"]],
+        "quote": [e["id"] for e in ranked if len(e.get("quotes", [])) >= QUOTES_MIN],
     }
     olds = {"classic": old.get("ids", []), **{m: old.get("modes", {}).get(m, []) for m in pools}}
     # Re-plan every mode's future when asked, or when a pool gained people (new entries, or new portraits
@@ -327,6 +332,70 @@ def confirmed_works(p, text):
             print(f"  WORK not in article, left out: {p['wiki']}: {title}", file=sys.stderr)
     return ok
 
+def wikiquote_pages(titles):
+    """lt.wikiquote wikitext per page title, fetched fresh each run so new quotes turn up; the cache
+    is only a fallback for when Wikiquote can't be reached."""
+    cache = json.loads(QUOTE_CACHE.read_text()) if QUOTE_CACHE.exists() else {}
+    try:
+        for batch in chunks(titles, 20):
+            d = get("https://lt.wikiquote.org/w/api.php", {"action": "query", "prop": "revisions", "rvprop": "content",
+                    "rvslots": "main", "titles": "|".join(batch)})["query"]
+            for page in d["pages"]:
+                revs = page.get("revisions") or [{}]
+                cache[page["title"]] = revs[0].get("slots", {}).get("main", {}).get("content", "")
+        QUOTE_CACHE.parent.mkdir(exist_ok=True); QUOTE_CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+    except (urllib.error.URLError, OSError, KeyError) as err:
+        print(f"  wikiquote unreachable ({err}), using cached pages", file=sys.stderr)
+    return cache
+
+def wiki_plain(x):
+    """Wikitext of one line -> plain text."""
+    x = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", x, flags=re.S)
+    x = re.sub(r"<[^>]+>", "", x)
+    for _ in range(3):
+        x = re.sub(r"\{\{[^{}]*\}\}", "", x)
+    x = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", x)
+    x = re.sub(r"\[https?://\S+\s*([^\]]*)\]", r"\1", x)
+    x = html.unescape(x.replace("'" * 3, "").replace("'" * 2, "")).replace("­", "")
+    return re.sub(r"\s+", " ", x).strip()
+
+def name_stems(entry):
+    """Word stems of the person's surname(s) and other names, to spot quotes that name them."""
+    words = set()
+    for n in [entry["name"], *entry.get("aka", [])]:
+        parts = n.split()
+        for part in (parts if len(parts) == 1 or n in entry.get("aka", []) else parts[-1:]):
+            words |= {w.lower() for w in part.split("-") if len(w) >= 4 and w[0].isupper()}
+    return {w[:max(3, len(w) - 2)] for w in words}
+
+def page_quotes(text, entry, skip=()):
+    """Quotes by the person from their lt.wikiquote page: numbered lines, outside sections about them
+    ("Apie Andrių Kubilių") and outside link lists. Drops quotes that name the person (they'd give the
+    answer away), long passages and anything with markup left over. Returns [[quote, source or None]]."""
+    stems, sec, out = name_stems(entry), "", []
+    for line in text.splitlines():
+        m = re.match(r"^(=+)\s*(.*?)\s*=+\s*$", line)
+        if m:
+            sec = m.group(2); continue
+        if not re.match(r"^[#*](?![#:*])", line):
+            continue
+        if re.match(r"(?i)^(nuorodos|šaltiniai|literatūra|taip pat|išorinės)", sec) or re.match(r"^Apie\s+(\w\.\s*)*[A-ZĄČĘĖĮŠŲŪŽ]", sec):
+            continue
+        q, src = wiki_plain(line[1:]), None
+        m = re.match(r"^(.*?[.!?…“”»])\s*[–—-]\s*(.+)$", q)
+        if m and len(m.group(2)) < 120:
+            q, src = m.group(1).strip(), m.group(2).strip(" .") or None
+        q = re.sub(r"\s*\([^()]*\)$", "", q).strip(" „“\"")  # an editor's note after the quote: "(pasakė…)"
+        while q.count("“") > q.count("„"):  # a closing mark left over from the page's own quoting
+            i = q.rindex("“"); q = q[:i] + q[i + 1:]
+        low = re.findall(r"\w+", q.lower())
+        if not 30 <= len(q) <= 220 or re.search(r"\[\[|\]\]|\{\{|\||https?:", q) or any(w.startswith(st) for w in low for st in stems):
+            continue
+        if any(q.startswith(x) for x in skip):
+            continue
+        out.append([q, src])
+    return out[:QUOTES_KEPT]
+
 IMG_REFUSED = 0  # consecutive rate-limit refusals; after a few we stop asking this run
 IMG_WAIT_BUDGET = 20 * 60  # seconds this run may spend waiting out image rate limits
 
@@ -351,7 +420,7 @@ def download_thumb(file_name, dest, url):
     global IMG_REFUSED
     if dest.exists():
         return True
-    if IMG_REFUSED >= 3:
+    if IMG_REFUSED >= 3 or "--no-images" in sys.argv:
         return False
     from PIL import Image, ImageOps
     # url comes from thumb_urls(): a standard, cached size, which Wikimedia serves far more freely
@@ -440,7 +509,7 @@ def main():
         out.append(entry)
     # Portraits: artifact pages may only load their own files, so keep local copies + credits.
     credits = commons_credits([e["img"] for e in out if e["img"] and not e["img"].startswith("img/")])
-    urls = thumb_urls([e["img"] for e in out if e["img"] and not e["img"].startswith("img/")
+    urls = {} if "--no-images" in sys.argv else thumb_urls([e["img"] for e in out if e["img"] and not e["img"].startswith("img/")
                        and not (IMG_DIR / f"{e['id']}.jpg").exists()])
     for e in out:
         f = e["img"]
@@ -463,6 +532,21 @@ def main():
         works = confirmed_works(p, texts.get(p["wiki"], ""))
         if works:
             e["works"] = works
+    wq = {e["id"]: ENT[e["id"]].get("sitelinks", {}).get("ltwikiquote", {}).get("title") for e in out}
+    pages = wikiquote_pages(sorted(t for t in wq.values() if t))
+    # a page that couldn't be fetched (and isn't cached) keeps the quotes from the last build
+    prev = {}
+    if OUT.exists():
+        m = re.search(r"window\.PEOPLE = (\[.*\]);", OUT.read_text(), re.S)
+        prev = {x["id"]: x for x in json.loads(m.group(1))} if m else {}
+    for p, e in zip([p for p in people if p["wiki"] in qids], out):
+        if wq[e["id"]] and wq[e["id"]] not in pages and prev.get(e["id"], {}).get("quotes"):
+            e["quotes"], e["quotePage"] = prev[e["id"]]["quotes"], prev[e["id"]]["quotePage"]
+            continue
+        qs = page_quotes(pages.get(wq[e["id"]]) or "", e, p.get("quotesSkip", [])) if wq[e["id"]] else []
+        if len(qs) >= QUOTES_MIN:
+            e["quotes"], e["quotePage"] = qs, wq[e["id"]]
+    print(f"quotes: {sum(1 for e in out if e.get('quotes'))} people with {QUOTES_MIN}+ quotes from lt.wikiquote")
     fame_scores(out, [p["wiki"] for p in people if p["wiki"] in qids])
     write_schedule(out)
     if missing:

@@ -29,7 +29,22 @@ window.PEOPLE = [
    "author": "European Union",
    "license": "Attribution",
    "page": "https://commons.wikimedia.org/wiki/File%3AGitanas_Naus%C4%97da%2C_2025.06.26_%28cropped%29.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Gali sprogti tik maži burbuliukai – žemės sklypų rinkos, prestižinių butų kainų, tačiau šių reiškinių pasekmės tikrai nebus skaudžios.",
+    null
+   ],
+   [
+    "Jeigu ir yra žmonių, kurie turi tam tikro euroskepticizmo, tai tikrai neatspindi Lenkijos visuomenės nuotaikų. Lenkijos visuomenė kaip tik yra labai proeuropietiška.",
+    null
+   ],
+   [
+    "Laimingas žmogus yra tas žmogus, kuris neskaičiuoja pinigų kiekvieną dieną.",
+    null
+   ]
+  ],
+  "quotePage": "Gitanas Nausėda"
  },
  {
   "id": "Q57379",
@@ -61,7 +76,58 @@ window.PEOPLE = [
    "author": "Olaf Kosinsky",
    "license": "CC BY-SA 3.0 de",
    "page": "https://commons.wikimedia.org/wiki/File%3A2019-05-30_Dalia_Grybauskait%C4%97-5948.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Atkurtai Lietuvos kariuomenei – 100 metų! Savanorių būriai, ginklu gynę atgimusią valstybę 1918-aisiais, išaugo į modernią šių dienų kariuomenę. Jos gimtadienis – mūsų visų šventė.",
+    null
+   ],
+   [
+    "Birželio 14-oji beldžiasi į mūsų širdis su neblėstančiu tautos tremčių ir netekčių skausmu. Jis mums primena, kaip svarbu nuolat saugoti ir ginti Lietuvos laisvę, kad okupacijos tragedija niekada nepasikartotų.",
+    null
+   ],
+   [
+    "Ištikimybė Lietuvai, ryžtas ginti Tėvynę, profesionalumas – mūsų kariuomenės stiprybė. Ji saugo ir gina mūsų namus ir šeimas, mūsų taikų gyvenimą šiandien ir mūsų ateitį. Sveikinu visus su Lietuvos kariuomenės diena!",
+    null
+   ],
+   [
+    "Jau keturiolika metų, kai Lietuva – NATO narė, drauge su visomis Aljanso narėmis sauganti pagrindines demokratinio pasaulio vertybes, gyvybiškai svarbias ir brangias kiekvienam žmogui – taiką, saugumą ir laisvę.",
+    null
+   ],
+   [
+    "Kartu su visu pasauliu pagerbiame Holokausto aukų atminimą. Tai skaudi žmonijos tragedija, atėmusi milijonus gyvybių. Mums tai moralinis įpareigojimas, jog smurtas ir nusikaltimai žmoniškumui niekada nepasikartotų.",
+    null
+   ],
+   [
+    "Kai meilė Tėvynei stoja į išlikimo kovą su brutaliu tautos naikinimu, idealizmas tampa pagrindine jėga, vedančia į priekį laisvus žmones. Toks buvo Adolfas Ramanauskas-Vanagas, kurio gimimo šimtmetį minime šią dieną.",
+    null
+   ],
+   [
+    "Kiekvienam vaikui reikia tėvo rankų – kad tvirtai laikytų, tėvo pečių – kad nuo jų pasaulis atsivertų, tėvo balso – kad pagirtų ir padrąsintų. Pasveikinkime savo tėčius su Tėvo diena!",
+    null
+   ],
+   [
+    "Kiekvienas vaikas - ypatingas ir brangus Lietuvai. Pasirūpinkime, kad jie augtų saugioje aplinkoje, ir padėkime jiems siekti savo svajonių!",
+    null
+   ],
+   [
+    "Kiek meilės atiduosime, kokiu rūpesčiu apglobsime, kokią atsakomybę jausime dėl mūsų vaikų nuo jų pirmųjų dienų, tokią Lietuvą matysime, kai jie taps šios šalies šeimininkais.",
+    null
+   ],
+   [
+    "Kovo 11-osios pamokos visiems laikams liks įrašytos tautos atmintyje ir širdyje: lemtingu metu mes mokame ir galime susitelkti, būti ryžtingi ir drąsūs, prisiimti atsakomybę už savo valstybę ir savo vaikų ateitį.",
+    null
+   ],
+   [
+    "Laisvė brangesnė už gyvybę. Tai - Romo Kalantos žinia, kuri jau 40 metų yra gyva mūsų atmintyje. Jo meilė Tėvynei ir jaunatviškas idealizmas įkvepia mus ir šiandien.",
+    null
+   ],
+   [
+    "Lietuvos valstybė – šiuose dviejuose žodžiuose telpa visa mūsų šalies istorija ir dabartis. Tai, kas atkovota, atkurta ir toliau kuriama. Kas artima ir brangu, kas šią dieną – Liepos 6-ąją – mus sutelkia ir vienija.",
+    null
+   ]
+  ],
+  "quotePage": "Dalia Grybauskaitė"
  },
  {
   "id": "Q153167",
@@ -92,7 +158,50 @@ window.PEOPLE = [
    "author": "Blowwhite",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File%3AValdas_Adamkus_portretas.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Ar galima ugnį užgesinti ugnimi?",
+    null
+   ],
+   [
+    "Atrodo, kai kurie žiniasklaidos kanalai tiesiog negali gyventi be sensacijų ir, jei jų neranda, paskelbia bet kokį gandą, nekreipdami dėmesio, ar tai nepakenks ...",
+    null
+   ],
+   [
+    "Bijau, kad žmonės pavargs kiekvieną dieną girdėdami tas pačias giesmes ir tiesiog spjaus į politiką, nustos ja domėtis.",
+    null
+   ],
+   [
+    "Iš šalies esame vertinami geriau, nei patys apie save manome.",
+    null
+   ],
+   [
+    "Iškilmingame Seimo posėdyje – vėl tos pačios kalbos, ne ramus įvykių vertinimas, ne pasididžiavimas laimėjimais, o kaltinimai, kaltinimai...",
+    null
+   ],
+   [
+    "Nieko nepadarysi, metai bėga, ir karta, kuri kovojo už mūsų visų laisvę, pamažu išeina.",
+    null
+   ],
+   [
+    "Ne žodžiais, o realiai mokslą ir švietimą turime padaryti mūsų valstybės prioritetų prioritetu.",
+    null
+   ],
+   [
+    "Pasiklydimas tarp trijų privačių eglių, nematant viešojo miško, yra dabar didžiausia bėda Lietuvoje.",
+    "Metiniame pranešime, 2006"
+   ],
+   [
+    "Praeitis nemiršta. Ji užrakinama atminties saugykloje.",
+    null
+   ],
+   [
+    "Visos simpatiškos moterys yra gražios.",
+    null
+   ]
+  ],
+  "quotePage": "Valdas Adamkus"
  },
  {
   "id": "Q164582",
@@ -350,7 +459,30 @@ window.PEOPLE = [
    "author": "Owned by the National Museum of Lithuania",
    "license": "CC BY-SA 2.5",
    "page": "https://commons.wikimedia.org/wiki/File%3AAntanas_Smetona_2.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Bet kai norime pasimokyti iš praeities, tai neprivalome pamiršti ir jos tamsiųjų bruožų, kad ateityje mažiau jų turėtume.",
+    null
+   ],
+   [
+    "Geras ginklas – lietuvių dvasia. Meilė Lietuvai jų tarpe dar neužgeso.",
+    null
+   ],
+   [
+    "Jei tautų gyvenimas prilygsta dramai, tai ir mes savo, kad ir mažą, partiją vaidiname. Vaidinkime pasiruošę lietuviškai! Mūsų vieta Pabaltijy. Saugokime ją. Dramoje ir mažieji vaidmenys yra būtini.",
+    null
+   ],
+   [
+    "Kas lietuviška, tas turi būti ir žmogiška.",
+    null
+   ],
+   [
+    "Kūno kultūra Lietuvos mokykloms turi rūpėti ne mažiau kaip dvasios kultūra.",
+    null
+   ]
+  ],
+  "quotePage": "Antanas Smetona"
  },
  {
   "id": "Q257779",
@@ -440,7 +572,22 @@ window.PEOPLE = [
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ARemigijus_Simasius_by_Augustas_Didzgalvis_%28cropped%29.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Gaunu daug laiškų iš žmonių, kurie žino, kaip reikia pasielgti tiek man, tiek teisėjams. Bet apmaudu, kad kai kuriais atvejais Seimo nariai irgi žino, kas yra kaltas, o kas ne.",
+    null
+   ],
+   [
+    "Telefoninės teisės laikai, kai tam tikras pareigūnas nurodinėja, kokius sprendimus priimti, tikiuosi, jau seniai praeityje.",
+    null
+   ],
+   [
+    "Vardas ir pavardė yra ne kalbos objektas, o savotiškas žmogaus „prekės ženklas“.",
+    null
+   ]
+  ],
+  "quotePage": "Remigijus Šimašius"
  },
  {
   "id": "Q719281",
@@ -559,7 +706,30 @@ window.PEOPLE = [
     "Tautiška giesmė",
     "himnas"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Geriau už teisybę laimėti priešą negu su melu draugą.",
+    null
+   ],
+   [
+    "Jaunystė turi geras savo ypatybes, turi ir paklydimus.",
+    null
+   ],
+   [
+    "Kas tai yra šiandieninė davatka, tikrai sunku atsakyti: nesinorėtų priskirti prie žemesniųjų sutvėrimų, o prie žmonių – lyg šlykštu.",
+    null
+   ],
+   [
+    "Lietuva, Tėvyne mūsų, Tu didvyrių žeme, iš praeities Tavo sūnūs te stiprybę semia.",
+    "„Tautiška giesmė“"
+   ],
+   [
+    "Tikėjimas, tai dalykas ne prievartos, o sąžinės. Kad norite tikėti – tikėkite!.. Tiktai žiūrėkite, kad jūsų darbai būtų geri! Kad nenorite tikėti – netikėkite! Žinokitės. Tiktai žiūrėkite, kad jūsų darbai būtų geri!",
+    null
+   ]
+  ],
+  "quotePage": "Vincas Kudirka"
  },
  {
   "id": "Q1291574",
@@ -912,7 +1082,58 @@ window.PEOPLE = [
     "Mindaugas",
     "drama"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Gyvenimas – malonumų indas, pripildytas kartaus pareigos ir atsakomybės gėrimo.",
+    "„Dienoraštis be datų“"
+   ],
+   [
+    "Yra tiktai vienas kelias į žmogų, ir tas kelias vadinasi Pareiga.",
+    null
+   ],
+   [
+    "Jei žmonės nebūtų saulėmis, ką reikštų viena saulė aukštai danguje.",
+    null
+   ],
+   [
+    "Suprasti žmogų, padėti jam pažinti save, pažadinti tą galią, kuri slypi jame, o svarbiausia – meilę ir pagarbą į save panašiam, – toks būtų bendriausiais žodžiais mūsų uždavinys.",
+    null
+   ],
+   [
+    "Suprasti žmogų! Tai be galo daug, beveik nepasiekiama, nes kiekvienas supranta tik tiek, kiek randa savyje, kiek turi savyje. Taigi: suprasti save – suprasti kitą, suprasti kitą – suprasti save.",
+    "„Dienoraštis be datų“"
+   ],
+   [
+    "Žmogus bent sykį privalo parodyti liežuvį savo baimei.",
+    null
+   ],
+   [
+    "Žmogus įgyja vertę tiktai realizuodamas savo kūrybinį ir moralinį turinį.",
+    null
+   ],
+   [
+    "Žmogus – kaip raidė knygoje, kurios pavadinimas žmonija. Tiktai pažindami raides, pradedame skaityti.",
+    null
+   ],
+   [
+    "Žmogus negali suvokti Nebūties – todėl, kad jis yra Būtis.",
+    null
+   ],
+   [
+    "Žmogus per skausmą, per kančią, siekdamas katarsio, daugiau pažįsta, plačiau ir giliau pamato.",
+    null
+   ],
+   [
+    "Atrandam, norim, trokštam, siekiam savo laiką ir save pralenkti, einame ne milimetrais – sieksniais, tartum karštą plieną lankstom lemtį.",
+    null
+   ],
+   [
+    "Iš skausmo gimsta gražesnio, šviesesnio, jautresnio, doresnio gyvenimo ilgesys.",
+    null
+   ]
+  ],
+  "quotePage": "Justinas Marcinkevičius"
  },
  {
   "id": "Q6438276",
@@ -956,7 +1177,26 @@ window.PEOPLE = [
     "Silva rerum",
     "romanų ciklas"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Apie kiekvieną kraštą galima spęsti iš jo išviečių: anglai, pasirodo, jau turėjo išradę net mokslinį prietaisą tvarkingam ir švariam šikimui palengvinti.",
+    "„Silva Rerum IV“"
+   ],
+   [
+    "Gyvenimas tėra ne kas kita, kaip užkratas, plintantis lytiniu būdu ir ankščiau ar vėliau pasibaigiantis mirtimi.",
+    "„Silva Rerum II“"
+   ],
+   [
+    "Kalbėdamiesi apie praeitį ir apie dabartį, tik ne apie ateitį, kurios jiems su kiekviena diena vis mažėjo, tad ko apie tokį dylantį tarsi puspadis ir puspadžio nevertą dalyką jiems buvo kalbėtis?",
+    "„Silva Rerum“"
+   ],
+   [
+    "Meilė – tai laimingiausias beprotybės pavidalas, bet dėl to nė kiek ne mažiau pavojingas.",
+    "„Silva Rerum“"
+   ]
+  ],
+  "quotePage": "Kristina Sabaliauskaitė"
  },
  {
   "id": "Q187907",
@@ -1181,7 +1421,58 @@ window.PEOPLE = [
     "Miške",
     "simfoninė poema"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Meilė – tai akimirka, švystelėjanti visų saulių ir žvaigždžių visatos spindesiu.",
+    null
+   ],
+   [
+    "Meilė – tai saulėtekis, vidurdienis, ilgas ir kaitrus, ir vakaras, stebuklingas ir tylus, o ją pagimdė ilgesys.",
+    null
+   ],
+   [
+    "Meilė – tai stiprūs ir balti sparnai.",
+    null
+   ],
+   [
+    "Meilė – tai vieškelis į saulę, grįstas aštriais deimantais, kuriuo turi eiti basas.",
+    null
+   ],
+   [
+    "Aš visuomet trokštu, kad būtum žmogus toks, kaip kad aš suprantu, t. y. žmogus, kuris viską jaučia, supranta ir siekia tiesos, gėrio ir grožio.",
+    null
+   ],
+   [
+    "Kad būtum žmogus, argi būtinai reikia turėti ant kaktos prilipdytą ženklą, t. y. būti kurpium, inžinierium, kunigu ar muziku?",
+    null
+   ],
+   [
+    "Kaip tai nuostabu būti reikalingam žmonėms ir jausti šviesą savo delnuose.",
+    null
+   ],
+   [
+    "Kuo plačiau sparnus išskleis, kuo didesnį ratą apsuks, tuo bus laimingesnis žmogus.",
+    null
+   ],
+   [
+    "Nėra žmogaus, kuris gilindamasis į save, sulauktų linksmų rezultatų.",
+    null
+   ],
+   [
+    "Piktas žmogus man atrodo nenormalus ir ne kartą pasirodo kaip labai idomus fenomenas, tartum būtų klaidingos idėjos supainiotas.",
+    null
+   ],
+   [
+    "Aš esu pasiryžęs visus savo buvusius ir būsimus darbus skirti Lietuvai.",
+    null
+   ],
+   [
+    "Bet reikia turėti šviesos su savimi, iš savęs, kad šviestum tamsybėse visiems ant kelio stovintiems, kad jie išvydę patys rastų šviesos savyje ir eitų savo keliu, kad nestovėtų tamsybėse.",
+    null
+   ]
+  ],
+  "quotePage": "Mikalojus Konstantinas Čiurlionis"
  },
  {
   "id": "Q459219",
@@ -1653,7 +1944,22 @@ window.PEOPLE = [
     "Laukinis šuo dingo",
     "albumas"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Gink savo liūdesį lauk. Ar žinai? Vasaris nebus amžinai.",
+    "Vasaris"
+   ],
+   [
+    "Aš sakyčiau: vaikučiai, nebijokite nieko – nei mirties, nei mokyklos, nei blogų pažymių. Aš sakyčiau: vaikučiai, kad tik jūs žinotumėt, kaip visa tai nesvarbu, nesvarbu, nesvarbu...",
+    "Nesvarbu"
+   ],
+   [
+    "Jei stebuklai tiktai knygose, jei stebuklai tiktai filmuose, kam aš meldžiuosi?",
+    "Чудеса"
+   ]
+  ],
+  "quotePage": "Alina Orlova"
  },
  {
   "id": "Q11003717",
@@ -2191,7 +2497,26 @@ window.PEOPLE = [
     "Walden",
     "filmas"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Aš galvoju, kad visai nesvarbu, kokioj gamtoj, kokiam gamtovaizdy žmogus, tauta gyvena. Kas svarbu, yra tai, ką jis į tą gamtovaizdį deda.",
+    "„Laiškai iš niekur“"
+   ],
+   [
+    "Iš žemės ir dangaus atėjom, į dangų ir žemę grįšim. Nebent, pakeliui, pasiklysim.",
+    null
+   ],
+   [
+    "Miestuose per daug cemento ir batų, batukų. Kultūra yra basose kojose.",
+    "„Laiškai iš niekur“"
+   ],
+   [
+    "Pasidaryt mažesniam reikia daug laiko.",
+    null
+   ]
+  ],
+  "quotePage": "Jonas Mekas"
  },
  {
   "id": "Q297750",
@@ -3059,7 +3384,34 @@ window.PEOPLE = [
    "author": "Philippe Buissin",
    "license": "European Parliament",
    "page": "https://commons.wikimedia.org/wiki/File%3APetras_Gra%C5%BEulis_1721738788097_20240723_EP-171120A_PB9_105_%28cropped%29.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Aš noriu išlaisvinti jus, žiniasklaidą, kad būtumėte laisvi, ne taip, kaip sovietmečiu, kai buvo valdoma žiniasklaida.",
+    null
+   ],
+   [
+    "Jeigu Prezidentas V. Adamkus galėjo gyventi Šiauliuose ir trejus metus nuolat važinėti į Ameriką ir dirbti Čikagoje, tai vieną kartą grįžti iš Maltos ir balsuoti nėra didelė problema.",
+    null
+   ],
+   [
+    "Dabar R. Žemaitaitis kaip koks, kaip ten sakė prezidentė ant to žurnalisto, skalikas. Konservatorių skalikas.",
+    null
+   ],
+   [
+    "Niekas taip nenorėtų padidinti atlyginimų dvigubai mokytojams, gydytojams, kaip premjeras ir valdančioji dauguma.",
+    null
+   ],
+   [
+    "Partija „Tvarka ir teisingumas“ be Rolando Pakso tėra medžiotojų būrelis.",
+    null
+   ],
+   [
+    "Žmogaus teisių komitete aš turiu didžiausią moralinę teisę iš visų Seimo narių dalyvauti, nes buvau narys Lietuvoje veikusios Helsinkio grupės, kuri gynė sovietmečio žmogaus teises. Tai yra tęstinumas.",
+    null
+   ]
+  ],
+  "quotePage": "Petras Gražulis"
  },
  {
   "id": "Q345625",
@@ -3429,7 +3781,38 @@ window.PEOPLE = [
    "author": "Juliux",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ATamkevicius.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Ateityje vieni liks įšalę savo klaidose, tarsi mamutai kur nors Arktikoje, kiti šiek tiek pasikeis, o treti išmirs ir jų vietą užims protingesni žurnalistai, redaktoriai ir leidėjai.",
+    "2007-06-29"
+   ],
+   [
+    "Didžiausia praraja yra tarp organizacijų, kurios siekia diegti krikščioniškąsias vertybes, ir verslo pasaulio, kuriame vyksta arši kova už būvį, stengiamasi kitus suniekinti.",
+    "2007-03-23"
+   ],
+   [
+    "Jeigu žmonės gerai suvoktų savo atsakomybę ir sąžiningai dirbtų, neatpažintume Lietuvos – gyventume ir gražiau, ir turtingiau.",
+    "2007-03-23"
+   ],
+   [
+    "Kai vyskupai buvo susirinkę pas Prezidentą, aš pasiūliau tokią mintį: sukvieskime visus televizijos šou vedėjus, žvaigždes ir pasakykime, kad į juos žiūri jaunimas, paaugliai ir jie galėtų tam jaunimui labai daug duoti.",
+    "2007-03-23"
+   ],
+   [
+    "Nors laisvė yra gana sunki, bet privalome rinktis sąžiningą kelią, žmogaus jėgoms jis yra tikrai įmanomas.",
+    "2007-03-23"
+   ],
+   [
+    "Per visą nepriklausomybės laikotarpį žmonės dažniausiai buvo maitinami skaitalais apie nusikaltimus, erotiką ir niekingas sensacijas, todėl šiandien turime, ką turime.",
+    "2007-06-29"
+   ],
+   [
+    "Sakraliniame mene neturėtų dominuoti nei pesimizmas, nei desperacija.",
+    "2007-03-23"
+   ]
+  ],
+  "quotePage": "Sigitas Tamkevičius"
  },
  {
   "id": "Q932413",
@@ -3740,7 +4123,26 @@ window.PEOPLE = [
     "Dėdės ir dėdienės",
     "apysaka"
    ]
-  ]
+  ],
+  "quotes": [
+   [
+    "Gamta – pasaulio kūrėjo šventykla.",
+    null
+   ],
+   [
+    "Jei nori surasti gyvenimo kelią, ieškok jo taurių knygų puslapiuose.",
+    null
+   ],
+   [
+    "Mūsų iškilmės girtos ir dažniausiai beprasmės.",
+    null
+   ],
+   [
+    "Skaitymas – didelis malonumas kultūringam žmogui.",
+    null
+   ]
+  ],
+  "quotePage": "Juozas Tumas-Vaižgantas"
  },
  {
   "id": "Q707346",
@@ -5202,7 +5604,7 @@ window.PEOPLE = [
   "img": null,
   "clue": "Taiklus atakuojantis gynėjas, trumpai žaidęs NBA.",
   "aka": [],
-  "fame": 69
+  "fame": 70
  },
  {
   "id": "Q335767",
@@ -5967,7 +6369,34 @@ window.PEOPLE = [
    "author": "Unknown authorUnknown author",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Jablonskis.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Kalba yra didis, tautos statytas paminklas.",
+    null
+   ],
+   [
+    "Kalboje tauta pasisako, kas esanti, ko verta. Tautos kalboje yra išdėta visa jos prigimtis – istorija, būdo ypatybės, siela, dvasia.",
+    null
+   ],
+   [
+    "Maža garbė svetimom kalbom kalbėti, didi gėda savos gerai nemokėti.",
+    null
+   ],
+   [
+    "Norint savo kalbos išmokti ir eiti paskui – su savo plunksna – į žmones, reikia mokėti pirmiausia žmonių dainos, pasakos, priežodžiai suprasti ir jų kalbos turtais brangenybėmis stebėtis.",
+    null
+   ],
+   [
+    "Tautos dainų kalba – neišsakoma galybė. Ji žmogaus širdį veria, gaivina, žmogų į aukštybes kelia, ir klausomės jos – nemurmėdami, grožėdamies.",
+    null
+   ],
+   [
+    "Tautos kalba yra ne vienų jos žodžių, gražių ir negražių, rinkinys – ne pats jo žodynas. Tautos kalba yra visa, kas atskiriesiems jos žodžiams gyvybės ir galingumo duoda.",
+    null
+   ]
+  ],
+  "quotePage": "Jonas Jablonskis"
  },
  {
   "id": "Q984135",
@@ -6765,7 +7194,22 @@ window.PEOPLE = [
    "author": "Jan Matejko",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AVytautas_dydysis.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Gerumu ir pikčiausią žvėrį prisijaukinsi.",
+    null
+   ],
+   [
+    "Laiko nustoja tas, kurs jo laukia.",
+    null
+   ],
+   [
+    "Man geriau patinka, kai kas kalba ne taip gražiai, bet teisingai.",
+    null
+   ]
+  ],
+  "quotePage": "Vytautas Didysis"
  },
  {
   "id": "Q54049",
@@ -6993,7 +7437,7 @@ window.PEOPLE = [
   "img": "img/Q16465742.jpg",
   "clue": "Vienuolė ir disidentė, platinusi „Lietuvos Katalikų Bažnyčios kroniką“.",
   "aka": [],
-  "fame": 39,
+  "fame": 40,
   "emoji": [
    "🙏",
    "👩",
@@ -8696,7 +9140,58 @@ window.PEOPLE = [
    "author": "Adomas Kliučinskis, uploaded by Rimantas Lazdynas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3APe%C4%8Dkauskait%C4%97Marija.jpg"
-  }
+  },
+  "quotes": [
+   [
+    "Buvai gyvybė mano gyvenimo, dvasia mano dvasios; Saulė mano!..",
+    null
+   ],
+   [
+    "Ir štai aš, pelenas ir dulkė, tarp pelenų ir dulkių vaikščiojanti, jaučiu savyje amžinybę ir begalybę.",
+    null
+   ],
+   [
+    "Juo mažiau žmogus jaučia, juo mažesnis jis yra žmogus.",
+    null
+   ],
+   [
+    "Kaip gera viskas, kas su tavim, kaip geras tu pats, kiekviena mintis, kiekvienas tavo žodis.",
+    null
+   ],
+   [
+    "Kaip kvaila ir juokinga dėti savo širdį į tai, kas turi savyje mirties grūdą, gaudyti nykstančius šešėlius.",
+    null
+   ],
+   [
+    "Kaipgi mylinčioji siela nepažins mylimos sielos?",
+    null
+   ],
+   [
+    "Kur bebūtum, į kokią visuomenės dykvietę nepatektum, turi susikurti kad ir mažą, bet žydinčią oazę.",
+    null
+   ],
+   [
+    "Laimė yra trumpa malonė, kurią teikti gyvenimas nėra įpareigotas. Pareigų turi tik žmogus.",
+    null
+   ],
+   [
+    "Lėlutė – tai žmogaus kūnas, o drugys – siela.",
+    null
+   ],
+   [
+    "Man rodos, kad pasitenkinimo gyvenimu paslaptis teatspėjama tokiu būdu: žmogus neprivalo per daug reikalauti iš gyvenimo.",
+    null
+   ],
+   [
+    "Ne vergovė, o tarnystė – mano gyvenimo principas.",
+    null
+   ],
+   [
+    "Nuostabi mįslė yra žmogaus siela.",
+    null
+   ]
+  ],
+  "quotePage": "Šatrijos Ragana"
  },
  {
   "id": "Q4972658",
@@ -9134,7 +9629,30 @@ window.PEOPLE = [
    "author": "Unknown authorUnknown author",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AM._Martinaitis_1985.png"
-  }
+  },
+  "quotes": [
+   [
+    "Dabar gyvename poetinės infliacijos metą, pasklido daug nuvertėjusių tekstų, kuriems beveik joks vertybinis matas nebetaikomas.",
+    null
+   ],
+   [
+    "Kalba yra mano pastogė, kur užgimiau.",
+    null
+   ],
+   [
+    "Kalba kūrenasi kaip amžinoji ugnis. / Kiekvienas į ją praeidamas meta ir meta malkas.",
+    null
+   ],
+   [
+    "Ne kiekvienas mokantis skaityti ir net skaitantis knygas jau yra skaitytojas.",
+    null
+   ],
+   [
+    "Tauta yra tai, kas žmoguje ima klykti, kai ją žudo.",
+    null
+   ]
+  ],
+  "quotePage": "Marcelijus Martinaitis"
  },
  {
   "id": "Q1289688",
@@ -9154,7 +9672,22 @@ window.PEOPLE = [
   "img": null,
   "clue": "Poetas, dramaturgas ir vertėjas iš Dzūkijos.",
   "aka": [],
-  "fame": 49
+  "fame": 49,
+  "quotes": [
+   [
+    "Esi miniatiūrinis amžių žaislelis ant demonų delno – vargšas lietuvis.",
+    null
+   ],
+   [
+    "Metafora – paukštis, kuris vienu sparnu plasnoja erdvėj.",
+    null
+   ],
+   [
+    "Poezija – tarp dviejų žodžių ar periodų uždaryta dvasia, tai, kas nepagaunama.",
+    null
+   ]
+  ],
+  "quotePage": "Sigitas Geda"
  },
  {
   "id": "Q725299",

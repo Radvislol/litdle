@@ -8,6 +8,7 @@
   const HINT_AT = { clue: 4, initials: 8, photo: 12 }; // classic: guesses before each hint unlocks
   const EXTRA_AT = { field: 5, clue: 8 };               // emoji, works, photo: misses before these show
   const PIXELS = [6, 9, 13, 19, 28, 42];                // photo: columns of pixels after 0, 1, 2… misses
+  const QUOTES_SHOWN = 3;                               // quote: how many of the person's quotes a round uses
   const CLOSE_YEARS = 5;            // ages this close turn yellow
   const TZ = "Europe/Vilnius";
 
@@ -17,19 +18,20 @@
     emoji: { label: "Emoji", title: "Kas slepiasi už šių emoji?", how: "Kiekviena klaida atveria dar vieną emoji.", store: "day:emoji", stats: "stats:emoji", share: "Litdle Emoji", pool: p => p.emoji && p.emoji.length },
     works: { label: "Kūriniai", title: "Kieno šie kūriniai?", how: "Kiekviena klaida atveria dar vieną šio žmogaus kūrinį.", store: "day:works", stats: "stats:works", share: "Litdle Kūriniai", pool: p => p.works && p.works.length },
     photo: { label: "Nuotrauka", title: "Kas šioje nuotraukoje?", how: "Kiekviena klaida padaro nuotrauką ryškesnę.", store: "day:photo", stats: "stats:photo", share: "Litdle Nuotrauka", pool: p => p.img },
+    quote: { label: "Citata", title: "Kas tai pasakė?", how: "Kiekviena klaida atveria dar vieną šio žmogaus citatą.", store: "day:quote", stats: "stats:quote", share: "Litdle Citata", pool: p => p.quotes && p.quotes.length >= QUOTES_SHOWN },
     endless: { label: "Begalinis", store: "endless", how: "Klasikinės taisyklės, o raundų kiek tik nori." },
   };
-  const DAILY = ["classic", "emoji", "works", "photo"];
+  const DAILY = ["classic", "emoji", "works", "photo", "quote"]; // also the puzzle kinds endless mode can deal
 
-  // role key -> [masculine, feminine] label
+  // role key -> [masculine, feminine] label. \u00AD (soft hyphen) marks where a long word may wrap in a tile.
   const ROLES = {
     president: ["Prezidentas", "Prezidentė"], pm: ["Premjeras", "Premjerė"], minister: ["Ministras", "Ministrė"],
-    mp: ["Seimo narys", "Seimo narė"], mep: ["Europarlamentaras", "Europarlamentarė"], mayor: ["Meras", "Merė"],
+    mp: ["Seimo narys", "Seimo narė"], mep: ["Europarla\u00ADmentaras", "Europarla\u00ADmentarė"], mayor: ["Meras", "Merė"],
     economist: ["Ekonomistas", "Ekonomistė"], diplomat: ["Diplomatas", "Diplomatė"], engineer: ["Inžinierius", "Inžinierė"],
     musicologist: ["Muzikologas", "Muzikologė"], professor: ["Profesorius", "Profesorė"], police: ["Pareigūnas", "Pareigūnė"],
-    pilot: ["Lakūnas", "Lakūnė"], chess: ["Šachmatininkas", "Šachmatininkė"], publicist: ["Publicistas", "Publicistė"],
+    pilot: ["Lakūnas", "Lakūnė"], chess: ["Šachmati\u00ADninkas", "Šachmati\u00ADninkė"], publicist: ["Publicistas", "Publicistė"],
     lawyer: ["Teisininkas", "Teisininkė"], showman: ["Šoumenas", "Šoumenė"], tvhost: ["TV vedėjas", "TV vedėja"],
-    doctor: ["Gydytojas", "Gydytoja"], writer: ["Rašytojas", "Rašytoja"], composer: ["Kompozitorius", "Kompozitorė"],
+    doctor: ["Gydytojas", "Gydytoja"], writer: ["Rašytojas", "Rašytoja"], composer: ["Kompozi\u00ADtorius", "Kompozitorė"],
     partisan: ["Partizanas", "Partizanė"], officer: ["Karininkas", "Karininkė"], teacher: ["Mokytojas", "Mokytoja"],
     bishop: ["Vyskupas", "Vyskupė"], priest: ["Kunigas", "Kunigė"], poet: ["Poetas", "Poetė"],
     director: ["Režisierius", "Režisierė"], archaeologist: ["Archeologas", "Archeologė"], semiotician: ["Semiotikas", "Semiotikė"],
@@ -38,21 +40,21 @@
     actor: ["Aktorius", "Aktorė"], journalist: ["Žurnalistas", "Žurnalistė"], activist: ["Aktyvistas", "Aktyvistė"],
     comedian: ["Komikas", "Komikė"], chef: ["Kulinaras", "Kulinarė"], filmmaker: ["Kino kūrėjas", "Kino kūrėja"],
     basketball: ["Krepšininkas", "Krepšininkė"], coach: ["Treneris", "Trenerė"], swimmer: ["Plaukikas", "Plaukikė"],
-    athlete: ["Lengvaatletis", "Lengvaatletė"], strongman: ["Galiūnas", "Galiūnė"], pentathlete: ["Penkiakovininkas", "Penkiakovininkė"],
-    tennis: ["Tenisininkas", "Tenisininkė"], footballer: ["Futbolininkas", "Futbolininkė"], racer: ["Lenktynininkas", "Lenktynininkė"],
+    athlete: ["Lengva\u00ADatletis", "Lengvaatletė"], strongman: ["Galiūnas", "Galiūnė"], pentathlete: ["Penkiakovi\u00ADninkas", "Penkiakovi\u00ADninkė"],
+    tennis: ["Tenisininkas", "Tenisininkė"], footballer: ["Futboli\u00ADninkas", "Futbolininkė"], racer: ["Lenktyni\u00ADninkas", "Lenktyni\u00ADninkė"],
     shooter: ["Šaulys", "Šaulė"], rebel: ["Sukilėlis", "Sukilėlė"], philosopher: ["Filosofas", "Filosofė"],
     historian: ["Istorikas", "Istorikė"], cardinal: ["Kardinolas", "Kardinolė"], scientist: ["Mokslininkas", "Mokslininkė"],
     pianist: ["Pianistas", "Pianistė"], dj: ["Didžėjus", "Didžėja"], producer: ["Prodiuseris", "Prodiuserė"],
     designer: ["Dizaineris", "Dizainerė"], businessman: ["Verslininkas", "Verslininkė"], rower: ["Irkluotojas", "Irkluotoja"],
-    cyclist: ["Dviratininkas", "Dviratininkė"], boxer: ["Boksininkas", "Boksininkė"], wrestler: ["Imtynininkas", "Imtynininkė"],
+    cyclist: ["Dvirati\u00ADninkas", "Dviratininkė"], boxer: ["Boksininkas", "Boksininkė"], wrestler: ["Imtynininkas", "Imtynininkė"],
     skater: ["Šokėjas ant ledo", "Šokėja ant ledo"], dancer: ["Šokėjas", "Šokėja"], violinist: ["Smuikininkas", "Smuikininkė"],
     architect: ["Architektas", "Architektė"], artist: ["Menininkas", "Menininkė"], sculptor: ["Skulptorius", "Skulptorė"],
-    photographer: ["Fotografas", "Fotografė"], illustrator: ["Iliustratorius", "Iliustratorė"], playwright: ["Dramaturgas", "Dramaturgė"],
+    photographer: ["Fotografas", "Fotografė"], illustrator: ["Iliustra\u00ADtorius", "Iliustratorė"], playwright: ["Dramaturgas", "Dramaturgė"],
     mathematician: ["Matematikas", "Matematikė"], naturalist: ["Gamtininkas", "Gamtininkė"], geographer: ["Geografas", "Geografė"],
-    pharmacist: ["Vaistininkas", "Vaistininkė"], librarian: ["Bibliotekininkas", "Bibliotekininkė"], publisher: ["Leidėjas", "Leidėja"],
-    banker: ["Finansininkas", "Finansininkė"], signatory: ["Signataras", "Signatarė"], dissident: ["Disidentas", "Disidentė"],
+    pharmacist: ["Vaistininkas", "Vaistininkė"], librarian: ["Biblioteki\u00ADninkas", "Biblioteki\u00ADninkė"], publisher: ["Leidėjas", "Leidėja"],
+    banker: ["Finansi\u00ADninkas", "Finansininkė"], signatory: ["Signataras", "Signatarė"], dissident: ["Disidentas", "Disidentė"],
     nun: ["Vienuolis", "Vienuolė"], booksmuggler: ["Knygnešys", "Knygnešė"], outlaw: ["Plėšikas", "Plėšikė"],
-    grandduke: ["Didysis kunigaikštis", "Didžioji kunigaikštienė"], duke: ["Kunigaikštis", "Kunigaikštienė"],
+    grandduke: ["Didysis kunigaikštis", "Didžioji kunigaikš\u00ADtienė"], duke: ["Kunigaikštis", "Kunigaikš\u00ADtienė"],
     king: ["Karalius", "Karalienė"], skier: ["Slidininkas", "Slidininkė"],
   };
   const COUNTRY_SHORT = { "Jungtinės Amerikos Valstijos": "JAV" };
@@ -69,7 +71,9 @@
   // "Best-known" = top half by fame (Wikipedia editions + lt.wikipedia page views), used by endless mode.
   const FAME_CUT = (() => { const f = PEOPLE.map(p => p.fame || 0).sort((a, b) => b - a); return f[Math.floor(f.length / 2)] || 0; })();
   const isKnown = p => (p.fame || 0) >= FAME_CUT;
+  const fitsKind = (p, k) => !MODES[k].pool || !!MODES[k].pool(p);
   const MIN_FIELD = 5; // endless filter chips only for fields big enough to play several rounds in
+  const MIN_CHIP = 3;  // …and only while the chosen puzzle and level leave at least this many people in it
   const FIELDS = [...new Set(PEOPLE.map(p => p.field))]
     .filter(f => PEOPLE.filter(p => p.field === f).length >= MIN_FIELD)
     .sort((a, b) => a.localeCompare(b, "lt"));
@@ -100,6 +104,7 @@
   }
   const utc = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
   const dayNumber = iso => Math.round((utc(iso) - utc(EPOCH)) / 864e5);
+  const dayIso = n => new Date(utc(EPOCH) + n * 864e5).toISOString().slice(0, 10);
   const ltDate = iso => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8)} d.`;
 
   function mulberry32(a) {
@@ -120,6 +125,13 @@
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+
+  const hashStr = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+  // The quotes a round shows: the same three for everyone on a given day, a fresh three in each endless round.
+  function roundQuotes(t, seed) {
+    const order = shuffle(t.quotes.map((_, i) => i), mulberry32(hashStr(t.id) ^ seed));
+    return order.slice(0, QUOTES_SHOWN).map(i => t.quotes[i]);
   }
 
   // Daily answers come from js/schedule.js, fixed in advance so adding people never changes past days.
@@ -172,44 +184,63 @@
   let mode = "classic";
   let today = vilniusParts().date;
   let state;
+  let archiveN = null; // day index of a past puzzle being replayed from the archive, or null for today
 
-  function savedDaily(m) {
-    const n = dayNumber(today), target = targetFor(m, n);
+  // Which puzzle is on screen: the daily mode itself, or the kind endless mode is dealing.
+  const kind = () => mode === "endless" ? state.kind : mode;
+
+  // Today's saved game in a daily mode, or a past day's if `day` is given.
+  // A day that has passed is replayed from the archive copy; before that it may still be in the main slot.
+  function savedDaily(m, day = today) {
+    const target = targetFor(m, dayNumber(day));
+    const old = day !== today && store.get("archive:" + m, {})[day];
+    if (old && old.target === target.id) return old;
     const saved = store.get(MODES[m].store, null);
-    return saved && saved.day === today && saved.target === target.id ? saved : null;
+    return saved && saved.day === day && saved.target === target.id ? saved : null;
   }
   function loadState() {
     today = vilniusParts().date;
+    if (archiveN != null && archiveN >= dayNumber(today)) archiveN = null;
     if (mode !== "endless") {
-      const n = dayNumber(today), target = targetFor(mode, n), saved = savedDaily(mode);
-      state = saved ? { ...saved, target } : { day: today, target, guesses: [], won: false, hint: null };
+      const n = archiveN ?? dayNumber(today), day = dayIso(n), target = targetFor(mode, n), saved = savedDaily(mode, day);
+      state = saved ? { ...saved, target } : { day, target, guesses: [], won: false, hint: null };
       state.number = n + 1;
     } else {
-      const saved = store.get("endless", null);
-      if (saved && BY_ID[saved.target]) state = { ...saved, target: BY_ID[saved.target] };
+      const saved = store.get("endless", null), k = endlessKind();
+      if (saved && BY_ID[saved.target] && (saved.kind || "classic") === k && fitsKind(BY_ID[saved.target], k)) state = { ...saved, kind: k, target: BY_ID[saved.target] };
       else { state = newEndless(); saveState(); } // save now, so a reload keeps the same person
     }
     state.hint ??= null;
   }
   function saveState() {
-    store.set(MODES[mode].store, { ...state, target: state.target.id });
+    const s = { ...state, target: state.target.id };
+    if (mode !== "endless" && state.day !== today) {
+      // a past day: kept apart from today's game, and only the 120 most recent are remembered
+      const key = "archive:" + mode, all = store.get(key, {});
+      delete s.number; all[state.day] = s;
+      const days = Object.keys(all).sort();
+      days.slice(0, Math.max(0, days.length - 120)).forEach(d => delete all[d]);
+      store.set(key, all);
+    } else store.set(MODES[mode].store, s);
   }
   const misses = () => state.guesses.filter(id => id !== state.target.id).length;
   const isDone = () => state.won || state.gaveUp;
 
   // Endless mode deals from a shuffled deck: everyone in the chosen field comes up once before anyone
-  // repeats, today's classic answer is never dealt, and a new deck never starts with the last person.
+  // repeats, today's answer for that puzzle is never dealt, and a new deck never starts with the last person.
+  // Each puzzle kind only deals people it has material for (emoji, works or a photo).
+  function endlessKind() { const k = store.get("endlessKind", "classic"); return DAILY.includes(k) ? k : "classic"; }
   function endlessFilter() { const f = store.get("endlessFilter", "all"); return FIELDS.includes(f) ? f : "all"; }
   function endlessLevel() { return store.get("endlessLevel", "known") === "all" ? "all" : "known"; }
-  const inEndlessPool = (p, filter = endlessFilter(), level = endlessLevel()) =>
-    (filter === "all" || p.field === filter) && (level === "all" || isKnown(p));
+  const inEndlessPool = (p, filter = endlessFilter(), level = endlessLevel(), k = endlessKind()) =>
+    fitsKind(p, k) && (filter === "all" || p.field === filter) && (level === "all" || isKnown(p));
   function drawEndless(prevId) {
-    const filter = endlessFilter(), level = endlessLevel(), key = filter + "|" + level;
-    const dailyId = targetFor("classic", dayNumber(today)).id;
+    const k = endlessKind(), filter = endlessFilter(), level = endlessLevel(), key = [k, filter, level].join("|");
+    const dailyId = targetFor(k, dayNumber(today)).id;
     let pool = PEOPLE.filter(p => inEndlessPool(p) && p.id !== dailyId).map(p => p.id);
     if (!pool.length) pool = PEOPLE.filter(p => inEndlessPool(p)).map(p => p.id);
     if (!pool.length) pool = PEOPLE.filter(p => inEndlessPool(p, filter, "all")).map(p => p.id); // no well-known people in this field
-    if (!pool.length) pool = PEOPLE.map(p => p.id);
+    if (!pool.length) pool = PEOPLE.filter(p => fitsKind(p, k)).map(p => p.id);
     const deck = store.get("endlessDeck", null);
     const valid = deck && deck.filter === key && Array.isArray(deck.ids);
     let ids = valid ? deck.ids.filter(id => pool.includes(id) && id !== prevId) : [];
@@ -222,7 +253,7 @@
     return BY_ID[next];
   }
   function newEndless(prevId) {
-    return { target: drawEndless(prevId), guesses: [], won: false, gaveUp: false, hint: null };
+    return { kind: endlessKind(), target: drawEndless(prevId), seed: randInt(2 ** 31), guesses: [], won: false, gaveUp: false, hint: null };
   }
   function startNewEndless() {
     const prev = state && mode === "endless" ? state.target.id : null;
@@ -243,14 +274,16 @@
     st.dist[k] = (st.dist[k] || 0) + 1;
     store.set(key, st);
   }
+  const endlessStatsKey = k => k === "classic" ? "statsEndless" : "statsEndless:" + k;
   function recordEndless(won) {
-    const st = store.get("statsEndless", { played: 0, won: 0, guesses: 0, best: null });
+    const key = endlessStatsKey(state.kind || "classic");
+    const st = store.get(key, { played: 0, won: 0, guesses: 0, best: null });
     st.played++;
     if (won) {
       st.won++; st.guesses += state.guesses.length;
       st.best = st.best == null ? state.guesses.length : Math.min(st.best, state.guesses.length);
     }
-    store.set("statsEndless", st);
+    store.set(key, st);
   }
   function renderStats() {
     const rows = DAILY.map(m => {
@@ -269,10 +302,9 @@
       const v = st.dist[k] || 0;
       return `<div class="bar${k === todayK ? " today" : ""}"><span>${k === 10 ? "10+" : k}</span><i style="width:${Math.max(6, v / max * 100)}%">${v}</i></div>`;
     }).join("");
-    const se = store.get("statsEndless", { played: 0, won: 0, guesses: 0, best: null });
-    $("#stats-endless").textContent = se.played
-      ? `Sužaista ${se.played}, atspėta ${se.won}${se.won ? `, vidutiniškai ${(se.guesses / se.won).toFixed(1)} spėjimo, geriausiai per ${se.best}` : ""}.`
-      : "Dar nežaidei.";
+    const lines = DAILY.map(k => [k, store.get(endlessStatsKey(k), null)]).filter(([, se]) => se && se.played)
+      .map(([k, se]) => `<li><b>${MODES[k].label}:</b> sužaista ${se.played}, atspėta ${se.won}${se.won ? `, vidutiniškai ${(se.guesses / se.won).toFixed(1)} spėjimo, geriausiai per ${se.best}` : ""}.</li>`);
+    $("#stats-endless").innerHTML = lines.length ? `<ul class="plain">${lines.join("")}</ul>` : "Dar nežaidei.";
   }
 
   // ---------- shared pieces ----------
@@ -297,7 +329,7 @@
   function rolesHtml(g, f) {
     const labels = g.roles.map(k => (ROLES[k] || [k, k])[f]);
     const more = labels.length > 3 ? ` <span class="more">+${labels.length - 3}</span>` : "";
-    return `<span class="roles${labels.length > 2 ? " many" : ""}" title="${esc(labels.join(", "))}">${esc(labels.slice(0, 3).join(", "))}${more}</span>`;
+    return `<span class="roles${labels.length > 2 ? " many" : ""}" title="${esc(labels.join(", ").replace(/\u00AD/g, ""))}">${esc(labels.slice(0, 3).join(", "))}${more}</span>`;
   }
   // A single long word (Novorosijskas, Stebeikėliai) gets a smaller size instead of breaking mid-word.
   const longWord = s => Math.max(0, ...String(s ?? "").split(/\s+/).map(w => w.length)) > 11 ? `<span class="long">${esc(s)}</span>` : esc(s);
@@ -335,7 +367,7 @@
 
   function renderHints() {
     const box = $("#hints");
-    box.hidden = !(mode === "classic" || mode === "endless");
+    box.hidden = kind() !== "classic";
     if (box.hidden) return;
     const n = state.guesses.length, done = isDone();
     box.querySelectorAll(".hint").forEach(btn => {
@@ -380,18 +412,28 @@
 
   function renderStage() {
     const stage = $("#stage");
-    stage.hidden = !(mode === "emoji" || mode === "works" || mode === "photo");
+    const k = kind();
+    stage.hidden = k === "classic";
+    stage.dataset.kind = k;
     if (stage.hidden) return;
     const t = state.target, m = misses(), done = isDone();
-    const key = mode + ":" + t.id;
+    const key = mode + ":" + k + ":" + t.id;
     const before = lastShown.key === key ? lastShown.n : Infinity;
     let shown;
-    if (mode === "emoji") {
+    if (k === "emoji") {
       shown = done ? t.emoji.length : Math.min(t.emoji.length, 1 + m);
       stage.innerHTML = `<div class="emoji-row" role="img" aria-label="Emoji užuominos">${t.emoji.map((e, i) =>
         i < shown ? `<div class="emoji-slot${i >= before ? " new" : ""}">${esc(e)}</div>` : `<div class="emoji-slot hidden">${i + 1}</div>`
       ).join("")}</div>${extrasHtml()}`;
-    } else if (mode === "works") {
+    } else if (k === "quote") {
+      const qs = roundQuotes(t, mode === "endless" ? state.seed || 0 : dayNumber(state.day));
+      shown = done ? qs.length : Math.min(qs.length, 1 + m);
+      stage.innerHTML = `<ol class="quotes">${qs.map(([q, src], i) =>
+        i < shown
+          ? `<li class="${i >= before ? "new" : ""}"><blockquote>„${esc(q)}“</blockquote>${done && src ? `<cite>${esc(src)}</cite>` : ""}</li>`
+          : `<li class="hidden">Atsivers po ${i} ${missesGen(i)}</li>`
+      ).join("")}</ol>${done ? `<p class="q-more"><a href="https://lt.wikiquote.org/wiki/${encodeURIComponent(t.quotePage.replace(/ /g, "_"))}" target="_blank" rel="noopener">Daugiau citatų Vikicitatose</a></p>` : ""}${extrasHtml()}`;
+    } else if (k === "works") {
       shown = done ? t.works.length : Math.min(t.works.length, 1 + m);
       stage.innerHTML = `<ol class="works">${t.works.map(([title, kind], i) =>
         i < shown
@@ -442,19 +484,25 @@
       const solved = DAILY.includes(m) && savedDaily(m)?.won;
       b.innerHTML = esc(MODES[m].label) + (solved ? `<span class="tick" aria-label="atspėta">✓</span>` : "");
     });
+    // keep the chosen tab in view when the row scrolls sideways on narrow screens
+    const bar = $(".tabs-in"), on = bar.querySelector(".tab[aria-selected=true]");
+    if (on && (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth))
+      bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
   }
 
   function renderChips() {
     const chips = $("#chips");
     chips.hidden = mode !== "endless";
     if (chips.hidden) return;
-    const f = endlessFilter(), lv = endlessLevel();
+    const f = endlessFilter(), lv = endlessLevel(), kd = endlessKind();
     const count = field => PEOPLE.filter(p => inEndlessPool(p, field, lv)).length;
     const levels = [["known", "Tik žinomiausi"], ["all", "Visi"]];
     chips.innerHTML =
+      `<div class="chip-row kinds" role="group" aria-label="Galvosūkis">${DAILY.map(k =>
+        `<button class="chip kind${k === kd ? " on" : ""}" data-kind="${k}" aria-pressed="${k === kd}">${MODES[k].label}</button>`).join("")}</div>` +
       `<div class="seg" role="group" aria-label="Kas gali pasitaikyti">${levels.map(([k, l]) =>
         `<button class="seg-btn${k === lv ? " on" : ""}" data-level="${k}" aria-pressed="${k === lv}">${l}</button>`).join("")}</div>` +
-      `<div class="chip-row">${["all", ...FIELDS].filter(x => x === f || count(x)).map(x =>
+      `<div class="chip-row">${["all", ...FIELDS].filter(x => x === f || x === "all" || count(x) >= MIN_CHIP).map(x =>
         `<button class="chip${x === f ? " on" : ""}" data-f="${esc(x)}" aria-pressed="${x === f}">${x === "all" ? "Visos sritys" : esc(x)}<small>${count(x)}</small></button>`
       ).join("")}</div>`;
   }
@@ -463,7 +511,7 @@
     document.body.dataset.mode = mode;
     const gs = state.guesses.map(id => BY_ID[id]).filter(Boolean);
     const n = gs.length, done = isDone();
-    const classic = mode === "classic" || mode === "endless";
+    const classic = kind() === "classic";
 
     const rows = $("#rows"), tries = $("#tries");
     rows.innerHTML = ""; tries.innerHTML = "";
@@ -474,16 +522,19 @@
     tries.hidden = classic || !n;
 
     const count = n ? `, ${n} ${guessesWord(n)}` : "";
-    $("#status-how").textContent = MODES[mode].how;
+    $("#status-how").textContent = mode === "endless" && !classic ? MODES[kind()].how : MODES[mode].how;
     $("#status-how").hidden = n > 0 || done; // only until the first guess
     if (mode !== "endless") {
+      const past = state.day !== today;
       $("#status-title").textContent = state.won ? "Atspėta!" : MODES[mode].title;
-      $("#status-meta").innerHTML = `Nr. ${state.number}, ${ltDate(today)}${count}`;
+      $("#status-meta").innerHTML = `${past ? "Archyvas: " : ""}Nr. ${state.number}, ${ltDate(state.day)}${count}` +
+        (past ? ` <button class="linkish" id="to-today">Grįžti į šiandieną</button>`
+          : dayNumber(today) > 0 ? ` <button class="linkish" id="open-archive">Ankstesni galvosūkiai</button>` : "");
       const y = targetFor(mode, dayNumber(today) - 1);
-      $("#yesterday").innerHTML = state.number > 1 ? `Vakar buvo <b>${esc(y.name)}</b>.` : "";
+      $("#yesterday").innerHTML = !past && state.number > 1 ? `Vakar buvo <b>${esc(y.name)}</b>.` : "";
     } else {
       const f = endlessFilter();
-      $("#status-title").textContent = state.won ? "Atspėta! Dar vienas?" : state.gaveUp ? "Kitą kartą pavyks" : "Atsitiktinis lietuvis";
+      $("#status-title").textContent = state.won ? "Atspėta! Dar vienas?" : state.gaveUp ? "Kitą kartą pavyks" : classic ? "Atsitiktinis lietuvis" : MODES[kind()].title;
       $("#status-meta").innerHTML = `${endlessLevel() === "known" ? "Tik žinomiausi" : "Visi"}, ${f === "all" ? "visos sritys" : esc(f)}${count}.` +
         (!done && n ? ` <button class="linkish" id="give-up">Pasiduoti</button>` : "") +
         (!done && !n ? ` <button class="linkish" id="skip">Kitas</button>` : "");
@@ -511,19 +562,24 @@
     const sub = [t.field, `${t.born}${t.died ? "–" + t.died : ""}`, t.place].filter(Boolean).join(", ");
     const wiki = `https://lt.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(t.name)}`;
     const cr = t.credit;
+    const daily = mode !== "endless", past = daily && state.day !== today;
     const next = DAILY.find(m => m !== mode && !savedDaily(m)?.won);
+    const older = past && state.number > 1 ? state.number - 2 : null; // day index of the puzzle before this one
+    const onward = past
+      ? `<button class="btn small ghost" id="to-older">${older != null ? `Ankstesnis: Nr. ${older + 1}` : "Grįžti į šiandieną"}</button>`
+      : daily ? `<button class="btn small ghost" id="to-next">${next ? `Toliau: ${MODES[next].label}` : "Žaisti begalinį"}</button>` : "";
     w.innerHTML = `
       <h2>${title}</h2>
-      ${state.won && mode !== "endless" ? `<p class="streak">${streakText()}</p>` : ""}
+      ${state.won && daily && !past ? `<p class="streak">${streakText()}</p>` : ""}
       <div class="who"></div>
       <p class="clue">${esc(t.clue)}</p>
       <div class="actions">
-        ${mode !== "endless" ? `<button class="btn small" id="share">Dalintis rezultatu</button>` : `<button class="btn small" id="next">Kitas lietuvis</button>`}
-        ${mode !== "endless" ? `<button class="btn small ghost" id="to-next">${next ? `Toliau: ${MODES[next].label}` : "Žaisti begalinį"}</button>` : ""}
+        ${daily ? `<button class="btn small" id="share">Dalintis rezultatu</button>` : `<button class="btn small" id="next">Kitas lietuvis</button>`}
+        ${onward}
         <a class="btn small ghost" href="${wiki}" target="_blank" rel="noopener">Vikipedijoje</a>
       </div>
       ${cr ? `<p class="photo-credit">Nuotrauka: <a href="${esc(cr.page)}" target="_blank" rel="noopener">${esc(cr.author)}</a>, ${esc(cr.license)}</p>` : ""}
-      ${mode !== "endless" ? `<p class="countdown">Kitas galvosūkis po<b id="cd">--:--:--</b></p>` : ""}`;
+      ${daily && !past ? `<p class="countdown">Kitas galvosūkis po<b id="cd">--:--:--</b></p>` : ""}`;
     const who = w.querySelector(".who");
     who.appendChild(avatar(t));
     who.appendChild(el("div", null, `<b>${esc(t.name)}</b><span>${esc(sub)}</span>`));
@@ -531,8 +587,9 @@
     $("#share")?.addEventListener("click", doShare);
     $("#next")?.addEventListener("click", () => { startNewEndless(); input.focus(); });
     $("#to-next")?.addEventListener("click", () => { setMode(next || "endless"); scrollTo({ top: 0 }); });
+    $("#to-older")?.addEventListener("click", () => { openDay(older); scrollTo({ top: 0 }); });
     clearInterval(countdownTimer);
-    if (mode !== "endless") { tick(); countdownTimer = setInterval(tick, 1000); }
+    if (daily && !past) { tick(); countdownTimer = setInterval(tick, 1000); }
   }
   function streakText() {
     const st = store.get(MODES[mode].stats, blankStats());
@@ -558,11 +615,11 @@
       });
       const shown = lines.length > 8 ? [...lines.slice(0, 7), `… +${lines.length - 8}`, lines[lines.length - 1]] : lines;
       const hints = Object.keys(HINT_AT).filter(h => n >= HINT_AT[h]).length;
-      return `Litdle #${state.number}\nAtspėjau per ${n} ${guessesWordAcc(n)}${hints ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${url}`;
+      return `Litdle #${state.number}${state.day !== today ? " (archyvas)" : ""}\nAtspėjau per ${n} ${guessesWordAcc(n)}${hints ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${url}`;
     }
     const marks = state.guesses.map(id => id === state.target.id ? "🟩" : "⬜");
     const line = marks.length > 12 ? [...marks.slice(0, 10), "…", marks[marks.length - 1]].join("") : marks.join("");
-    return `${MODES[mode].share} #${state.number}\nAtspėjau per ${n} ${guessesWordAcc(n)}\n${line}\n\n${url}`;
+    return `${MODES[mode].share} #${state.number}${state.day !== today ? " (archyvas)" : ""}\nAtspėjau per ${n} ${guessesWordAcc(n)}\n${line}\n\n${url}`;
   }
   async function doShare() {
     const text = shareText();
@@ -587,7 +644,8 @@
     state.guesses.push(p.id);
     if (p.id === state.target.id) {
       state.won = true;
-      if (mode === "endless") recordEndless(true); else recordDailyWin();
+      if (mode === "endless") recordEndless(true);
+      else if (state.day === today) recordDailyWin(); // archive wins don't touch streaks or stats
     }
     saveState();
     input.value = ""; closeSuggest();
@@ -631,7 +689,7 @@
       const li = el("li");
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", i === active);
-      li.appendChild(avatar(p, "avatar", mode !== "photo")); // in the photo puzzle, faces in the list would give it away
+      li.appendChild(avatar(p, "avatar", kind() !== "photo")); // in the photo puzzle, faces in the list would give it away
       li.appendChild(el("div", null, `<div class="s-name">${highlightName(p.name, input.value)}</div><div class="s-sub">${esc(p.field)}, ${p.died ? `${p.born}–${p.died}` : `${age(p)} m.`}</div>`));
       li.onmousedown = e => { e.preventDefault(); submitGuess(p); };
       list.appendChild(li);
@@ -662,18 +720,53 @@
   });
 
   // ---------- modes, hints, dialogs ----------
-  function setMode(m) {
-    mode = m;
+  function setMode(m, day = null) {
+    mode = m; archiveN = day;
     clearInterval(countdownTimer);
     input.value = ""; closeSuggest();
     loadState(); render();
   }
+  // Replay a past day of the current daily mode (null: back to today).
+  const openDay = n => setMode(mode, n);
+
+  function renderArchive() {
+    const ul = $("#archive"), last = dayNumber(today);
+    $("#archive-title").textContent = `${MODES[mode].label}: ankstesni galvosūkiai`;
+    ul.innerHTML = "";
+    for (let n = last; n >= 0; n--) {
+      const day = dayIso(n), saved = savedDaily(mode, day), on = n === (archiveN ?? last);
+      const t = saved?.won ? BY_ID[saved.target] : null;
+      const status = saved?.won ? `✓ ${saved.guesses.length} ${guessesWord(saved.guesses.length)}: ${esc(t?.name)}`
+        : saved?.gaveUp ? "Pasiduota" : saved?.guesses?.length ? "Pradėta" : n === last ? "Šiandien" : "Nežaista";
+      const li = el("li", (saved?.won ? "won" : "") + (on ? " on" : ""));
+      li.innerHTML = `<button data-n="${n}"><b>Nr. ${n + 1}</b><span>${ltDate(day)}</span><em>${status}</em></button>`;
+      ul.appendChild(li);
+    }
+  }
+  $("#archive").addEventListener("click", e => {
+    const b = e.target.closest("button[data-n]");
+    if (!b) return;
+    const n = +b.dataset.n;
+    $("#dlg-archive").close();
+    openDay(n === dayNumber(today) ? null : n);
+    scrollTo({ top: 0 });
+  });
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode); });
   document.querySelectorAll(".hint").forEach(b => b.onclick = () => {
     state.hint = state.hint === b.dataset.hint ? null : b.dataset.hint;
     saveState(); renderHints();
   });
   $("#status").addEventListener("click", e => {
+    if (e.target.id === "open-archive") { renderArchive(); $("#dlg-archive").showModal(); return; }
+    if (e.target.id === "to-today") { openDay(null); return; }
+    const kb = e.target.closest("[data-kind]");
+    if (kb) {
+      if (kb.dataset.kind === endlessKind()) return;
+      if (state.guesses.length && !isDone()) recordEndless(false);
+      store.set("endlessKind", kb.dataset.kind);
+      startNewEndless();
+      return;
+    }
     const seg = e.target.closest(".seg-btn");
     if (seg) {
       if (seg.dataset.level === endlessLevel()) return;

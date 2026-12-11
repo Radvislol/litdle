@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no server. Open 
 
 ## How to play
 
-There are four daily puzzles, each with its own hidden person; new ones arrive at midnight Lithuanian time. Everyone gets the same puzzles on the same day.
+There are five daily puzzles, each with its own hidden person; new ones arrive at midnight Lithuanian time. Everyone gets the same puzzles on the same day.
 
 | Tab | What you see | What opens up as you miss |
 |---|---|---|
@@ -14,9 +14,10 @@ There are four daily puzzles, each with its own hidden person; new ones arrive a
 | **Emoji** | one of four emoji describing the person | another emoji with each miss |
 | **Kūriniai** | one of the person's famous works (book, song, film, play…) | another work with each miss |
 | **Nuotrauka** | the portrait at 6 pixels across | a sharper portrait with each miss |
-| **Begalinis** | classic rules, as many rounds as you like | |
+| **Citata** | one thing the person said or wrote (from lt.wikiquote) | another quote with each miss, three in all |
+| **Begalinis** | any of the five puzzles, as many rounds as you like | |
 
-In the emoji, works and photo puzzles the person's field shows after 5 misses and the written clue after 8, and a wrong guess from the same field is marked *ta pati sritis*.
+In the emoji, works, photo and quote puzzles the person's field shows after 5 misses and the written clue after 8, and a wrong guess from the same field is marked *ta pati sritis*.
 
 In **Klasika**, a row of tiles flips open after each guess:
 
@@ -33,7 +34,8 @@ Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a
 
 ### Features
 - **Daily puzzles** with a puzzle number, countdown, yesterday's answer and a tick on each tab you've solved. After a win, a button takes you to the next unsolved puzzle. No two puzzles share a person on the same day.
-- **Endless mode** that deals from a shuffled deck (crypto RNG): everyone comes up once before anyone repeats, and today's daily answer is never dealt. You can choose a difficulty (*Žinomiausi*, the best-known half, or *Visi*, everyone) and a field (Sportas, Muzika, Politika…), skip a person or give up, and it has its own stats.
+- **Endless mode** for every puzzle type. It deals from a shuffled deck (crypto RNG): everyone comes up once before anyone repeats, and today's daily answer for that puzzle is never dealt. You can choose the puzzle, a difficulty (*Žinomiausi*, the best-known half, or *Visi*, everyone) and a field (Sportas, Muzika, Politika…), skip a person or give up. Each puzzle type keeps its own endless stats.
+- **Archive** (*Ankstesni galvosūkiai* under the title): replay any earlier day of the puzzle you're on. Archive games are saved separately, never change streaks or stats, and share as `Litdle #4 (archyvas)`.
 - **Share button** that copies an emoji grid without spoilers:
   ```
   Litdle #12
@@ -71,9 +73,11 @@ img/Q….jpg              ← generated portrait crops (+ author/licence in data
 
 **Works are checked too.** A work only reaches the game if its title appears in the person's lt.wikipedia article; the rest are printed as `WORK not in article, left out`. Where the article words it differently (it calls Kudirka "Lietuvos himno autorius" rather than naming *Tautiška giesmė*), list the title in `worksChecked` after checking it yourself.
 
-**Emoji and works are hand-written.** 210 people have four emoji (vaguest first) and 61 have two to four works (best-known last). The emoji pool is everyone with emoji, the works pool everyone with at least one confirmed work, and the photo pool the better-known people who have a portrait.
+**Quotes come from lt.wikiquote.** For everyone whose Wikidata entry links to a Lithuanian Wikiquote page, the builder takes the numbered quotes on it, skipping sections about the person (*Apie …*), quotes that name them (they'd give it away), and anything shorter than 30 or longer than 220 characters. It keeps up to 12 per person and fetches the pages afresh on every run, so new quotes turn up by themselves. People with at least 3 make the quote pool (19 so far). The quote's source, if the page gives one, only shows after the round. To drop a bad quote, add its opening words to `quotesSkip` in `people.json`. The game picks three quotes per round, the same three for everyone on a given day.
 
-The script caches Wikidata responses in `scripts/.cache/` and skips portraits that already exist. Wikimedia rate-limits heavily, so a first run can take a while. Just run it again if a few images fail.
+**Emoji and works are hand-written.** 210 people have four emoji (vaguest first) and 61 have two to four works (best-known last). The emoji pool is everyone with emoji, the works pool everyone with at least one confirmed work, the photo pool the better-known people who have a portrait, and the quote pool everyone with three or more quotes.
+
+The script caches Wikidata responses in `scripts/.cache/` and skips portraits that already exist. Wikimedia rate-limits heavily, so a first run can take a while. Just run it again if a few images fail, or pass `--no-images` to use only the portraits already in `img/`.
 
 To add a person, append an entry to `scripts/people.json` and run `python3 scripts/build_data.py`:
 
@@ -84,7 +88,7 @@ To add a person, append an entry to `scripts/people.json` and run `python3 scrip
 
 - `wiki` is the exact lt.wikipedia.org article title. Disambiguated names need the suffix, e.g. `"Saulius Sondeckis (1928)"`.
 - `roles` are keys from the `ROLES` table at the top of `js/game.js`, which holds the masculine and feminine label for each key. Add a new key there if needed.
-- Optional fields: `emoji` (four emoji, one per reveal; keycap runs like `1️⃣9️⃣6️⃣8️⃣` count as one), `works` (`[["Metai", "poema"], …]`), `worksChecked`, `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
+- Optional fields: `emoji` (four emoji, one per reveal; keycap runs like `1️⃣9️⃣6️⃣8️⃣` count as one), `works` (`[["Metai", "poema"], …]`), `worksChecked`, `quotesSkip`, `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
 - The clue should help without simply giving the name away.
 
 Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only people who left the daily pool) and extends it so it always reaches about three years past today. After adding people, run `python3 scripts/build_data.py --replan` to work them in: it keeps every day up to tomorrow and re-plans the days after that (no repeats until the pool is used up, and nobody from the last half of a pool comes straight back). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`). New puzzles get planned automatically the first time they appear in the builder.
@@ -99,8 +103,7 @@ Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Ideas for later
-- A "Kas pasakė?" quote mode, once there is a source of verified quotes.
-- A daily archive to replay past puzzles.
+- More quotes: the quote pool is only as big as lt.wikiquote. Adding pages there (with sources) grows it automatically.
 - An English interface toggle.
 - Even more people: influencers, YouTubers and current sports stars.
 - A native speaker's read-through of the clues and emoji sets.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Litdle – atspėk dienos lietuvį</title>
-<meta name="claude:search" content="Litdle is a daily guessing game in the style of Wordle, Loldle and Marveldle about famous Lithuanians: politicians, singers, athletes, writers and historical figures. Four daily puzzles: a classic grid of coloured tiles comparing gender, field, roles, age and birthplace; an emoji puzzle; a famous-works puzzle; and a pixelated portrait that sharpens with each guess. Plain newspaper-puzzle look in black and white with green and yellow result tiles, plus an endless mode, stats and a share grid.">
+<meta name="claude:search" content="Litdle is a daily guessing game in the style of Wordle, Loldle and Marveldle about famous Lithuanians: politicians, singers, athletes, writers and historical figures. Five daily puzzles: a classic grid of coloured tiles comparing gender, field, roles, age and birthplace; an emoji puzzle; a famous-works puzzle; a pixelated portrait that sharpens with each guess; and a who-said-it quote puzzle. Plain newspaper-puzzle look in black and white with green and yellow result tiles, plus an endless mode, stats and a share grid.">
 <meta name="description" content="Kasdienis žaidimas: atspėk žinomą lietuvį pagal korteles, emoji, kūrinius arba nuotrauką.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'><rect width='3' height='1' fill='%23FDB913'/><rect y='1' width='3' height='1' fill='%23006A44'/><rect y='2' width='3' height='1' fill='%23C1272D'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,7 @@
     <button role="tab" class="tab" data-mode="emoji">Emoji</button>
     <button role="tab" class="tab" data-mode="works">Kūriniai</button>
     <button role="tab" class="tab" data-mode="photo">Nuotrauka</button>
+    <button role="tab" class="tab" data-mode="quote">Citata</button>
     <button role="tab" class="tab" data-mode="endless">Begalinis</button>
   </div>
 </nav>
@@ -84,7 +85,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>Duomenys iš <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ir lietuviškos Vikipedijos, nuotraukos iš <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (<button class="linkish" id="btn-credits">autoriai ir licencijos</button>).</p>
+    <p>Duomenys iš <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ir lietuviškos Vikipedijos, nuotraukos iš <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (<button class="linkish" id="btn-credits">autoriai ir licencijos</button>), citatos iš <a href="https://lt.wikiquote.org" target="_blank" rel="noopener">Vikicitatų</a> (CC BY-SA).</p>
     <p id="count"></p>
   </div>
 </footer>
@@ -92,7 +93,7 @@
 <dialog id="dlg-help" class="dlg">
   <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
   <h2 tabindex="-1" autofocus>Kaip žaisti</h2>
-  <p>Kasdien keturi galvosūkiai apie žinomus lietuvius: politikus, dainininkus, sportininkus, aktorius, rašytojus ir istorines asmenybes. Spėjimų kiek nori, bet kuo mažiau, tuo geriau. Nauji galvosūkiai kasdien vidurnaktį Lietuvos laiku.</p>
+  <p>Kasdien penki galvosūkiai apie žinomus lietuvius: politikus, dainininkus, sportininkus, aktorius, rašytojus ir istorines asmenybes. Spėjimų kiek nori, bet kuo mažiau, tuo geriau. Nauji galvosūkiai kasdien vidurnaktį Lietuvos laiku.</p>
   <h3>Klasika</h3>
   <p>Po kiekvieno spėjimo matai, kiek jis artimas atsakymui:</p>
   <div class="legend-demo">
@@ -104,10 +105,12 @@
     <li><b>Gimtinė</b> iš dalies, kai ta pati apskritis arba ta pati užsienio šalis.</li>
   </ul>
   <p>Po 4 spėjimų gali pažiūrėti užuominą, po 8 – inicialus, po 12 – sulietą nuotrauką.</p>
-  <h3>Emoji, Kūriniai, Nuotrauka</h3>
-  <p>Iš pradžių matai vieną emoji, vieną kūrinį arba stipriai supikseliuotą nuotrauką. Po kiekvieno klaidingo spėjimo atsiveria daugiau. Po 5 klaidų parodoma sritis, po 8 – užuomina.</p>
+  <h3>Emoji, Kūriniai, Nuotrauka, Citata</h3>
+  <p>Iš pradžių matai vieną emoji, vieną kūrinį, vieną citatą arba stipriai supikseliuotą nuotrauką. Po kiekvieno klaidingo spėjimo atsiveria daugiau. Po 5 klaidų parodoma sritis, po 8 – užuomina.</p>
   <h3>Begalinis</h3>
-  <p>Klasikinės taisyklės, bet žaisti gali be galo. Gali rinktis sritį ir ar spėti tik žinomiausius.</p>
+  <p>Bet kuris iš penkių galvosūkių, tik be galo. Gali rinktis galvosūkį, sritį ir ar spėti tik žinomiausius.</p>
+  <h3>Archyvas</h3>
+  <p>Praleidai dieną? Paspausk „Ankstesni galvosūkiai“ po pavadinimu. Archyvo galvosūkiai serijos ir statistikos nekeičia.</p>
 </dialog>
 
 <dialog id="dlg-stats" class="dlg">
@@ -117,7 +120,13 @@
   <h3 id="dist-title">Klasika: per kiek spėjimų</h3>
   <div class="dist" id="dist"></div>
   <h3>Begalinis</h3>
-  <p class="muted" id="stats-endless"></p>
+  <div class="muted" id="stats-endless"></div>
+</dialog>
+
+<dialog id="dlg-archive" class="dlg">
+  <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
+  <h2 tabindex="-1" autofocus id="archive-title">Ankstesni galvosūkiai</h2>
+  <ul class="archive" id="archive"></ul>
 </dialog>
 
 <dialog id="dlg-credits" class="dlg">
