@@ -68,7 +68,7 @@ To add a person, append an entry to `scripts/people.json` and run `python3 scrip
 - Optional fields: `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
 - The clue should help without simply giving the name away.
 
-Adding people never changes past daily answers: the builder keeps every day up to tomorrow in `js/schedule.js` as it was and re-plans only the days after that (no repeats until the pool is used up). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`).
+Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only people who left the daily pool) and adds days at the end if it is short. After adding people, run `python3 scripts/build_data.py --replan` to work them in: it keeps every day up to tomorrow and re-plans the days after that (no repeats until the pool is used up). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`).
 
 ## Ideas for later
 - A "Kas pasakė?" quote mode and a blurred-photo mode, like Loldle's extra modes.
