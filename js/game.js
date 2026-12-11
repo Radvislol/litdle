@@ -299,6 +299,8 @@
     const more = labels.length > 3 ? ` <span class="more">+${labels.length - 3}</span>` : "";
     return `<span class="roles${labels.length > 2 ? " many" : ""}" title="${esc(labels.join(", "))}">${esc(labels.slice(0, 3).join(", "))}${more}</span>`;
   }
+  // A single long word (Novorosijskas, Stebeikėliai) gets a smaller size instead of breaking mid-word.
+  const longWord = s => Math.max(0, ...String(s ?? "").split(/\s+/).map(w => w.length)) > 11 ? `<span class="long">${esc(s)}</span>` : esc(s);
   const placeSub = p => p.region ? `${p.region} apskr.` : (COUNTRY_SHORT[p.country] || p.country || "");
 
   function row(g, animate) {
@@ -319,7 +321,7 @@
       [c.born, lbl("Amžius") + `<b>${a} m.</b>` +
         (c.dir ? `<span class="dir" title="${c.dir === "up" ? "Ieškomas asmuo vyresnis" : "Ieškomas asmuo jaunesnis"}">${c.dir === "up" ? "↑ daugiau" : "↓ mažiau"}</span>` : "") +
         (g.died ? `<small>${f ? "jei būtų gyva" : "jei būtų gyvas"}</small>` : ""), `Gimė ${g.bornDate || g.born}${g.died ? `, mirė ${g.died}` : ""}`],
-      [c.place, lbl("Gimtinė") + `${esc(g.place)}<small>${esc(placeSub(g))}</small>`],
+      [c.place, lbl("Gimtinė") + longWord(g.place) + `<small>${esc(placeSub(g))}</small>`],
       [c.status, lbl("Statusas") + (g.died ? (f ? "Mirusi" : "Miręs") : (f ? "Gyva" : "Gyvas"))],
     ];
     cells.forEach((x, i) => {
