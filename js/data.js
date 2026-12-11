@@ -531,7 +531,7 @@ window.PEOPLE = [
   "place": "Paežeriai",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q342580.jpg",
   "clue": "Sukūrė Lietuvos himno žodžius ir muziką.",
   "aka": [],
   "fame": 30,
@@ -541,6 +541,11 @@ window.PEOPLE = [
    "📰",
    "🇱🇹"
   ],
+  "credit": {
+   "author": "nežinomas",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKudirka3.jpg"
+  },
   "works": [
    [
     "Viršininkai",

@@ -1,0 +1,82 @@
+# Publishes the game to GitHub Pages, and once a week refreshes its data.
+#
+# - Every push to the default branch: deploy the site as it is.
+# - Every Monday (and when started by hand from the Actions tab): rebuild js/data.js and
+#   js/schedule.js from Wikidata and Wikipedia, download any portraits still missing, extend the
+#   daily schedules, commit the result, then deploy.
+#
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Site
+
+on:
+  push:
+    branches: [claude/happy-planck-r2bx7r]
+  schedule:
+    - cron: "23 2 * * 1" # Mondays 02:23 UTC, before the morning in Lithuania
+  workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Rebuild data, schedules and portraits
+        run: |
+          set -o pipefail
+          python3 -u scripts/build_data.py 2>&1 | tee build.log
+      - name: Report what needs a look
+        if: always()
+        run: |
+          {
+            echo "### Data rebuild"
+            echo '```'
+            grep -E "wrote|schedule:|CHECK|WORK|MISSING|INCOMPLETE|image skipped" build.log || echo "(no output)"
+            echo '```'
+            echo "Portraits: $(ls img | wc -l)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit changes
+        run: |
+          git add js img
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          new=$(git diff --cached --name-only --diff-filter=A -- img | wc -l)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly data rebuild ($new new portraits)"
+          git push
+
+  deploy:
+    needs: rebuild
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the branch tip, including the rebuild's commit
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp -r index.html css js img _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

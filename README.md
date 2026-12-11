@@ -86,7 +86,16 @@ To add a person, append an entry to `scripts/people.json` and run `python3 scrip
 - Optional fields: `emoji` (four emoji, one per reveal; keycap runs like `1️⃣9️⃣6️⃣8️⃣` count as one), `works` (`[["Metai", "poema"], …]`), `worksChecked`, `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
 - The clue should help without simply giving the name away.
 
-Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only people who left the daily pool) and adds days at the end if it is short. After adding people, run `python3 scripts/build_data.py --replan` to work them in: it keeps every day up to tomorrow and re-plans the days after that (no repeats until the pool is used up). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`). New puzzles get planned automatically the first time they appear in the builder.
+Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only people who left the daily pool) and extends it so it always reaches about three years past today. After adding people, run `python3 scripts/build_data.py --replan` to work them in: it keeps every day up to tomorrow and re-plans the days after that (no repeats until the pool is used up, and nobody from the last half of a pool comes straight back). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`). New puzzles get planned automatically the first time they appear in the builder.
+
+## Publishing and the weekly rebuild
+
+`.github/workflows/site.yml` does both:
+
+- **Every push** to `claude/happy-planck-r2bx7r` publishes the site to GitHub Pages (`index.html`, `css/`, `js/`, `img/`).
+- **Every Monday** (or by hand: Actions → Site → Run workflow) it runs `scripts/build_data.py`, which refreshes facts from Wikidata, downloads portraits still missing from `img/` and extends the schedules. Changes are committed by `github-actions[bot]` and published. The run's summary lists the `CHECK`, `WORK` and `MISSING` lines that need a human look.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Ideas for later
 - A "Kas pasakė?" quote mode, once there is a source of verified quotes.

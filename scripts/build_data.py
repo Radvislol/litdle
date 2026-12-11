@@ -131,7 +131,7 @@ ARTICLE_CACHE = ROOT / "scripts" / ".cache" / "articles.json"
 INTRO_CACHE = ROOT / "scripts" / ".cache" / "intros.json"
 SCHEDULE = ROOT / "js" / "schedule.js"
 EPOCH = "2026-12-10"        # puzzle #1; must match EPOCH in js/game.js
-SCHEDULE_DAYS = 3 * 366     # how far ahead to plan daily answers
+SCHEDULE_DAYS = 3 * 366     # how far ahead of today to plan daily answers (a weekly rebuild keeps extending it)
 DAILY_FAME_SHARE = 0.65     # daily answers come from the best-known 65% (by Wikipedia editions)
 
 def fame(e):
@@ -200,16 +200,18 @@ def plan(old, pool, n_today, rng, avoid=None):
     if "--replan" not in sys.argv:
         ids += [i for i in old[n_today + 2:] if i in pool_set]
     kept, deck = len(ids), []
-    while len(ids) < SCHEDULE_DAYS:
-        if not deck:
-            deck = pool[:]
+    horizon = n_today + SCHEDULE_DAYS
+    while len(ids) < horizon:
+        if not deck:  # a fresh deck, without anyone from the last half-deck of days
+            recent = set(ids[-(len(pool) // 2):]) if len(pool) > 1 else set()
+            deck = [i for i in pool if i not in recent] or pool[:]
             rng.shuffle(deck)
         day = len(ids)
         taken = {a[day] for a in (avoid or []) if day < len(a)}
         pick = next((i for i in deck if i not in taken and (not ids or i != ids[-1])), deck[0])
         deck.remove(pick)
         ids.append(pick)
-    return ids[:SCHEDULE_DAYS], kept
+    return ids[:horizon], kept
 
 def write_schedule(people):
     """Daily answers for every mode, one per day from EPOCH (see plan())."""
@@ -285,7 +287,7 @@ def download_thumb(file_name, dest):
     if IMG_REFUSED >= 3:
         return False
     from PIL import Image, ImageOps
-    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(file_name.replace(" ", "_")) + f"?width={THUMB_W * 2}"
+    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(file_name.replace(" ", "_")) + "?width=500"  # a standard thumbnail size: Wikimedia throttles odd sizes hardest
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             data = r.read()
