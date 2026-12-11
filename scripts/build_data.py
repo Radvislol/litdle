@@ -328,10 +328,12 @@ def confirmed_works(p, text):
     return ok
 
 IMG_REFUSED = 0  # consecutive rate-limit refusals; after a few we stop asking this run
+IMG_WAIT_BUDGET = 20 * 60  # seconds this run may spend waiting out image rate limits
 
 def download_thumb(file_name, dest):
     """Save a cropped, resized JPEG portrait; skip if it already exists.
-    If Wikimedia refuses several in a row, the rest wait for the next run."""
+    Rate limits are waited out for up to IMG_WAIT_BUDGET in all; after that, three refusals in a row
+    leave the rest for the next run."""
     global IMG_REFUSED
     if dest.exists():
         return True
@@ -346,15 +348,25 @@ def download_thumb(file_name, dest):
     if not url:
         print("  image skipped:", file_name, "(no such file on Commons)", file=sys.stderr)
         return False
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-            data = r.read()
-        IMG_REFUSED = 0
-    except urllib.error.HTTPError as e:
-        IMG_REFUSED += e.code == 429
-        print("  image skipped:", file_name, e.code, "(stopping image downloads for this run)" if IMG_REFUSED >= 3 else "", file=sys.stderr)
-        time.sleep(5)
-        return False
+    global IMG_WAIT_BUDGET
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                data = r.read()
+            IMG_REFUSED = 0
+            time.sleep(1)  # be gentle
+            break
+        except urllib.error.HTTPError as e:
+            # Wait out a rate limit while this run's budget lasts; otherwise leave it for the next run.
+            wait = min(int(e.headers.get("Retry-After") or 30), 120)
+            if e.code == 429 and attempt < 2 and wait <= IMG_WAIT_BUDGET:
+                IMG_WAIT_BUDGET -= wait
+                time.sleep(wait)
+                continue
+            IMG_REFUSED += e.code == 429
+            print("  image skipped:", file_name, e.code, "(stopping image downloads for this run)" if IMG_REFUSED >= 3 else "", file=sys.stderr)
+            time.sleep(5)
+            return False
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
     w, h = im.size
     # crop to 4:5, keeping the top (faces are usually in the upper part of portraits)
