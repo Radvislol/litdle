@@ -262,6 +262,34 @@
     render();
   }
 
+  // ---------- visitor counts ----------
+  // Off unless index.html has a GoatCounter code in <meta name="goatcounter">. Then GoatCounter counts page
+  // visits (no cookies, nothing personal) and, as events, how each daily puzzle goes: how many start it and
+  // in how many guesses they get it, so the answers almost nobody gets can be spotted and swapped out.
+  const COUNTER = (document.querySelector("meta[name=goatcounter]")?.content || "").trim();
+  const pendingCounts = [];
+  function count(path) {
+    if (!/^[a-z0-9-]+$/.test(COUNTER)) return;
+    if (window.goatcounter?.count) window.goatcounter.count({ path, title: path, event: true });
+    else pendingCounts.push(path); // the script is still loading
+  }
+  if (/^[a-z0-9-]+$/.test(COUNTER)) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`;
+    s.onload = () => pendingCounts.splice(0).forEach(count);
+    document.head.appendChild(s);
+    $("#privacy").hidden = false;
+  }
+  const guessBucket = n => n === 1 ? "1" : n <= 3 ? "2-3" : n <= 6 ? "4-6" : n <= 10 ? "7-10" : "11+";
+  function countGuess() {
+    const n = state.guesses.length;
+    if (mode === "endless") { if (state.won) count(`begalinis/${state.kind || "classic"}/atspeta`); return; }
+    if (state.day !== today) return; // replays from the archive aren't counted
+    if (n === 1) count(`${mode}/${state.number}/pradeta`);
+    if (state.won) count(`${mode}/${state.number}/atspeta/${guessBucket(n)}`);
+  }
+
   // ---------- stats ----------
   const blankStats = () => ({ played: 0, won: 0, streak: 0, maxStreak: 0, lastWin: null, dist: {} });
   function recordDailyWin() {
@@ -579,6 +607,7 @@
         ${onward}
         <a class="btn small ghost" href="${wiki}" target="_blank" rel="noopener">Vikipedijoje</a>
       </div>
+      <p class="report"><a href="${reportUrl(t)}" target="_blank" rel="noopener">Pastebėjai klaidą? Pranešk</a></p>
       ${cr ? `<p class="photo-credit">Nuotrauka: <a href="${esc(cr.page)}" target="_blank" rel="noopener">${esc(cr.author)}</a>, ${esc(cr.license)}</p>` : ""}
       ${daily && !past ? `<p class="countdown">Kitas galvosūkis po<b id="cd">--:--:--</b></p>` : ""}`;
     const who = w.querySelector(".who");
@@ -592,6 +621,12 @@
     $("#to-older")?.addEventListener("click", () => { openDay(older); scrollTo({ top: 0 }); });
     clearInterval(countdownTimer);
     if (daily && !past) { tick(); countdownTimer = setInterval(tick, 1000); }
+  }
+  // A GitHub issue form (.github/ISSUE_TEMPLATE/klaida.yml) with the person and the puzzle filled in.
+  function reportUrl(t) {
+    const puzzle = mode === "endless" ? `Begalinis: ${MODES[state.kind || "classic"].label}` : `${MODES[mode].label} Nr. ${state.number}`;
+    const q = new URLSearchParams({ template: "klaida.yml", title: `${t.name}: `, person: `${t.name} (${t.id})`, puzzle });
+    return `https://github.com/radvislol/litdle/issues/new?${q}`;
   }
   function streakText() {
     const st = store.get(MODES[mode].stats, blankStats());
@@ -742,6 +777,7 @@
       if (mode === "endless") recordEndless(true);
       else if (state.day === today) recordDailyWin(); // archive wins don't touch streaks or stats
     }
+    countGuess();
     saveState();
     input.value = ""; closeSuggest();
     render({ animateLast: true });
@@ -880,6 +916,7 @@
       toast(chip.dataset.f === "all" ? "Naujas lietuvis iš visų sričių" : `Naujas lietuvis: ${chip.dataset.f}`);
     } else if (e.target.id === "give-up") {
       state.gaveUp = true; recordEndless(false); saveState(); render();
+      count(`begalinis/${state.kind || "classic"}/pasiduota/${state.target.name}`);
     } else if (e.target.id === "skip") {
       startNewEndless();
     }

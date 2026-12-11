@@ -1,0 +1,44 @@
+# The form behind "Pastebėjai klaidą? Pranešk" in the game. The game fills in `person` and `puzzle`
+# through the link (?template=klaida.yml&person=…&puzzle=…), so keep those ids.
+name: Klaida žaidime
+description: Neteisingi metai, gimimo vieta, užuomina, emoji, kūrinys, citata ar nuotrauka
+body:
+  - type: markdown
+    attributes:
+      value: Ačiū, kad pranešei! Trumpai parašyk, kas negerai ir kaip turėtų būti.
+  - type: input
+    id: person
+    attributes:
+      label: Asmuo
+      placeholder: pvz. Jurga Šeduikytė
+    validations:
+      required: true
+  - type: input
+    id: puzzle
+    attributes:
+      label: Galvosūkis
+      placeholder: pvz. Klasika Nr. 12
+  - type: dropdown
+    id: what
+    attributes:
+      label: Kas negerai?
+      multiple: true
+      options:
+        - Gimimo metai ar data
+        - Gimimo vieta ar apskritis
+        - Sritis ar veikla
+        - Užuomina
+        - Emoji
+        - Kūriniai
+        - Citata
+        - Nuotrauka
+        - Kita
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Kaip turėtų būti?
+      description: Jei gali, pridėk šaltinį, pvz. nuorodą į Vikipediją.
+    validations:
+      required: true

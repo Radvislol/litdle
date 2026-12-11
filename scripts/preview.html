@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- The link-preview card (img/preview.png, 1200×630). Re-render with: node scripts/make_preview.mjs -->
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+  :root { --ok: #1f8a4c; --part: #e8ae10; --no: #878c92; --ink: #111; --muted: #5b5f64; --line: #d9d9d4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 630px; background: #fff; color: var(--ink); font-family: "Archivo", sans-serif;
+         display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 64px; padding: 0 88px; position: relative; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto; height: 18px;
+                 background: linear-gradient(90deg, #fdb913 0 33.4%, #006a44 0 66.7%, #c1272d 0); }
+  .brand { display: flex; align-items: center; gap: 22px; font-weight: 800; font-stretch: 125%; font-size: 112px; line-height: 1; letter-spacing: -.02em; }
+  .flag { width: 78px; height: 78px; border-radius: 6px; background: linear-gradient(#fdb913 0 33.4%, #006a44 0 66.7%, #c1272d 0); }
+  h2 { margin: 30px 0 0; font-size: 50px; font-weight: 700; font-stretch: 110%; line-height: 1.1; }
+  p { margin: 22px 0 0; font-size: 27px; color: var(--muted); line-height: 1.35; max-width: 560px; }
+  .url { position: absolute; left: 88px; bottom: 40px; font-size: 24px; font-weight: 600; color: var(--muted); border-top: 2px solid var(--line); padding-top: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(6, 62px); gap: 8px; }
+  .grid i { height: 62px; border-radius: 6px; display: grid; place-items: center; color: #fff; font: 800 34px/1 "Archivo"; }
+  .ok { background: var(--ok); } .part { background: var(--part); color: #1d1600 !important; } .no { background: var(--no); }
+</style>
+</head>
+<body>
+  <div>
+    <div class="brand"><span class="flag"></span>Litdle</div>
+    <h2>Atspėk dienos lietuvį</h2>
+    <p>Penki nauji galvosūkiai kasdien: pagal korteles, emoji, kūrinius, nuotrauką ir citatą.</p>
+  </div>
+  <div class="grid" aria-hidden="true">
+    <i class="ok"></i><i class="no"></i><i class="no"></i><i class="no">↑</i><i class="no"></i><i class="ok"></i>
+    <i class="ok"></i><i class="part"></i><i class="no"></i><i class="part">↓</i><i class="part"></i><i class="ok"></i>
+    <i class="ok"></i><i class="ok"></i><i class="part"></i><i class="part">↑</i><i class="ok"></i><i class="ok"></i>
+    <i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i>
+  </div>
+  <div class="url">radvislol.github.io/litdle</div>
+</body>
+</html>

@@ -2,6 +2,7 @@
 // Run with `npm run test:data`; the weekly rebuild runs it before committing new data.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { PEOPLE, SCHEDULE, ROLES, EPOCH, BUILDER_EPOCH, QUOTES_SHOWN, read, exists, dayIndex } from "./site.mjs";
 
 const FIELDS = ["Politika", "Muzika", "Sportas", "Kinas ir teatras", "TV ir humoras", "Literatūra", "Istorija", "Mokslas", "Menas", "Verslas"];
@@ -104,4 +105,17 @@ test("the files the page, the manifest and the offline copy refer to exist", () 
   const shell = JSON.parse(read("sw.js").match(/const SHELL = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"'));
   const files = [...local, ...manifest.icons.map(i => i.src), ...shell.filter(f => f !== "./")];
   assert.deepEqual(files.filter(f => !exists(f)), []);
+});
+
+test("the link preview points at this site and at a 1200×630 picture that exists", () => {
+  const html = read("index.html");
+  const tag = name => html.match(new RegExp(`<meta property="${name}" content="([^"]+)">`))?.[1];
+  const site = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+  assert.equal(tag("og:url"), site);
+  assert.ok(tag("og:image").startsWith(site), "og:image is on the same site");
+  const file = tag("og:image").slice(site.length);
+  assert.ok(exists(file), `${file} exists`);
+  const png = readFileSync(new URL("../" + file, import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.deepEqual([tag("og:image:width"), tag("og:image:height")], ["1200", "630"]);
 });

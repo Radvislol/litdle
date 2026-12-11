@@ -74,6 +74,8 @@ manifest.webmanifest    ← makes the site installable
 sw.js                   ← offline copy of the game (service worker)
 js/prefs.js             ← applies the saved theme and palette before the page paints
 tests/                  ← data checks (*.test.mjs) and browser tests (browser/*.spec.mjs)
+img/preview.png         ← the picture shown when a link is shared (from scripts/preview.html, see below)
+.github/ISSUE_TEMPLATE/ ← the form behind the game's "Pastebėjai klaidą? Pranešk" links
 ```
 
 **Fame.** Each person gets a `fame` score from 0 to 100 that mixes two percentiles: how many Wikipedia language editions have an article about them (40%, how known abroad) and how often their lt.wikipedia article was read in the last 60 days (60%, how known at home). The page views live in `scripts/views.json` and each rebuild averages the new numbers with the old, so a week in the news moves someone only part way. Daily answers come from the best-known 65% (`DAILY_FAME_SHARE`), and endless mode's *Žinomiausi* uses the top half.
@@ -113,6 +115,40 @@ Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only 
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
+### Link previews
+
+A link to the game shows a card with `img/preview.png` (1200×630) in Facebook, Messenger, Discord, X and the like. The tags are at the top of `index.html`. To change the picture, edit `scripts/preview.html` and run `node scripts/make_preview.mjs`. Sites keep their copy of a preview for a while; Facebook's [Sharing Debugger](https://developers.facebook.com/tools/debug/) fetches it afresh.
+
+### Visitor counts
+
+Off until you turn them on. They use [GoatCounter](https://www.goatcounter.com): free for a site like this, no cookies, nothing personal stored, so there's no cookie banner to show.
+
+1. Sign up at goatcounter.com and pick a code, e.g. `litdle` (your dashboard is then litdle.goatcounter.com).
+2. Put the code in `index.html`: `<meta name="goatcounter" content="litdle">`, then commit and push.
+
+From then on the dashboard shows visits, where people came from, and these events:
+
+- `classic/12/pradeta`: someone made a first guess in puzzle #12 of *Klasika* (likewise `emoji`, `works`, `photo`, `quote`).
+- `classic/12/atspeta/4-6`: someone got it in 4–6 guesses (groups: `1`, `2-3`, `4-6`, `7-10`, `11+`).
+- `begalinis/classic/atspeta` and `begalinis/classic/pasiduota/<name>`: endless rounds solved, and who people gave up on.
+
+A puzzle with many starts but few `atspeta`, or mostly `11+`, had an answer that's too hard: worth a better clue, or taking that person out of the daily pool. Replays from the archive aren't counted. A line in the footer tells players about the counting once it's on.
+
+### Mistake reports
+
+The answer card and the footer link to a short GitHub form (`.github/ISSUE_TEMPLATE/klaida.yml`) with the person and the puzzle already filled in. Reports arrive as issues in this repository, and GitHub emails you about each one. Players need a GitHub account to send one.
+
+### Your own domain
+
+The game works on any address, but players' streaks and stats are saved per address, so they start from zero after a move. If you want one, move early.
+
+1. Buy the domain, e.g. litdle.lt from a .lt registrar.
+2. At the registrar, point it at GitHub Pages:
+   - For `litdle.lt` itself: four `A` records, 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153.
+   - For `www.litdle.lt`: a `CNAME` to `radvislol.github.io`.
+3. In **Settings → Pages → Custom domain**, enter it and save. Once the DNS check passes, tick **Enforce HTTPS**. No `CNAME` file is needed with this workflow. The old github.io address then redirects to the new one.
+4. Change `https://radvislol.github.io/litdle/` in the `canonical` and `og:` tags of `index.html` and the address on `scripts/preview.html`, then re-run `node scripts/make_preview.mjs`.
+
 ## Tests
 
 ```
@@ -124,7 +160,7 @@ npm run test:browser    # plays the game in Chromium against a local copy of the
 
 The **data checks** (`tests/data.test.mjs`) read `js/data.js` and `js/schedule.js` and fail on: missing or malformed fields, duplicate people, roles with no label, clues that contain the person's surname, portraits without a file or a credit, emoji sets that aren't four different emoji, a schedule that runs out within a year or names someone outside its pool, the same person answering two puzzles on one day or the same puzzle two days running, and files the page or the service worker asks for that don't exist.
 
-The **browser tests** (`tests/browser/`) play every daily puzzle at a fixed date and time, endless mode for every puzzle type and filter, the archive, the settings, the share picture, offline play after one visit, and check that nothing spills sideways on a small phone or in the tiles. Any error in the page's console fails a test.
+The **browser tests** (`tests/browser/`) play every daily puzzle at a fixed date and time, endless mode for every puzzle type and filter, the archive, the settings, the share picture, offline play after one visit, the link preview, the mistake-report link and the visitor counts (against a stand-in for GoatCounter), and check that nothing spills sideways on a small phone or in the tiles. Any error in the page's console fails a test.
 
 ## Ideas for later
 - More quotes: the quote pool is only as big as lt.wikiquote. Adding pages there (with sources) grows it automatically.
