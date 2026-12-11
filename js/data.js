@@ -1752,7 +1752,7 @@ window.PEOPLE = [
   "img": "img/Q13217623.jpg",
   "clue": "Aktorius ir humoristas, miręs 2013 m.",
   "aka": [],
-  "fame": 60,
+  "fame": 59,
   "emoji": [
    "😂",
    "🎭",
@@ -5202,7 +5202,7 @@ window.PEOPLE = [
   "img": null,
   "clue": "Taiklus atakuojantis gynėjas, trumpai žaidęs NBA.",
   "aka": [],
-  "fame": 70
+  "fame": 69
  },
  {
   "id": "Q335767",
@@ -6993,7 +6993,7 @@ window.PEOPLE = [
   "img": "img/Q16465742.jpg",
   "clue": "Vienuolė ir disidentė, platinusi „Lietuvos Katalikų Bažnyčios kroniką“.",
   "aka": [],
-  "fame": 40,
+  "fame": 39,
   "emoji": [
    "🙏",
    "👩",
