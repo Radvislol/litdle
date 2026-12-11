@@ -335,6 +335,7 @@
   const longWord = s => Math.max(0, ...String(s ?? "").split(/\s+/).map(w => w.length)) > 11 ? `<span class="long">${esc(s)}</span>` : esc(s);
   const placeSub = p => p.region ? `${p.region} apskr.` : (COUNTRY_SHORT[p.country] || p.country || "");
 
+  const SAYS = { ok: "sutampa", part: "iš dalies", no: "nesutampa" }; // read out by screen readers
   function row(g, animate) {
     const c = compare(g, state.target);
     const f = g.gender === "f" ? 1 : 0;
@@ -357,7 +358,7 @@
       [c.status, lbl("Statusas") + (g.died ? (f ? "Mirusi" : "Miręs") : (f ? "Gyva" : "Gyvas"))],
     ];
     cells.forEach((x, i) => {
-      const cell = x instanceof Element ? x : el("div", "cell " + x[0], x[1]);
+      const cell = x instanceof Element ? x : el("div", "cell " + x[0], x[1] + `<span class="sr">: ${SAYS[x[0]]}</span>`);
       if (!(x instanceof Element) && x[2]) cell.title = x[2];
       if (animate) { cell.classList.add("reveal"); cell.style.animationDelay = `${i * 0.1}s`; }
       r.appendChild(cell);
@@ -574,7 +575,7 @@
       <div class="who"></div>
       <p class="clue">${esc(t.clue)}</p>
       <div class="actions">
-        ${daily ? `<button class="btn small" id="share">Dalintis rezultatu</button>` : `<button class="btn small" id="next">Kitas lietuvis</button>`}
+        ${daily ? `<button class="btn small" id="share">Dalintis</button><button class="btn small ghost" id="share-img" title="Rezultatas paveikslėliu, pvz. „Instagram“ istorijai">Paveikslėlis</button>` : `<button class="btn small" id="next">Kitas lietuvis</button>`}
         ${onward}
         <a class="btn small ghost" href="${wiki}" target="_blank" rel="noopener">Vikipedijoje</a>
       </div>
@@ -585,6 +586,7 @@
     who.appendChild(el("div", null, `<b>${esc(t.name)}</b><span>${esc(sub)}</span>`));
     w.hidden = false;
     $("#share")?.addEventListener("click", doShare);
+    $("#share-img")?.addEventListener("click", shareImage);
     $("#next")?.addEventListener("click", () => { startNewEndless(); input.focus(); });
     $("#to-next")?.addEventListener("click", () => { setMode(next || "endless"); scrollTo({ top: 0 }); });
     $("#to-older")?.addEventListener("click", () => { openDay(older); scrollTo({ top: 0 }); });
@@ -604,22 +606,32 @@
     if (cd) cd.textContent = [left / 3600, left % 3600 / 60, left % 60].map(v => String(Math.floor(v)).padStart(2, "0")).join(":");
   }
 
+  // The result, without spoilers: for the classic puzzle one row per guess of
+  // gender, field, roles, age ("ok", or its colour and arrow like "part-up"), birthplace, status;
+  // for the others one mark per guess.
+  function resultRows() {
+    if (mode === "classic") return state.guesses.map(id => {
+      const c = compare(BY_ID[id], state.target);
+      return [c.gender, c.field, c.roles, c.born === "ok" ? "ok" : `${c.born}-${c.dir}`, c.place, c.status];
+    });
+    return [state.guesses.map(id => id === state.target.id ? "ok" : "no")];
+  }
+  const shareTitle = () => `${MODES[mode].share} #${state.number}${state.day !== today ? " (archyvas)" : ""}`;
+  const usedHints = () => Object.keys(HINT_AT).filter(h => state.guesses.length >= HINT_AT[h]).length;
+
   function shareText() {
     const n = state.guesses.length, url = `${location.origin}${location.pathname}`;
+    const contrast = settings.palette === "contrast";
+    const sq = { ok: contrast ? "🟧" : "🟩", part: contrast ? "🟦" : "🟨", no: "⬜" };
+    const rows = resultRows().map(r => r.map(x => x.endsWith("-up") ? "⬆️" : x.endsWith("-down") ? "⬇️" : sq[x]));
     if (mode === "classic") {
-      const sq = { ok: "🟩", part: "🟨", no: "⬜" };
-      const lines = state.guesses.map(id => {
-        const c = compare(BY_ID[id], state.target);
-        const born = c.born === "ok" ? "🟩" : c.dir === "up" ? "⬆️" : "⬇️";
-        return [sq[c.gender], sq[c.field], sq[c.roles], born, sq[c.place], sq[c.status]].join("");
-      });
+      const lines = rows.map(r => r.join(""));
       const shown = lines.length > 8 ? [...lines.slice(0, 7), `… +${lines.length - 8}`, lines[lines.length - 1]] : lines;
-      const hints = Object.keys(HINT_AT).filter(h => n >= HINT_AT[h]).length;
-      return `Litdle #${state.number}${state.day !== today ? " (archyvas)" : ""}\nAtspėjau per ${n} ${guessesWordAcc(n)}${hints ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${url}`;
+      return `${shareTitle()}\nAtspėjau per ${n} ${guessesWordAcc(n)}${usedHints() ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${url}`;
     }
-    const marks = state.guesses.map(id => id === state.target.id ? "🟩" : "⬜");
+    const marks = rows[0];
     const line = marks.length > 12 ? [...marks.slice(0, 10), "…", marks[marks.length - 1]].join("") : marks.join("");
-    return `${MODES[mode].share} #${state.number}${state.day !== today ? " (archyvas)" : ""}\nAtspėjau per ${n} ${guessesWordAcc(n)}\n${line}\n\n${url}`;
+    return `${shareTitle()}\nAtspėjau per ${n} ${guessesWordAcc(n)}\n${line}\n\n${url}`;
   }
   async function doShare() {
     const text = shareText();
@@ -629,6 +641,89 @@
     }
     try { await navigator.clipboard.writeText(text); toast("Nukopijuota. Įklijuok draugams."); }
     catch { toast("Nepavyko nukopijuoti."); }
+  }
+
+  // ---------- share as a picture ----------
+  // A 1080px-wide card (fits Instagram stories and Messenger) in the site's newspaper style:
+  // masthead, puzzle and date, the headline and the coloured grid, the address at the foot.
+  async function shareImage() {
+    const W = 1080, PAD = 84, INK = "#111111", MUTED = "#5b5f64", PAPER = "#ffffff";
+    const css = getComputedStyle(document.documentElement);
+    const contrast = settings.palette === "contrast";
+    const COL = { ok: contrast ? "#c85400" : "#1f8a4c", part: contrast ? "#5ab4e6" : "#e8ae10", no: "#878c92" };
+    const ON = { ok: "#fff", part: contrast ? "#08202e" : "#1d1600", no: "#fff" };
+    const FONT = css.getPropertyValue("--font").trim() || "sans-serif";
+    try { await Promise.race([Promise.all(["800 76px Archivo", "600 40px Archivo"].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]); } catch { /* system font */ }
+
+    const n = state.guesses.length, rows = resultRows(), classic = mode === "classic";
+    let grid; // list of rows of cells, each { x: status } or { text }
+    if (classic) {
+      grid = rows.length > 8 ? [...rows.slice(0, 7), { more: rows.length - 8 }, rows[rows.length - 1]] : rows;
+    } else {
+      const marks = rows[0], per = 6;
+      const shown = marks.length > 24 ? [...marks.slice(0, 22), "more", marks[marks.length - 1]] : marks;
+      grid = []; for (let i = 0; i < shown.length; i += per) grid.push(shown.slice(i, i + per));
+    }
+    const cols = 6, GAP = 14;
+    const tile = Math.floor((W - 2 * PAD - (cols - 1) * GAP) / cols);
+    // at least square, so it crops well in stories; a short grid sits in the middle of the free space
+    const gridH = grid.length * (tile + GAP) - GAP, H = Math.max(W, 400 + gridH + 200);
+    const top = 400 + Math.round((H - 200 - 400 - gridH) / 2);
+
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+    // masthead: flag, name, puzzle number, a heavy rule
+    [["#FDB913", 0], ["#006A44", 1], ["#C1272D", 2]].forEach(([c, i]) => { g.fillStyle = c; g.fillRect(PAD, 86 + i * 20, 60, 20); });
+    g.fillStyle = INK; g.textBaseline = "alphabetic";
+    g.font = `800 84px ${FONT}`; g.fillText("Litdle", PAD + 84, 142);
+    g.font = `700 44px ${FONT}`; g.textAlign = "right";
+    g.fillText(`#${state.number}`, W - PAD, 140); g.textAlign = "left";
+    g.fillRect(PAD, 184, W - 2 * PAD, 5);
+    g.fillStyle = MUTED; g.font = `500 38px ${FONT}`;
+    g.fillText(`${MODES[mode].label} · ${ltDate(state.day)}${state.day !== today ? " · archyvas" : ""}`, PAD, 252);
+    g.fillStyle = INK; g.font = `800 60px ${FONT}`;
+    g.fillText(n === 1 ? "Iš pirmo karto!" : `Atspėjau per ${n} ${guessesWordAcc(n)}`, PAD, 330);
+    if (classic && !usedHints()) { g.fillStyle = MUTED; g.font = `500 34px ${FONT}`; g.fillText("be užuominų", PAD, 378); }
+
+    const box = (x, y, s, status) => {
+      const [st, dir] = status.split("-"); // the age tile carries an arrow: "part-up", "no-down"
+      g.fillStyle = COL[st] || COL.no;
+      g.beginPath(); g.roundRect ? g.roundRect(x, y, s, s, 10) : g.rect(x, y, s, s); g.fill();
+      const mark = dir ? (dir === "up" ? "↑" : "↓") : contrast && st === "ok" ? "✓" : contrast && st === "part" ? "≈" : "";
+      if (mark) {
+        g.fillStyle = ON[st] || ON.no;
+        g.font = `800 ${Math.round(s * 0.5)}px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(mark, x + s / 2, y + s / 2 + 2); g.textAlign = "left"; g.textBaseline = "alphabetic";
+      }
+    };
+    grid.forEach((r, i) => {
+      const y = top + i * (tile + GAP);
+      if (r.more) {
+        g.fillStyle = MUTED; g.font = `600 40px ${FONT}`; g.textBaseline = "middle";
+        g.fillText(`… dar ${r.more} ${guessesWord(r.more)}`, PAD, y + tile / 2); g.textBaseline = "alphabetic"; return;
+      }
+      r.forEach((st, j) => {
+        const x = PAD + j * (tile + GAP);
+        if (st === "more") { g.fillStyle = MUTED; g.font = `700 ${Math.round(tile * 0.5)}px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("…", x + tile / 2, y + tile / 2); g.textAlign = "left"; g.textBaseline = "alphabetic"; }
+        else box(x, y, tile, st);
+      });
+    });
+    g.fillStyle = INK; g.fillRect(PAD, H - 120, W - 2 * PAD, 2);
+    g.fillStyle = MUTED; g.font = `500 34px ${FONT}`;
+    g.fillText(`${location.host}${location.pathname}`.replace(/\/$/, "") || "Litdle", PAD, H - 66);
+
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    if (!blob) { toast("Nepavyko sukurti paveikslėlio."); return; }
+    const file = new File([blob], `litdle-${mode}-${state.number}.png`, { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const a = el("a"); a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Paveikslėlis atsisiųstas.");
   }
 
   let toastTimer;
@@ -806,6 +901,60 @@
   };
   document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
   $("#count").textContent = `Duomenų bazėje ${PEOPLE.length} ${plural(PEOPLE.length, "asmenybė", "asmenybės", "asmenybių")}.`;
+
+  // ---------- settings ----------
+  const THEME_COLOUR = { light: "#ffffff", dark: "#121314" };
+  const settings = { theme: "auto", palette: "normal", ...store.get("settings", {}) };
+  function applySettings() {
+    const r = document.documentElement;
+    if (settings.theme === "light" || settings.theme === "dark") r.dataset.theme = settings.theme; else delete r.dataset.theme;
+    if (settings.palette === "contrast") r.dataset.palette = "contrast"; else delete r.dataset.palette;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m =>
+      m.content = THEME_COLOUR[settings.theme] || THEME_COLOUR[m.media.includes("dark") ? "dark" : "light"]);
+    document.querySelectorAll("#dlg-settings [data-setting]").forEach(grp => grp.querySelectorAll(".seg-btn").forEach(b => {
+      const on = b.dataset.v === settings[grp.dataset.setting];
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    }));
+  }
+  $("#dlg-settings").addEventListener("click", e => {
+    const b = e.target.closest(".seg-btn"), grp = b?.closest("[data-setting]");
+    if (!grp) return;
+    settings[grp.dataset.setting] = b.dataset.v;
+    store.set("settings", settings);
+    applySettings();
+  });
+  $("#btn-settings").onclick = () => { renderInstall(); $("#dlg-settings").showModal(); };
+
+  // ---------- install and offline ----------
+  // Browsers that support it offer "install" through beforeinstallprompt; iPhone and iPad need Safari's
+  // share menu. sw.js keeps a copy of the game so it opens without a connection.
+  let installPrompt = null;
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function renderInstall() {
+    const can = !!installPrompt && !standalone();
+    $("#btn-install").hidden = !can || store.get("installDismissed", false);
+    $("#btn-install-2").hidden = !can;
+    $("#install-text").textContent = standalone() ? "Litdle jau įdiegta. Žaisti galima ir be interneto."
+      : can ? "Įdiek Litdle kaip programėlę: ji atsidarys be naršyklės juostų ir veiks be interneto."
+      : isIOS() ? "iPhone ar iPad: „Safari“ spausk „Bendrinti“, tada „Į pradžios ekraną“. Žaidimas veiks ir be interneto."
+      : "Naršyklės meniu rinkis „Įdiegti programą“ arba „Pridėti prie pradžios ekrano“. Kartą atidarytas žaidimas veikia ir be interneto.";
+  }
+  async function install() {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice.catch(() => null);
+    if (choice?.outcome !== "accepted") store.set("installDismissed", true); // stop offering it in the masthead
+    installPrompt = null; renderInstall();
+  }
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; renderInstall(); });
+  addEventListener("appinstalled", () => { installPrompt = null; renderInstall(); toast("Litdle įdiegta."); });
+  $("#btn-install").onclick = install;
+  $("#btn-install-2").onclick = install;
+  if ("serviceWorker" in navigator && isSecureContext)
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* not allowed here, e.g. inside an embed */ }));
+  addEventListener("offline", () => toast("Nėra interneto, bet žaisti galima."));
+  applySettings();
 
   // ---------- start ----------
   loadState();

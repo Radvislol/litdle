@@ -7,10 +7,15 @@
 <meta name="claude:search" content="Litdle is a daily guessing game in the style of Wordle, Loldle and Marveldle about famous Lithuanians: politicians, singers, athletes, writers and historical figures. Five daily puzzles: a classic grid of coloured tiles comparing gender, field, roles, age and birthplace; an emoji puzzle; a famous-works puzzle; a pixelated portrait that sharpens with each guess; and a who-said-it quote puzzle. Plain newspaper-puzzle look in black and white with green and yellow result tiles, plus an endless mode, stats and a share grid.">
 <meta name="description" content="Kasdienis žaidimas: atspėk žinomą lietuvį pagal korteles, emoji, kūrinius arba nuotrauką.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'><rect width='3' height='1' fill='%23FDB913'/><rect y='1' width='3' height='1' fill='%23006A44'/><rect y='2' width='3' height='1' fill='%23C1272D'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/prefs.js"></script>
 </head>
 <body>
 
@@ -19,7 +24,9 @@
     <a class="brand" href="#" aria-label="Litdle"><span class="flag" aria-hidden="true"></span>Litdle</a>
     <div class="bar-tools">
       <button class="tool" id="btn-help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M11 16.5h2v2h-2zM12 5.5a3.6 3.6 0 0 0-3.6 3.6h2a1.6 1.6 0 1 1 2.4 1.4c-1.2.7-1.8 1.4-1.8 3v.5h2V14c0-.9.3-1.2 1.1-1.7A3.6 3.6 0 0 0 12 5.5z"/></svg><span>Taisyklės</span></button>
+      <button class="tool" id="btn-install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg><span>Įdiegti</span></button>
       <button class="tool" id="btn-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20h3.5V11H4zm6.25 0h3.5V4h-3.5zM16.5 20H20v-6h-3.5z"/></svg><span>Statistika</span></button>
+      <button class="tool" id="btn-settings" aria-label="Nustatymai"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button>
     </div>
   </div>
 </header>
@@ -121,6 +128,24 @@
   <div class="dist" id="dist"></div>
   <h3>Begalinis</h3>
   <div class="muted" id="stats-endless"></div>
+</dialog>
+
+<dialog id="dlg-settings" class="dlg">
+  <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
+  <h2 tabindex="-1" autofocus>Nustatymai</h2>
+  <h3>Tema</h3>
+  <div class="seg" role="group" aria-label="Tema" data-setting="theme">
+    <button class="seg-btn" data-v="auto">Auto</button><button class="seg-btn" data-v="light">Šviesi</button><button class="seg-btn" data-v="dark">Tamsi</button>
+  </div>
+  <h3>Spalvos</h3>
+  <div class="seg" role="group" aria-label="Spalvos" data-setting="palette">
+    <button class="seg-btn" data-v="normal">Žalia–geltona</button><button class="seg-btn" data-v="contrast">Oranžinė–mėlyna</button>
+  </div>
+  <p class="muted small">„Auto“ tema seka įrenginio nustatymus. Oranžinė–mėlyna lengviau skiriama, jei sunku atskirti žalią nuo raudonos. Langeliuose tada atsiranda ir ženklai: ✓ sutampa, ≈ iš dalies.</p>
+  <div class="palette-demo" aria-hidden="true"><div class="cell ok">Sutampa</div><div class="cell part">Iš dalies</div><div class="cell no">Nesutampa</div></div>
+  <h3>Programėlė</h3>
+  <p id="install-text" class="small"></p>
+  <button class="btn small" id="btn-install-2" hidden>Įdiegti Litdle</button>
 </dialog>
 
 <dialog id="dlg-archive" class="dlg">

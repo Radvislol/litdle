@@ -47,11 +47,14 @@ Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a
   🟩🟩🟩🟩🟩🟩
   ```
   The other puzzles share one line, e.g. `Litdle Emoji #12` and `⬜⬜🟩`.
+- **Share as a picture** (*Paveikslėlis*): the same grid drawn as a square-or-taller 1080 px PNG in the site's newspaper style, for Instagram stories or Messenger. Phones open the share sheet with the image; computers download it.
+- **Installs like an app and works offline.** `manifest.webmanifest` makes it installable (an *Įdiegti* button appears where the browser offers it; the settings explain Safari's *Į pradžios ekraną* on iPhone). `sw.js` keeps a copy of the game: pages and scripts come from the network when it answers within 4 seconds and from the cache otherwise, and after the first visit every portrait is cached in the background, so all puzzles work without a connection.
+- **Settings** (gear icon): theme (auto, light, dark) and a colour-blind palette that swaps green and yellow for orange and blue, adds ✓ and ≈ marks to the tiles, and uses 🟧🟦 in shared results. Each tile also carries a hidden "sutampa / iš dalies / nesutampa" label for screen readers.
 - **Stats** for every puzzle: wins, average guesses, streaks, guess distribution (kept in `localStorage`).
 - **Diacritic-insensitive search** that highlights the match: `sarunas` finds *Šarūnas*, and aliases work (`Donatas Montvydas` → Donny Montell).
 - **Portraits** stored locally in `img/` (240×300 JPEG crops from Wikimedia Commons), with an author and licence credit for every photo.
 - **Phone layout:** each guess becomes a compact card (portrait and name, then 6 labelled tiles), so there's no sideways scrolling.
-- Light and dark themes, keyboard navigation, and reduced motion respected.
+- Keyboard navigation, and reduced motion respected.
 - In the photo puzzle the autocomplete shows initials instead of faces, so it can't be matched against the list.
 
 ## Data
@@ -65,6 +68,10 @@ js/data.js              ← generated, don't edit by hand
 scripts/views.json      ← generated lt.wikipedia page views, used for fame
 js/schedule.js          ← generated daily answers for every puzzle, one per day (past days, today and tomorrow never change)
 img/Q….jpg              ← generated portrait crops (+ author/licence in data.js)
+img/icon-*.png          ← app icons (192, 512, maskable 512, apple-touch 180)
+manifest.webmanifest    ← makes the site installable
+sw.js                   ← offline copy of the game (service worker)
+js/prefs.js             ← applies the saved theme and palette before the page paints
 ```
 
 **Fame.** Each person gets a `fame` score from 0 to 100 that mixes two percentiles: how many Wikipedia language editions have an article about them (40%, how known abroad) and how often their lt.wikipedia article was read in the last 60 days (60%, how known at home). The page views live in `scripts/views.json` and each rebuild averages the new numbers with the old, so a week in the news moves someone only part way. Daily answers come from the best-known 65% (`DAILY_FAME_SHARE`), and endless mode's *Žinomiausi* uses the top half.
@@ -97,7 +104,7 @@ Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only 
 
 `.github/workflows/site.yml` does both:
 
-- **Every push** to `claude/happy-planck-r2bx7r` publishes the site to GitHub Pages (`index.html`, `css/`, `js/`, `img/`).
+- **Every push** to `claude/happy-planck-r2bx7r` publishes the site to GitHub Pages (`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `img/`).
 - **Every Monday** (or by hand: Actions → Site → Run workflow) it runs `scripts/build_data.py`, which refreshes facts from Wikidata, downloads portraits still missing from `img/` and extends the schedules. Changes are committed by `github-actions[bot]` and published. The run's summary lists the `CHECK`, `WORK` and `MISSING` lines that need a human look.
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
