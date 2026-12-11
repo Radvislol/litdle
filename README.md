@@ -54,17 +54,18 @@ Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a
 
 ## Data
 
-177 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata and Commons**, not from memory. The **field, roles and clue** are written by hand.
+310 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata and Commons**, not from memory. The **field, roles and clue** are written by hand.
 
 ```
 scripts/people.json     ← edit this: lt.wikipedia title, field, roles, clue, emoji, works (+ optional overrides)
 scripts/build_data.py   ← fetches Wikidata facts and writes js/data.js
 js/data.js              ← generated, don't edit by hand
+scripts/views.json      ← generated lt.wikipedia page views, used for fame
 js/schedule.js          ← generated daily answers for every puzzle, one per day (past days, today and tomorrow never change)
 img/Q….jpg              ← generated portrait crops (+ author/licence in data.js)
 ```
 
-**Fame.** Each person gets a `fame` score: the number of Wikipedia language editions with an article about them. Daily answers come from the best-known 65% (`DAILY_FAME_SHARE`), and endless mode's *Žinomiausi* uses the top half.
+**Fame.** Each person gets a `fame` score from 0 to 100 that mixes two percentiles: how many Wikipedia language editions have an article about them (40%, how known abroad) and how often their lt.wikipedia article was read in the last 60 days (60%, how known at home). The page views live in `scripts/views.json` and each rebuild averages the new numbers with the old, so a week in the news moves someone only part way. Daily answers come from the best-known 65% (`DAILY_FAME_SHARE`), and endless mode's *Žinomiausi* uses the top half.
 
 **Cross-check.** Wikidata is sometimes wrong about Lithuanian birthplaces (it once had Jurga Šeduikytė born in Telšiai instead of Klaipėda). The builder compares each birth year and birthplace with the opening line of the person's lt.wikipedia article and prints `CHECK` lines where they disagree. Fix those with an override in `people.json` (e.g. `"place": "Klaipėda", "region": "Klaipėdos"`); an overridden field is no longer reported.
 
@@ -102,6 +103,7 @@ One-time setup: **Settings → Pages → Build and deployment → Source: GitHub
 - A daily archive to replay past puzzles.
 - An English interface toggle.
 - Even more people: influencers, YouTubers and current sports stars.
+- A native speaker's read-through of the clues and emoji sets.
 
 ---
 

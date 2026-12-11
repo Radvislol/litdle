@@ -46,6 +46,14 @@
     designer: ["Dizaineris", "Dizainerė"], businessman: ["Verslininkas", "Verslininkė"], rower: ["Irkluotojas", "Irkluotoja"],
     cyclist: ["Dviratininkas", "Dviratininkė"], boxer: ["Boksininkas", "Boksininkė"], wrestler: ["Imtynininkas", "Imtynininkė"],
     skater: ["Šokėjas ant ledo", "Šokėja ant ledo"], dancer: ["Šokėjas", "Šokėja"], violinist: ["Smuikininkas", "Smuikininkė"],
+    architect: ["Architektas", "Architektė"], artist: ["Menininkas", "Menininkė"], sculptor: ["Skulptorius", "Skulptorė"],
+    photographer: ["Fotografas", "Fotografė"], illustrator: ["Iliustratorius", "Iliustratorė"], playwright: ["Dramaturgas", "Dramaturgė"],
+    mathematician: ["Matematikas", "Matematikė"], naturalist: ["Gamtininkas", "Gamtininkė"], geographer: ["Geografas", "Geografė"],
+    pharmacist: ["Vaistininkas", "Vaistininkė"], librarian: ["Bibliotekininkas", "Bibliotekininkė"], publisher: ["Leidėjas", "Leidėja"],
+    banker: ["Finansininkas", "Finansininkė"], signatory: ["Signataras", "Signatarė"], dissident: ["Disidentas", "Disidentė"],
+    nun: ["Vienuolis", "Vienuolė"], booksmuggler: ["Knygnešys", "Knygnešė"], outlaw: ["Plėšikas", "Plėšikė"],
+    grandduke: ["Didysis kunigaikštis", "Didžioji kunigaikštienė"], duke: ["Kunigaikštis", "Kunigaikštienė"],
+    king: ["Karalius", "Karalienė"], skier: ["Slidininkas", "Slidininkė"],
   };
   const COUNTRY_SHORT = { "Jungtinės Amerikos Valstijos": "JAV" };
   const MONTHS = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"];
@@ -58,7 +66,7 @@
     p._search = [p.name, ...(p.aka || [])].map(norm);
     p._words = p._search.join(" ").split(/[\s\-–.]+/).filter(Boolean);
   });
-  // "Best-known" = top half by number of Wikipedia language editions (fame), used by endless mode.
+  // "Best-known" = top half by fame (Wikipedia editions + lt.wikipedia page views), used by endless mode.
   const FAME_CUT = (() => { const f = PEOPLE.map(p => p.fame || 0).sort((a, b) => b - a); return f[Math.floor(f.length / 2)] || 0; })();
   const isKnown = p => (p.fame || 0) >= FAME_CUT;
   const MIN_FIELD = 5; // endless filter chips only for fields big enough to play several rounds in

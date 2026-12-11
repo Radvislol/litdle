@@ -132,12 +132,49 @@ INTRO_CACHE = ROOT / "scripts" / ".cache" / "intros.json"
 SCHEDULE = ROOT / "js" / "schedule.js"
 EPOCH = "2026-12-10"        # puzzle #1; must match EPOCH in js/game.js
 SCHEDULE_DAYS = 3 * 366     # how far ahead of today to plan daily answers (a weekly rebuild keeps extending it)
-DAILY_FAME_SHARE = 0.65     # daily answers come from the best-known 65% (by Wikipedia editions)
+DAILY_FAME_SHARE = 0.65     # daily answers come from the best-known 65% (see fame_scores)
+VIEWS = ROOT / "scripts" / "views.json"  # lt.wikipedia page views, kept in the repo so fame changes slowly
 
-def fame(e):
-    """How many Wikipedia language editions have an article: a rough, objective 'how famous' score."""
+def editions(e):
+    """How many Wikipedia language editions have an article: how known someone is abroad."""
     skip = {"commonswiki", "specieswiki", "metawiki", "wikidatawiki", "sourceswiki"}
     return sum(1 for k in e.get("sitelinks", {}) if re.fullmatch(r"[a-z_]+wiki", k) and k not in skip)
+
+def pageviews(titles):
+    """lt.wikipedia views per title over the last 60 days (the most the API gives): how known at home."""
+    out = {}
+    for batch in chunks(titles):
+        params = {"action": "query", "prop": "pageviews", "pvipdays": 60, "titles": "|".join(batch)}
+        while True:
+            d = get("https://lt.wikipedia.org/w/api.php", params)
+            for page in d["query"]["pages"]:
+                if page.get("pageviews"):
+                    out[page["title"]] = sum(v or 0 for v in page["pageviews"].values())
+            if "continue" not in d:
+                break
+            params = {**params, **d["continue"]}
+    return out
+
+def fame_scores(out, titles):
+    """fame = 0-100: a percentile mix of Wikipedia editions (40%) and lt.wikipedia page views (60%).
+    Views are averaged with the last run's, so a week in the news moves someone only part way."""
+    old = json.loads(VIEWS.read_text()) if VIEWS.exists() else {}
+    try:
+        new = pageviews(titles)
+    except Exception as err:  # keep last run's numbers rather than fail the build
+        print("  page views unavailable:", err, file=sys.stderr)
+        new = {}
+    views = {t: round((old[t] + new[t]) / 2) if t in old and t in new else new.get(t, old.get(t)) for t in titles}
+    VIEWS.write_text(json.dumps({t: v for t, v in sorted(views.items()) if v is not None}, ensure_ascii=False, indent=0) + "\n")
+    def pct(values):  # share of people below, ties counted half
+        vs = sorted(values)
+        return lambda v: (sum(x < v for x in vs) + 0.5 * (sum(x == v for x in vs) - 1)) / max(1, len(vs) - 1)
+    ed = pct([e["fame"] for e in out])
+    vw = pct([v for v in views.values() if v is not None])
+    for e, t in zip(out, titles):
+        a = ed(e["fame"])
+        b = vw(views[t]) if views.get(t) is not None else a
+        e["fame"] = round(100 * (0.4 * a + 0.6 * b))
 
 def commons_credits(files):
     """File name -> {author, license, page} from the Commons API (needed for CC attribution). Cached."""
@@ -369,7 +406,7 @@ def main():
             "img": imgs[0] if imgs else None,  # Commons file name; replaced by a local path below
             "clue": p["clue"],
             "aka": p.get("aka", []),
-            "fame": fame(e),
+            "fame": editions(e),  # replaced by fame_scores() below
         }
         if p.get("emoji"):
             entry["emoji"] = p["emoji"]
@@ -401,6 +438,7 @@ def main():
         works = confirmed_works(p, texts.get(p["wiki"], ""))
         if works:
             e["works"] = works
+    fame_scores(out, [p["wiki"] for p in people if p["wiki"] in qids])
     write_schedule(out)
     if missing:
         print("MISSING on lt.wikipedia:", missing, file=sys.stderr)
