@@ -5,7 +5,7 @@
   // ---------- config ----------
   const EPOCH = "2026-12-10";       // puzzle #1
   const SHUFFLE_SEED = 20261548;    // changing this reshuffles every future day
-  const HINT_AT = { clue: 4, initials: 8 }; // guesses before each hint unlocks
+  const HINT_AT = { clue: 4, initials: 8, photo: 12 }; // guesses before each hint unlocks
   const CLOSE_YEARS = 5;            // birth years this close turn orange
   const TZ = "Europe/Vilnius";
 
@@ -28,7 +28,12 @@
     basketball: ["Krepšininkas", "Krepšininkė"], coach: ["Treneris", "Trenerė"], swimmer: ["Plaukikas", "Plaukikė"],
     athlete: ["Lengvaatletis", "Lengvaatletė"], strongman: ["Galiūnas", "Galiūnė"], pentathlete: ["Penkiakovininkas", "Penkiakovininkė"],
     tennis: ["Tenisininkas", "Tenisininkė"], footballer: ["Futbolininkas", "Futbolininkė"], racer: ["Lenktynininkas", "Lenktynininkė"],
-    shooter: ["Šaulys", "Šaulė"],
+    shooter: ["Šaulys", "Šaulė"], rebel: ["Sukilėlis", "Sukilėlė"], philosopher: ["Filosofas", "Filosofė"],
+    historian: ["Istorikas", "Istorikė"], cardinal: ["Kardinolas", "Kardinolė"], scientist: ["Mokslininkas", "Mokslininkė"],
+    pianist: ["Pianistas", "Pianistė"], dj: ["Didžėjus", "Didžėja"], producer: ["Prodiuseris", "Prodiuserė"],
+    designer: ["Dizaineris", "Dizainerė"], businessman: ["Verslininkas", "Verslininkė"], rower: ["Irkluotojas", "Irkluotoja"],
+    cyclist: ["Dviratininkas", "Dviratininkė"], boxer: ["Boksininkas", "Boksininkė"], wrestler: ["Imtynininkas", "Imtynininkė"],
+    skater: ["Šokėjas ant ledo", "Šokėja ant ledo"], dancer: ["Šokėjas", "Šokėja"], violinist: ["Smuikininkas", "Smuikininkė"],
   };
   const COUNTRY_SHORT = { "Jungtinės Amerikos Valstijos": "JAV" };
 
@@ -40,6 +45,10 @@
     p._search = [p.name, ...(p.aka || [])].map(norm);
     p._words = p._search.join(" ").split(/[\s\-–.]+/).filter(Boolean);
   });
+  // "Best-known" = top half by number of Wikipedia language editions (fame), used by endless mode.
+  const FAME_CUT = (() => { const f = PEOPLE.map(p => p.fame || 0).sort((a, b) => b - a); return f[Math.floor(f.length / 2)] || 0; })();
+  const isKnown = p => (p.fame || 0) >= FAME_CUT;
+
   // Endless-mode filter chips: only fields big enough to play several rounds in.
   const MIN_FIELD = 5;
   const FIELDS = [...new Set(PEOPLE.map(p => p.field))]
@@ -94,7 +103,10 @@
   }
   // Fixed shuffled order; day N takes the Nth person, so nobody repeats until everyone has had a turn.
   const ORDER = shuffle(PEOPLE.map(p => p.id), mulberry32(SHUFFLE_SEED));
-  const targetForDay = n => BY_ID[ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length]];
+  // Daily answers come from js/schedule.js (fixed in advance, so adding people never changes past days).
+  // Days beyond the schedule fall back to the seeded shuffle.
+  const SCHED = (window.SCHEDULE && window.SCHEDULE.epoch === EPOCH ? window.SCHEDULE.ids : []);
+  const targetForDay = n => BY_ID[SCHED[n]] || BY_ID[ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length]];
 
   function age(p) {
     if (p.died) return null;
@@ -156,20 +168,24 @@
   // before anyone repeats, today's daily answer is never dealt, and a new deck never starts
   // with the person you just played.
   function endlessFilter() { const f = store.get("endlessFilter", "all"); return FIELDS.includes(f) ? f : "all"; }
+  function endlessLevel() { return store.get("endlessLevel", "known") === "all" ? "all" : "known"; }
+  const inEndlessPool = (p, filter = endlessFilter(), level = endlessLevel()) =>
+    (filter === "all" || p.field === filter) && (level === "all" || isKnown(p));
   function drawEndless(prevId) {
-    const filter = endlessFilter();
+    const filter = endlessFilter(), level = endlessLevel(), key = filter + "|" + level;
     const dailyId = targetForDay(dayNumber(today)).id;
-    let pool = PEOPLE.filter(p => (filter === "all" || p.field === filter) && p.id !== dailyId).map(p => p.id);
-    if (!pool.length) pool = PEOPLE.filter(p => filter === "all" || p.field === filter).map(p => p.id);
+    let pool = PEOPLE.filter(p => inEndlessPool(p) && p.id !== dailyId).map(p => p.id);
+    if (!pool.length) pool = PEOPLE.filter(p => inEndlessPool(p)).map(p => p.id);
+    if (!pool.length) pool = PEOPLE.map(p => p.id);
     let deck = store.get("endlessDeck", null);
-    const valid = deck && deck.filter === filter && Array.isArray(deck.ids);
+    const valid = deck && deck.filter === key && Array.isArray(deck.ids);
     let ids = valid ? deck.ids.filter(id => pool.includes(id) && id !== prevId) : [];
     if (!ids.length) {
       ids = shuffle(pool);
       if (ids.length > 1 && ids[0] === prevId) ids.push(ids.shift());
     }
     const next = ids.shift();
-    store.set("endlessDeck", { filter, ids });
+    store.set("endlessDeck", { filter: key, ids });
     return BY_ID[next];
   }
   function newEndless(prevId) {
@@ -282,13 +298,27 @@
       const at = HINT_AT[btn.dataset.hint], left = at - n;
       btn.disabled = left > 0 && !done;
       btn.classList.toggle("open", state.hint === btn.dataset.hint);
-      btn.querySelector(".hint-sub").textContent = btn.disabled ? `po ${left} ${guessesWordAcc(left)}` : state.hint === btn.dataset.hint ? "Slėpti" : "Rodyti";
+      btn.querySelector(".hint-sub").textContent = btn.disabled ? `dar ${left} ${guessesWord(left)}` : state.hint === btn.dataset.hint ? "Slėpti" : "Rodyti";
       btn.querySelector(".hint-bar i").style.width = `${Math.min(100, n / at * 100)}%`;
     });
     const box = $("#hint-text"), t = state.target;
     box.hidden = !state.hint;
     if (state.hint === "clue") box.textContent = t.clue;
     else if (state.hint === "initials") box.innerHTML = `<code>${esc(maskName(t.name))}</code>`;
+    else if (state.hint === "photo") {
+      box.textContent = "";
+      if (t.img) {
+        // the photo sharpens a little with every guess after it unlocks
+        const blur = Math.max(4, 16 - (n - HINT_AT.photo) * 2);
+        const fig = el("div", "blur-photo");
+        const img = new Image(); img.alt = "Užuomina: sulieta nuotrauka"; img.src = t.img; img.style.filter = `blur(${blur}px) grayscale(.3)`;
+        fig.appendChild(img);
+        box.appendChild(fig);
+        box.appendChild(el("small", null, "Su kiekvienu spėjimu nuotrauka ryškėja."));
+      } else {
+        box.textContent = `Nuotraukos neturime, bet štai dar viena užuomina: gimė ${t.place}${t.region ? ` (${t.region} apskr.)` : ""}.`;
+      }
+    }
     else box.textContent = "";
   }
 
@@ -296,11 +326,15 @@
     const chips = $("#chips");
     chips.hidden = mode !== "endless";
     if (chips.hidden) return;
-    const f = endlessFilter();
-    const count = field => PEOPLE.filter(p => field === "all" || p.field === field).length;
-    chips.innerHTML = ["all", ...FIELDS].map(x =>
-      `<button class="chip${x === f ? " on" : ""}" data-f="${esc(x)}" aria-pressed="${x === f}">${x === "all" ? "Visi" : esc(x)}<small>${count(x)}</small></button>`
-    ).join("");
+    const f = endlessFilter(), lv = endlessLevel();
+    const count = field => PEOPLE.filter(p => inEndlessPool(p, field, lv)).length;
+    const levels = [["known", "Žinomiausi"], ["all", "Visi, ir sunkesni"]];
+    chips.innerHTML =
+      `<div class="seg" role="group" aria-label="Sunkumas">${levels.map(([k, l]) =>
+        `<button class="seg-btn${k === lv ? " on" : ""}" data-level="${k}" aria-pressed="${k === lv}">${l}</button>`).join("")}</div>` +
+      `<div class="chip-row">${["all", ...FIELDS].map(x =>
+        `<button class="chip${x === f ? " on" : ""}" data-f="${esc(x)}" aria-pressed="${x === f}">${x === "all" ? "Visos sritys" : esc(x)}<small>${count(x)}</small></button>`
+      ).join("")}</div>`;
   }
 
   function render({ animateLast = false } = {}) {
@@ -321,7 +355,7 @@
     } else {
       const f = endlessFilter();
       $("#status-title").textContent = state.won ? "Atspėta! Nori dar?" : state.gaveUp ? "Kitą kartą pavyks!" : "Atsitiktinis lietuvis";
-      $("#status-meta").innerHTML = `${f === "all" ? "Visos sritys" : esc(f)}${count}` +
+      $("#status-meta").innerHTML = `${endlessLevel() === "known" ? "Žinomiausi" : "Visi"} · ${f === "all" ? "visos sritys" : esc(f)}${count}` +
         (!done && n ? ` · <button class="linkish" id="give-up">Pasiduoti</button>` : "") +
         (!done && !n ? ` · <button class="linkish" id="skip">Kitas</button>` : "");
       $("#yesterday").textContent = "";
@@ -383,7 +417,7 @@
     });
     const shown = lines.length > 8 ? [...lines.slice(0, 7), `… +${lines.length - 8}`, lines[lines.length - 1]] : lines;
     const n = state.guesses.length;
-    const hints = ["clue", "initials"].filter(h => n >= HINT_AT[h]).length;
+    const hints = Object.keys(HINT_AT).filter(h => n >= HINT_AT[h]).length;
     return `Litdle #${state.number} 🇱🇹\nAtspėjau per ${n} ${guessesWordAcc(n)}${hints ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${location.origin}${location.pathname}`;
   }
   async function doShare() {
@@ -515,6 +549,15 @@
     saveState(); renderHints();
   });
   $("#status").addEventListener("click", e => {
+    const seg = e.target.closest(".seg-btn");
+    if (seg) {
+      if (seg.dataset.level === endlessLevel()) return;
+      if (state.guesses.length && !state.won && !state.gaveUp) recordEndless(false);
+      store.set("endlessLevel", seg.dataset.level);
+      startNewEndless();
+      toast(seg.dataset.level === "known" ? "Tik žinomiausi lietuviai" : "Visi lietuviai, ir mažiau žinomi");
+      return;
+    }
     const chip = e.target.closest(".chip");
     if (chip) {
       if (chip.dataset.f === endlessFilter()) return;

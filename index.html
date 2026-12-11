@@ -53,6 +53,11 @@
       <span class="hint-body"><span class="hint-title">Inicialai</span><span class="hint-sub"></span></span>
       <span class="hint-bar"><i></i></span>
     </button>
+    <button class="hint" id="hint-photo" data-hint="photo" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h3l2-2h6l2 2h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+      <span class="hint-body"><span class="hint-title">Nuotrauka</span><span class="hint-sub"></span></span>
+      <span class="hint-bar"><i></i></span>
+    </button>
     <p class="hint-text" id="hint-text" hidden></p>
   </section>
 
@@ -105,7 +110,7 @@
     <li><b>Gimtinė</b> – gimimo vieta. <span class="tag part">Oranžinė</span> – ta pati apskritis (arba ta pati užsienio šalis).</li>
     <li><b>Statusas</b> – gyvas ar miręs.</li>
   </ul>
-  <p>Po 4 spėjimų atsirakina <b>užuomina</b>, po 8 – <b>inicialai</b>. Naujas dienos lietuvis – kasdien vidurnaktį Lietuvos laiku. <b>Begaliniame</b> režime galima žaisti kiek nori ir rinktis sritį.</p>
+  <p>Po 4 spėjimų atsirakina <b>užuomina</b>, po 8 – <b>inicialai</b>, po 12 – <b>sulieta nuotrauka</b>, kuri su kiekvienu spėjimu ryškėja. Naujas dienos lietuvis – kasdien vidurnaktį Lietuvos laiku. <b>Begaliniame</b> režime galima žaisti kiek nori, rinktis sritį ir sunkumą.</p>
   <div class="legend-demo">
     <div class="cell ok"><b>Teisingai</b></div><div class="cell part"><b>Iš dalies</b></div><div class="cell no"><b>Ne</b></div><div class="cell no"><b>1964</b><span class="arrow">↑</span></div>
   </div>
@@ -133,6 +138,7 @@
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script src="js/data.js"></script>
+<script src="js/schedule.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

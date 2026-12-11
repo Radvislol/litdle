@@ -57,11 +57,11 @@ def save_cache():
     CACHE.parent.mkdir(exist_ok=True)
     CACHE.write_text(json.dumps(ENT))
 
-def entities(ids):
-    need = [i for i in dict.fromkeys(ids) if i and i not in ENT]
+def entities(ids, sitelinks=False):
+    need = [i for i in dict.fromkeys(ids) if i and (i not in ENT or (sitelinks and "sitelinks" not in ENT[i]))]
     for batch in chunks(need):
         d = get("https://www.wikidata.org/w/api.php", {"action": "wbgetentities", "ids": "|".join(batch),
-                "props": "labels|claims", "languages": "lt|en"})
+                "props": "labels|claims" + ("|sitelinks" if sitelinks else ""), "languages": "lt|en"})
         ENT.update(d["entities"])
         save_cache()
     return [ENT[i] for i in ids if i]
@@ -126,10 +126,23 @@ def county_and_country(place_id, depth=5):
 IMG_DIR = ROOT / "img"
 THUMB_W = 240  # px; cards are 84 CSS px, so this stays sharp on 2x screens
 
+CREDITS_CACHE = ROOT / "scripts" / ".cache" / "credits.json"
+INTRO_CACHE = ROOT / "scripts" / ".cache" / "intros.json"
+SCHEDULE = ROOT / "js" / "schedule.js"
+EPOCH = "2026-12-10"        # puzzle #1; must match EPOCH in js/game.js
+SCHEDULE_DAYS = 3 * 366     # how far ahead to plan daily answers
+DAILY_FAME_SHARE = 0.65     # daily answers come from the best-known 65% (by Wikipedia editions)
+
+def fame(e):
+    """How many Wikipedia language editions have an article: a rough, objective 'how famous' score."""
+    skip = {"commonswiki", "specieswiki", "metawiki", "wikidatawiki", "sourceswiki"}
+    return sum(1 for k in e.get("sitelinks", {}) if re.fullmatch(r"[a-z_]+wiki", k) and k not in skip)
+
 def commons_credits(files):
-    """File name -> {author, license, page} from the Commons API (needed for CC attribution)."""
-    out = {}
-    for batch in chunks(list(dict.fromkeys(files))):
+    """File name -> {author, license, page} from the Commons API (needed for CC attribution). Cached."""
+    cache = json.loads(CREDITS_CACHE.read_text()) if CREDITS_CACHE.exists() else {}
+    out = {f: cache[f] for f in files if f in cache}
+    for batch in chunks([f for f in dict.fromkeys(files) if f not in cache]):
         d = get("https://commons.wikimedia.org/w/api.php", {"action": "query", "prop": "imageinfo",
                 "iiprop": "extmetadata", "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl",
                 "titles": "|".join("File:" + f for f in batch)})["query"]
@@ -141,24 +154,90 @@ def commons_credits(files):
             out[name] = {"author": re.sub(r"\s+", " ", val("Artist")) or "nežinomas",
                          "license": val("LicenseShortName") or "žr. Commons",
                          "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_"))}
+        cache.update(out); CREDITS_CACHE.parent.mkdir(exist_ok=True); CREDITS_CACHE.write_text(json.dumps(cache))
     return out
 
+def intros(titles):
+    """lt.wikipedia intro text per title (cached), used to cross-check Wikidata facts."""
+    cache = json.loads(INTRO_CACHE.read_text()) if INTRO_CACHE.exists() else {}
+    for batch in chunks([t for t in titles if t not in cache], 20):
+        d = get("https://lt.wikipedia.org/w/api.php", {"action": "query", "prop": "extracts", "exintro": 1,
+                "explaintext": 1, "exchars": 600, "exlimit": 20, "redirects": 1, "titles": "|".join(batch)})["query"]
+        alias = {}
+        for k in ("normalized", "redirects"):
+            for x in d.get(k, []):
+                alias[x["to"]] = alias.get(x["from"], x["from"])
+        for page in d["pages"]:
+            t = page["title"]
+            while t in alias:
+                t = alias[t]
+            cache[t] = page.get("extract", "")
+        INTRO_CACHE.parent.mkdir(exist_ok=True); INTRO_CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+    return cache
+
+def cross_check(entry, intro):
+    """Warn when lt.wikipedia's opening line disagrees with the birth year or birthplace we use."""
+    head = intro.split(")", 1)[0] if "(" in intro else ""
+    head = re.split(r" – | - ", head)[0]  # birth part only, not the death part
+    warnings = []
+    m = re.search(r"(\d{4}) m\.", head)
+    if m and entry["born"] and int(m.group(1)) != entry["born"]:
+        warnings.append(f"born {entry['born']} but Wikipedia says {m.group(1)}")
+    norm = lambda x: x.lower().replace("ė", "e").replace("ų", "u").replace("ū", "u").replace("į", "i").replace("š", "s").replace("ž", "z").replace("ą", "a").replace("ę", "e").replace("č", "c")
+    stem = norm(entry["place"] or "")[:4]
+    places = re.findall(r"\b[A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž]+(?:oje|uje|yje|uose|iuose|ose|je|e)\b", head)
+    if stem and places and not any(norm(w).startswith(stem) for w in places):
+        warnings.append(f"born in {entry['place']} but Wikipedia mentions {', '.join(places)}")
+    return warnings
+
+def write_schedule(people):
+    """Daily answers, one per day from EPOCH. Past days, today and tomorrow never change; the future is
+    re-planned from the best-known people, with no repeats until the pool is used up."""
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("Europe/Vilnius")).date()
+    n_today = (today - date.fromisoformat(EPOCH)).days
+    old = []
+    if SCHEDULE.exists():
+        old = json.loads(re.search(r"ids: (\[.*?\])", SCHEDULE.read_text(), re.S).group(1))
+    keep = old[: n_today + 2]  # through tomorrow, so a late-evening build never changes it
+    ranked = sorted(people, key=lambda e: -e["fame"])
+    pool = [e["id"] for e in ranked[: max(1, round(len(ranked) * DAILY_FAME_SHARE))]]
+    rng, ids, used = __import__("random").SystemRandom(), list(keep), set(keep)
+    while len(ids) < SCHEDULE_DAYS:
+        deck = [i for i in pool if i not in used] or pool[:]
+        rng.shuffle(deck)
+        if ids and deck[0] == ids[-1] and len(deck) > 1:
+            deck.append(deck.pop(0))
+        ids += deck
+        used = set()
+    ids = ids[:SCHEDULE_DAYS]
+    SCHEDULE.write_text("// Generated by scripts/build_data.py: one daily answer per day from the epoch.\n"
+                        "// Past days, today and tomorrow are kept as they were; later days are re-planned on each build.\n"
+                        f"window.SCHEDULE = {{ epoch: \"{EPOCH}\", ids: {json.dumps(ids)} }};\n")
+    print(f"schedule: kept {len(keep)} days, planned to day {len(ids)}; daily pool {len(pool)} of {len(people)}")
+
+IMG_REFUSED = 0  # consecutive rate-limit refusals; after a few we stop asking this run
+
 def download_thumb(file_name, dest):
-    """Save a cropped, resized JPEG portrait; skip if it already exists."""
+    """Save a cropped, resized JPEG portrait; skip if it already exists.
+    Wikimedia rate-limits thumbnails hard, so a refusal is skipped quickly (re-run later to fill gaps)."""
+    global IMG_REFUSED
     if dest.exists():
         return True
+    if IMG_REFUSED >= 3:
+        return False
     from PIL import Image, ImageOps
     url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(file_name.replace(" ", "_")) + f"?width={THUMB_W * 2}"
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                data = r.read()
-            break
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 3:
-                print("  image failed:", file_name, e.code, file=sys.stderr)
-                return False
-            time.sleep(15 * (attempt + 1))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            data = r.read()
+        IMG_REFUSED = 0
+    except urllib.error.HTTPError as e:
+        IMG_REFUSED += e.code == 429
+        print("  image skipped:", file_name, e.code, "(stopping image downloads for this run)" if IMG_REFUSED >= 3 else "", file=sys.stderr)
+        time.sleep(5)
+        return False
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
     w, h = im.size
     # crop to 4:5, keeping the top (faces are usually in the upper part of portraits)
@@ -173,7 +252,7 @@ def download_thumb(file_name, dest):
 def main():
     people = json.loads(SRC.read_text())
     qids = qids_for_titles([p["wiki"] for p in people])
-    entities(list(qids.values()))
+    entities(list(qids.values()), sitelinks=True)
     prefetch_places([v["id"] for q in qids.values() for v in claims(ENT[q], "P19")])
     out, missing = [], []
     for p in people:
@@ -210,6 +289,7 @@ def main():
             "img": imgs[0] if imgs else None,  # Commons file name; replaced by a local path below
             "clue": p["clue"],
             "aka": p.get("aka", []),
+            "fame": fame(e),
         }
         # manual overrides in people.json win over Wikidata
         for k in ("born", "bornDate", "died", "place", "region", "country", "gender", "img"):
@@ -228,6 +308,13 @@ def main():
             e["credit"] = credits.get(f.replace("_", " ")) or credits.get(f)
         else:
             e["img"] = None
+    texts = intros([p["wiki"] for p in people])
+    for p, e in zip([p for p in people if p["wiki"] in qids], out):
+        for w in cross_check(e, texts.get(p["wiki"], "")):
+            about = "place" if w.startswith("born in ") else "born"  # "born in Kaunas but…" / "born 1926 but…"
+            if about not in p:
+                print(f"  CHECK {e['name']}: {w}", file=sys.stderr)
+    write_schedule(out)
     if missing:
         print("MISSING on lt.wikipedia:", missing, file=sys.stderr)
     bad = [e["name"] for e in out if not (e["born"] and e["place"])]

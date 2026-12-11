@@ -18,6 +18,7 @@ window.PEOPLE = [
   "img": "img/Q9268379.jpg",
   "clue": "Prieš tapdamas politiku dirbo banko vyriausiuoju ekonomistu.",
   "aka": [],
+  "fame": 65,
   "credit": {
    "author": "European Union",
    "license": "Attribution",
@@ -43,6 +44,7 @@ window.PEOPLE = [
   "img": "img/Q57379.jpg",
   "clue": "Prieš grįždama į Lietuvą buvo Europos Komisijos narė, atsakinga už biudžetą.",
   "aka": [],
+  "fame": 79,
   "credit": {
    "author": "Olaf Kosinsky",
    "license": "CC BY-SA 3.0 de",
@@ -67,6 +69,7 @@ window.PEOPLE = [
   "img": "img/Q153167.jpg",
   "clue": "Ilgus metus dirbo JAV aplinkos apsaugos agentūroje.",
   "aka": [],
+  "fame": 58,
   "credit": {
    "author": "Blowwhite",
    "license": "CC0",
@@ -93,6 +96,7 @@ window.PEOPLE = [
   "img": "img/Q164582.jpg",
   "clue": "Muzikologas, ilgai tyrinėjęs M. K. Čiurlionio kūrybą.",
   "aka": [],
+  "fame": 45,
   "credit": {
    "author": "Foto-AG Gymnasium Melle",
    "license": "CC BY-SA 3.0",
@@ -118,6 +122,7 @@ window.PEOPLE = [
   "img": "img/Q212751.jpg",
   "clue": "Buvo ir prezidentas, ir ministras pirmininkas.",
   "aka": [],
+  "fame": 55,
   "credit": {
    "author": "Magnus Fröderberg",
    "license": "CC BY 2.5 dk",
@@ -144,6 +149,7 @@ window.PEOPLE = [
   "img": "img/Q437096.jpg",
   "clue": "Dukart pateko į antrąjį prezidento rinkimų turą.",
   "aka": [],
+  "fame": 67,
   "credit": {
    "author": "Rokasdarulis",
    "license": "CC BY-SA 4.0",
@@ -169,6 +175,7 @@ window.PEOPLE = [
   "img": "img/Q17118365.jpg",
   "clue": "Žinomo politiko anūkas, vadovavęs užsienio reikalų ministerijai.",
   "aka": [],
+  "fame": 27,
   "credit": {
    "author": "Mindaugas Mikulėnas",
    "license": "CC BY-SA 4.0",
@@ -193,8 +200,9 @@ window.PEOPLE = [
   "region": "Kauno",
   "country": "Lietuva",
   "img": "img/Q1797508.jpg",
-  "clue": "Prieš ateidamas į politiką vadovavo Lietuvos policijai.",
+  "clue": "Prieš ateidamas į politiką vadovavo Lietuvos policijai; vėliau premjeras ir Seimo pirmininkas.",
   "aka": [],
+  "fame": 41,
   "credit": {
    "author": "EU2016 NL from The Netherlands",
    "license": "CC BY 2.0",
@@ -221,6 +229,7 @@ window.PEOPLE = [
   "img": "img/Q296956.jpg",
   "clue": "Akrobatinio skraidymo lakūnas, buvęs Vilniaus meras.",
   "aka": [],
+  "fame": 42,
   "credit": {
    "author": "Christian CREUTZ",
    "license": "European Parliament",
@@ -245,6 +254,7 @@ window.PEOPLE = [
   "img": "img/Q270330.jpg",
   "clue": "Tarptautinė šachmatų didmeistrė, tapusi Seimo pirmininke.",
   "aka": [],
+  "fame": 34,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -269,6 +279,7 @@ window.PEOPLE = [
   "img": "img/Q296950.jpg",
   "clue": "Pirmasis Lietuvos Respublikos prezidentas.",
   "aka": [],
+  "fame": 51,
   "credit": {
    "author": "Owned by the National Museum of Lithuania",
    "license": "CC BY-SA 2.5",
@@ -294,6 +305,7 @@ window.PEOPLE = [
   "img": "img/Q257779.jpg",
   "clue": "Pirmoji ministrė pirmininkė po 1990 m. kovo 11-osios.",
   "aka": [],
+  "fame": 37,
   "credit": {
    "author": "Baltic Development Forum from Denmark",
    "license": "CC BY 2.0",
@@ -319,6 +331,7 @@ window.PEOPLE = [
   "img": "img/Q57663.jpg",
   "clue": "Pirmasis Europos Komisijos narys, atsakingas už gynybą ir kosmosą.",
   "aka": [],
+  "fame": 50,
   "credit": {
    "author": "European Commission Audiovisual Service",
    "license": "CC BY 4.0",
@@ -344,6 +357,7 @@ window.PEOPLE = [
   "img": "img/Q1397662.jpg",
   "clue": "Sostinės meras 2015–2023 m., garsėjęs drąsiais miesto projektais.",
   "aka": [],
+  "fame": 17,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -369,6 +383,7 @@ window.PEOPLE = [
   "img": "img/Q719281.jpg",
   "clue": "Televizijos šoumenas, kurį laiką buvęs Seimo pirmininku.",
   "aka": [],
+  "fame": 8,
   "credit": {
    "author": "http://www.senat.gov.pl",
    "license": "CC BY-SA 3.0 pl",
@@ -393,6 +408,7 @@ window.PEOPLE = [
   "img": "img/Q363949.jpg",
   "clue": "Vadinamas tautos patriarchu, leido laikraštį „Aušra“.",
   "aka": [],
+  "fame": 36,
   "credit": {
    "author": "Aleksandras Jurašaitis (1859-1915)",
    "license": "Public domain",
@@ -412,12 +428,13 @@ window.PEOPLE = [
   "born": 1858,
   "bornDate": "1858-12-31",
   "died": 1899,
-  "place": "Vilkaviškis",
+  "place": "Paežeriai",
   "region": "Marijampolės",
   "country": "Lietuva",
   "img": null,
   "clue": "Sukūrė Lietuvos himno žodžius ir muziką.",
-  "aka": []
+  "aka": [],
+  "fame": 30
  },
  {
   "id": "Q1291574",
@@ -430,12 +447,13 @@ window.PEOPLE = [
   "born": 1896,
   "bornDate": "1896-01-09",
   "died": 1933,
-  "place": "Darius",
+  "place": "Rubiškė",
   "region": "Klaipėdos",
   "country": "Lietuva",
   "img": "img/Q1291574.jpg",
   "clue": "1933 m. lėktuvu „Lituanica“ perskrido Atlantą (vado vietoje).",
   "aka": [],
+  "fame": 21,
   "credit": {
    "author": "Unknown authorUnknown author",
    "license": "Public domain",
@@ -458,7 +476,8 @@ window.PEOPLE = [
   "country": "Lietuva",
   "img": null,
   "clue": "Lakūnas, kurio pavardė visada tariama antra po draugo.",
-  "aka": []
+  "aka": [],
+  "fame": 17
  },
  {
   "id": "Q887802",
@@ -478,6 +497,7 @@ window.PEOPLE = [
   "img": "img/Q887802.jpg",
   "clue": "Partizanų generolas, po mirties pripažintas valstybės vadovu.",
   "aka": [],
+  "fame": 15,
   "credit": {
    "author": "User:Henkt",
    "license": "Public domain",
@@ -504,6 +524,7 @@ window.PEOPLE = [
   "aka": [
    "Vanagas"
   ],
+  "fame": 14,
   "credit": {
    "author": "unspecified",
    "license": "GFDL",
@@ -528,6 +549,7 @@ window.PEOPLE = [
   "img": "img/Q627106.jpg",
   "clue": "Žemaičių vyskupas, kūręs blaivybės sąjūdį ir organizavęs knygnešystę.",
   "aka": [],
+  "fame": 14,
   "credit": {
    "author": "Szymiel Bucher",
    "license": "Public domain",
@@ -549,11 +571,15 @@ window.PEOPLE = [
   "place": "Pasandravys",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q738888.jpg",
   "clue": "Jo eilėraštis tapo daina „Lietuva brangi“.",
-  "aka": [
-   "Jonas Mačiulis"
-  ]
+  "aka": [],
+  "fame": 23,
+  "credit": {
+   "author": "andrius.v",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Maciulis-Maironis.jpg"
+  }
  },
  {
   "id": "Q287069",
@@ -574,6 +600,7 @@ window.PEOPLE = [
   "aka": [
    "Julija Žymantienė"
   ],
+  "fame": 22,
   "credit": {
    "author": "Blowwhite",
    "license": "CC0",
@@ -598,6 +625,7 @@ window.PEOPLE = [
   "img": "img/Q467490.jpg",
   "clue": "Parašė poemą „Metai“.",
   "aka": [],
+  "fame": 31,
   "credit": {
    "author": "Hyrny",
    "license": "CC BY-SA 3.0",
@@ -621,6 +649,7 @@ window.PEOPLE = [
   "img": "img/Q359563.jpg",
   "clue": "Parašė dramų trilogiją „Mindaugas“, „Mažvydas“, „Katedra“.",
   "aka": [],
+  "fame": 31,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -644,6 +673,7 @@ window.PEOPLE = [
   "img": "img/Q6438276.jpg",
   "clue": "Romanų ciklo „Silva rerum“ autorė.",
   "aka": [],
+  "fame": 10,
   "credit": {
    "author": "Alma Pater",
    "license": "CC BY-SA 3.0",
@@ -668,6 +698,7 @@ window.PEOPLE = [
   "img": "img/Q187907.jpg",
   "clue": "Poetas, ilgus metus dėstęs Jeilio universitete.",
   "aka": [],
+  "fame": 20,
   "credit": {
    "author": "ru:User:Russianname",
    "license": "CC BY-SA 3.0",
@@ -692,6 +723,7 @@ window.PEOPLE = [
   "img": "img/Q1899450.jpg",
   "clue": "Dramaturgas, parašęs pjesę „Išvarymas“.",
   "aka": [],
+  "fame": 9,
   "credit": {
    "author": "Alma Pater",
    "license": "CC BY-SA 3.0",
@@ -716,6 +748,7 @@ window.PEOPLE = [
   "img": "img/Q221084.jpg",
   "clue": "Archeologė, iškėlusi kurganų hipotezę.",
   "aka": [],
+  "fame": 59,
   "credit": {
    "author": "Monica Boirar",
    "license": "CC BY-SA 3.0",
@@ -740,6 +773,7 @@ window.PEOPLE = [
   "img": "img/Q313379.jpg",
   "clue": "Semiotikas, kurio vardu vadinamas semiotinis kvadratas.",
   "aka": [],
+  "fame": 32,
   "credit": {
    "author": "A. Ratkeviciene",
    "license": "Public domain",
@@ -764,6 +798,7 @@ window.PEOPLE = [
   "img": "img/Q297137.jpg",
   "clue": "Sukūrė simfoninę poemą „Miške“ ir paveikslų ciklus „Sonatos“.",
   "aka": [],
+  "fame": 44,
   "credit": {
    "author": "S.Fleury",
    "license": "Public domain",
@@ -781,7 +816,7 @@ window.PEOPLE = [
   "born": 1961,
   "bornDate": "1961-01-01",
   "died": null,
-  "place": "Jūrė",
+  "place": "Marijampolė",
   "region": "Marijampolės",
   "country": "Lietuva",
   "img": "img/Q459219.jpg",
@@ -789,6 +824,7 @@ window.PEOPLE = [
   "aka": [
    "Violeta Urmanavičiūtė"
   ],
+  "fame": 19,
   "credit": {
    "author": "Photo: Andreas Praefcke",
    "license": "Public domain",
@@ -811,7 +847,8 @@ window.PEOPLE = [
   "country": "Lietuva",
   "img": null,
   "clue": "Įkūrė Lietuvos kamerinį orkestrą.",
-  "aka": []
+  "aka": [],
+  "fame": 13
  },
  {
   "id": "Q471687",
@@ -832,6 +869,7 @@ window.PEOPLE = [
   "img": "img/Q471687.jpg",
   "clue": "Grupės „Foje“ lyderis.",
   "aka": [],
+  "fame": 22,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -857,6 +895,7 @@ window.PEOPLE = [
   "img": "img/Q1898159.jpg",
   "clue": "Parašė krepšinio himną „Trys milijonai“.",
   "aka": [],
+  "fame": 8,
   "credit": {
    "author": "globalite",
    "license": "CC BY-SA 2.0",
@@ -882,7 +921,8 @@ window.PEOPLE = [
   "country": "Lietuva",
   "img": null,
   "clue": "Lietuvos bardų judėjimo pradininkas, miręs 2008 m.",
-  "aka": []
+  "aka": [],
+  "fame": 12
  },
  {
   "id": "Q379909",
@@ -903,6 +943,7 @@ window.PEOPLE = [
   "aka": [
    "Donatas Montvydas"
   ],
+  "fame": 33,
   "credit": {
    "author": "Albin Olsson",
    "license": "CC BY-SA 4.0",
@@ -921,12 +962,13 @@ window.PEOPLE = [
   "born": 1980,
   "bornDate": "1980-02-10",
   "died": null,
-  "place": "Telšiai",
-  "region": "Telšių",
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
   "country": "Lietuva",
   "img": "img/Q288553.jpg",
   "clue": "Debiutinis albumas – „Aukso pieva“.",
   "aka": [],
+  "fame": 20,
   "credit": {
    "author": "Michael-stanton",
    "license": "CC BY-SA 4.0",
@@ -944,12 +986,13 @@ window.PEOPLE = [
   "born": 1992,
   "bornDate": "1992-06-03",
   "died": null,
-  "place": "Gargždai",
+  "place": "Šilutė",
   "region": "Klaipėdos",
   "country": "Lietuva",
   "img": "img/Q19341435.jpg",
   "clue": "2023 m. „Eurovizijoje“ dainavo „Stay“.",
   "aka": [],
+  "fame": 35,
   "credit": {
    "author": "Ailura",
    "license": "CC BY-SA 3.0 at",
@@ -975,6 +1018,7 @@ window.PEOPLE = [
   "aka": [
    "Justė Arlauskaitė"
   ],
+  "fame": 5,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -998,6 +1042,7 @@ window.PEOPLE = [
   "img": "img/Q50410249.jpg",
   "clue": "2018 m. „Eurovizijoje“ dainavo „When We're Old“.",
   "aka": [],
+  "fame": 27,
   "credit": {
    "author": "Wouter van Vliet, EuroVisionary",
    "license": "CC BY-SA 4.0",
@@ -1021,6 +1066,7 @@ window.PEOPLE = [
   "img": "img/Q124516154.jpg",
   "clue": "2024 m. „Eurovizijoje“ dainavo „Luktelk“.",
   "aka": [],
+  "fame": 29,
   "credit": {
    "author": "Pedro J Pacheco",
    "license": "CC BY-SA 4.0",
@@ -1045,6 +1091,7 @@ window.PEOPLE = [
   "img": "img/Q598330.jpg",
   "clue": "Albumo „Laukinis šuo dingo“ autorė.",
   "aka": [],
+  "fame": 25,
   "credit": {
    "author": "Br.Ale.And",
    "license": "CC BY-SA 3.0",
@@ -1069,6 +1116,7 @@ window.PEOPLE = [
   "img": "img/Q11003717.jpg",
   "clue": "2015 m. „Eurovizijoje“ dainavo duetu „This Time“.",
   "aka": [],
+  "fame": 27,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1095,6 +1143,7 @@ window.PEOPLE = [
   "img": "img/Q12648406.jpg",
   "clue": "Įkūrė Laisvės TV ir surinko lėšų „Bayraktar“ dronui Ukrainai.",
   "aka": [],
+  "fame": 7,
   "credit": {
    "author": "Andrius_Tapinas.jpg: Eetuatyv derivative work: Homo ergaster (talk)",
    "license": "CC BY-SA 4.0",
@@ -1120,6 +1169,7 @@ window.PEOPLE = [
   "img": "img/Q13217623.jpg",
   "clue": "Aktorius ir humoristas, miręs 2013 m.",
   "aka": [],
+  "fame": 4,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 3.0",
@@ -1147,7 +1197,8 @@ window.PEOPLE = [
   "aka": [
    "Greitai",
    "Algirdas Ramanauskas"
-  ]
+  ],
+  "fame": 3
  },
  {
   "id": "Q16445578",
@@ -1167,7 +1218,8 @@ window.PEOPLE = [
   "country": "Lietuva",
   "img": null,
   "clue": "Kulinarijos laidų vedėja ir receptų knygų autorė.",
-  "aka": []
+  "aka": [],
+  "fame": 1
  },
  {
   "id": "Q16450190",
@@ -1186,7 +1238,8 @@ window.PEOPLE = [
   "country": "Lietuva",
   "img": null,
   "clue": "Ilgametė televizijos pokalbių laidų vedėja.",
-  "aka": []
+  "aka": [],
+  "fame": 3
  },
  {
   "id": "Q908633",
@@ -1205,6 +1258,7 @@ window.PEOPLE = [
   "img": "img/Q908633.jpg",
   "clue": "Suvaidino pagrindinį vaidmenį A. Tarkovskio filme „Soliaris“.",
   "aka": [],
+  "fame": 28,
   "credit": {
    "author": "Aviesvaikas",
    "license": "CC BY-SA 4.0",
@@ -1228,6 +1282,7 @@ window.PEOPLE = [
   "img": "img/Q2992071.jpg",
   "clue": "Kino aktorius, vėliau dirbęs kultūros atašė Maskvoje.",
   "aka": [],
+  "fame": 15,
   "credit": {
    "author": "Alma Pater",
    "license": "CC BY-SA 3.0",
@@ -1251,6 +1306,7 @@ window.PEOPLE = [
   "img": "img/Q2525451.jpg",
   "clue": "Pastatė „Hamletą“, kuriame pagrindinį vaidmenį atliko roko muzikantas.",
   "aka": [],
+  "fame": 14,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1274,6 +1330,7 @@ window.PEOPLE = [
   "img": "img/Q435437.jpg",
   "clue": "Vaidino filmuose „Misija neįmanoma“ ir „Hanibalas. Pradžia“.",
   "aka": [],
+  "fame": 30,
   "credit": {
    "author": "Georges Biard",
    "license": "CC BY-SA 3.0",
@@ -1297,6 +1354,7 @@ window.PEOPLE = [
   "img": "img/Q4465413.jpg",
   "clue": "Ilgus metus vadovavo Maskvos Vachtangovo teatrui.",
   "aka": [],
+  "fame": 12,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1320,6 +1378,7 @@ window.PEOPLE = [
   "img": "img/Q552462.jpg",
   "clue": "Teatro režisierius, įkūręs savo vardo teatrą OKT.",
   "aka": [],
+  "fame": 7,
   "credit": {
    "author": "Владимир Постнов",
    "license": "CC BY 3.0",
@@ -1344,6 +1403,7 @@ window.PEOPLE = [
   "img": "img/Q391277.jpg",
   "clue": "Kino režisierius, kurio filmai rodyti Kanų festivalyje.",
   "aka": [],
+  "fame": 21,
   "credit": {
    "author": "Andriy Makukha (Amakuha)",
    "license": "CC BY-SA 4.0",
@@ -1368,6 +1428,7 @@ window.PEOPLE = [
   "img": "img/Q2025557.jpg",
   "clue": "Įkūrė garsųjį dramos teatrą Panevėžyje.",
   "aka": [],
+  "fame": 9,
   "credit": {
    "author": "Kazimieras Vitkus",
    "license": "CC BY 4.0",
@@ -1386,12 +1447,13 @@ window.PEOPLE = [
   "born": 1922,
   "bornDate": "1922-12-24",
   "died": 2019,
-  "place": "Biržai",
+  "place": "Semeniškiai",
   "region": "Panevėžio",
   "country": "Lietuva",
   "img": "img/Q699702.jpg",
   "clue": "Vadinamas Niujorko avangardinio kino krikštatėviu.",
   "aka": [],
+  "fame": 33,
   "credit": {
    "author": "Furiodetti",
    "license": "CC BY 3.0",
@@ -1415,6 +1477,7 @@ window.PEOPLE = [
   "img": "img/Q297750.jpg",
   "clue": "Olimpinis čempionas (1988), vėliau žaidęs „Portland Trail Blazers“.",
   "aka": [],
+  "fame": 54,
   "credit": {
    "author": "Steve Lipofsky www.Basketballphoto.com",
    "license": "CC BY-SA 3.0",
@@ -1438,6 +1501,7 @@ window.PEOPLE = [
   "img": "img/Q348032.jpg",
   "clue": "Vienas pirmųjų europiečių NBA, 1992 m. padėjęs rinktinei pasiekti olimpiadą.",
   "aka": [],
+  "fame": 37,
   "credit": {
    "author": "517design",
    "license": "CC BY-SA 4.0",
@@ -1462,6 +1526,7 @@ window.PEOPLE = [
   "img": "img/Q316252.jpg",
   "clue": "Įžaidėjas, vėliau treniravęs „Žalgirį“ ir „Barceloną“.",
   "aka": [],
+  "fame": 35,
   "credit": {
    "author": "User:Zafer",
    "license": "CC BY-SA 4.0",
@@ -1485,6 +1550,7 @@ window.PEOPLE = [
   "img": "img/Q72353.jpg",
   "clue": "Jo marškinėliai Nr. 11 iškelti „Cleveland Cavaliers“ arenoje.",
   "aka": [],
+  "fame": 35,
   "credit": {
    "author": "Keith Allison",
    "license": "CC BY-SA 2.0",
@@ -1508,6 +1574,7 @@ window.PEOPLE = [
   "img": "img/Q380018.jpg",
   "clue": "Centras, NBA karjerą pradėjęs „Toronto Raptors“ klube.",
   "aka": [],
+  "fame": 36,
   "credit": {
    "author": "User:Zafer",
    "license": "CC BY-SA 4.0",
@@ -1531,6 +1598,7 @@ window.PEOPLE = [
   "img": "img/Q5289916.jpg",
   "clue": "Legendinio krepšininko sūnus, „Sacramento Kings“ žvaigždė.",
   "aka": [],
+  "fame": 36,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1553,7 +1621,8 @@ window.PEOPLE = [
   "country": "Lietuva",
   "img": null,
   "clue": "2010 m. pasaulio čempionato bronzos laimėtojų lyderis.",
-  "aka": []
+  "aka": [],
+  "fame": 29
  },
  {
   "id": "Q311832",
@@ -1573,6 +1642,7 @@ window.PEOPLE = [
   "img": "img/Q311832.jpg",
   "clue": "Pirmasis ne NBA žaidėjas, dalyvavęs NBA tritaškių konkurse.",
   "aka": [],
+  "fame": 31,
   "credit": {
    "author": "Sandro Halank, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
@@ -1596,6 +1666,7 @@ window.PEOPLE = [
   "img": "img/Q116407129.jpg",
   "clue": "JAV gimęs lietuvis, „Chicago Bulls“ žaidėjas.",
   "aka": [],
+  "fame": 13,
   "credit": {
    "author": "Brady Saylor",
    "license": "CC BY-SA 4.0",
@@ -1619,6 +1690,7 @@ window.PEOPLE = [
   "img": "img/Q213125.jpg",
   "clue": "Būdama 15 metų tapo olimpine čempione Londone.",
   "aka": [],
+  "fame": 48,
   "credit": {
    "author": "nrcphotos",
    "license": "CC BY 2.0",
@@ -1643,6 +1715,7 @@ window.PEOPLE = [
   "img": "img/Q211408.jpg",
   "clue": "Dukart olimpinis disko metimo čempionas.",
   "aka": [],
+  "fame": 40,
   "credit": {
    "author": "Radosław Pawłowski, Poland",
    "license": "CC BY-SA 3.0",
@@ -1666,6 +1739,7 @@ window.PEOPLE = [
   "img": "img/Q107583947.jpg",
   "clue": "Disko metimo pasaulio rekordininkas, olimpinio čempiono sūnus.",
   "aka": [],
+  "fame": 36,
   "credit": {
    "author": "Sandro Halank, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
@@ -1689,6 +1763,7 @@ window.PEOPLE = [
   "img": "img/Q394378.jpg",
   "clue": "Keturis kartus laimėjo „World's Strongest Man“.",
   "aka": [],
+  "fame": 23,
   "credit": {
    "author": "Munsterbusiness.ie",
    "license": "CC BY 3.0",
@@ -1701,7 +1776,8 @@ window.PEOPLE = [
   "gender": "f",
   "field": "Sportas",
   "roles": [
-   "pentathlete"
+   "pentathlete",
+   "mp"
   ],
   "born": 1984,
   "bornDate": "1984-02-28",
@@ -1712,6 +1788,7 @@ window.PEOPLE = [
   "img": "img/Q260438.jpg",
   "clue": "2012 m. olimpinė šiuolaikinės penkiakovės čempionė.",
   "aka": [],
+  "fame": 33,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1735,6 +1812,7 @@ window.PEOPLE = [
   "img": "img/Q557827.jpg",
   "clue": "Ilgametis Lietuvos teniso pirmasis numeris.",
   "aka": [],
+  "fame": 25,
   "credit": {
    "author": "si.robi",
    "license": "CC BY-SA 2.0",
@@ -1759,6 +1837,7 @@ window.PEOPLE = [
   "img": "img/Q380024.jpg",
   "clue": "Su FC Porto laimėjo UEFA Čempionų lygą.",
   "aka": [],
+  "fame": 29,
   "credit": {
    "author": "Aykhan Zayedzadeh",
    "license": "CC BY-SA 4.0",
@@ -1782,6 +1861,7 @@ window.PEOPLE = [
   "img": "img/Q16445662.jpg",
   "clue": "Ilgametis Dakaro ralio dalyvis.",
   "aka": [],
+  "fame": 4,
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1805,10 +1885,2133 @@ window.PEOPLE = [
   "img": "img/Q2668850.jpg",
   "clue": "2000 m. Sidnėjaus olimpinė čempionė šaudymo sporte.",
   "aka": [],
+  "fame": 18,
   "credit": {
    "author": "Marcus Cyron",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ABoxing_at_the_2018_Summer_Youth_Olympics_%E2%80%93_Boys%27_bantamweight_Victory_Ceremony_09.jpg"
   }
+ },
+ {
+  "id": "Q12655545",
+  "name": "Gintautas Paluckas",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "pm",
+   "mp"
+  ],
+  "born": 1979,
+  "bornDate": "1979-08-19",
+  "died": null,
+  "place": "Panevėžys",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": "img/Q12655545.jpg",
+  "clue": "Socialdemokratų lyderis, 2024–2025 m. ėjęs premjero pareigas.",
+  "aka": [],
+  "fame": 41,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGintautas_Paluckas_by_Augustas_Didzgalvis_%28cropped%29%28correct_angle_version%29.jpg"
+  }
+ },
+ {
+  "id": "Q59725",
+  "name": "Remigijus Žemaitaitis",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "lawyer"
+  ],
+  "born": 1982,
+  "bornDate": "1982-05-30",
+  "died": null,
+  "place": "Šilutė",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": "img/Q59725.jpg",
+  "clue": "Partijos „Nemuno aušra“ pirmininkas.",
+  "aka": [],
+  "fame": 11,
+  "credit": {
+   "author": "ArmanaviciusZalieckasDeividas",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARemigijus_Zemaitaitis.jpg"
+  }
+ },
+ {
+  "id": "Q145315",
+  "name": "Ramūnas Karbauskis",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "businessman"
+  ],
+  "born": 1969,
+  "bornDate": "1969-12-05",
+  "died": null,
+  "place": "Naisiai",
+  "region": "Šiaulių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Agronomas ir ūkininkas, Lietuvos valstiečių ir žaliųjų sąjungos lyderis.",
+  "aka": [],
+  "fame": 15
+ },
+ {
+  "id": "Q27808316",
+  "name": "Aušrinė Armonaitė",
+  "gender": "f",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "minister"
+  ],
+  "born": 1989,
+  "bornDate": "1989-05-26",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": "img/Q27808316.jpg",
+  "clue": "Laisvės partijos steigėja ir buvusi pirmininkė.",
+  "aka": [],
+  "fame": 15,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAusrine_Armonaite_by_Augustas_Didzgalvis.jpg"
+  }
+ },
+ {
+  "id": "Q395152",
+  "name": "Agnė Bilotaitė",
+  "gender": "f",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "minister"
+  ],
+  "born": 1982,
+  "bornDate": "1982-01-29",
+  "died": null,
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": "img/Q395152.jpg",
+  "clue": "Buvusi vidaus reikalų ministrė.",
+  "aka": [],
+  "fame": 11,
+  "credit": {
+   "author": "Unknown authorUnknown author",
+   "license": "GFDL",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAgn%C4%97_Bilotait%C4%97%2C_portretas.jpg"
+  }
+ },
+ {
+  "id": "Q716068",
+  "name": "Artūras Zuokas",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mayor",
+   "journalist",
+   "businessman"
+  ],
+  "born": 1968,
+  "bornDate": "1968-02-21",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": "img/Q716068.jpg",
+  "clue": "Sostinės meras, 2011 m. šarvuočiu pervažiavęs netvarkingai pastatytą automobilį.",
+  "aka": [],
+  "fame": 10,
+  "credit": {
+   "author": "Alma Pater",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AArt%C5%ABras_Zuokas1.JPG"
+  }
+ },
+ {
+  "id": "Q1416056",
+  "name": "Visvaldas Matijošaitis",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mayor",
+   "businessman"
+  ],
+  "born": 1957,
+  "bornDate": "1957-04-14",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": "img/Q1416056.jpg",
+  "clue": "„Vičiūnų“ grupės įkūrėjas, tapęs Kauno meru.",
+  "aka": [],
+  "fame": 7,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVisvaldas_Matijosaitis_by_Augustas_Didzgalvis.jpg"
+  }
+ },
+ {
+  "id": "Q12676337",
+  "name": "Valdas Benkunskas",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mayor"
+  ],
+  "born": 1984,
+  "bornDate": "1984-11-01",
+  "died": null,
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": "img/Q12676337.jpg",
+  "clue": "Klaipėdietis, 2023 m. išrinktas sostinės meru.",
+  "aka": [],
+  "fame": 8,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AValdas_Benkunskas_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  }
+ },
+ {
+  "id": "Q27807718",
+  "name": "Dovilė Šakalienė",
+  "gender": "f",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "minister"
+  ],
+  "born": 1978,
+  "bornDate": "1978-06-01",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": "img/Q27807718.jpg",
+  "clue": "Psichologė, tapusi krašto apsaugos ministre.",
+  "aka": [],
+  "fame": 10,
+  "credit": {
+   "author": "Pennsylvania National Guard photo by Wayne V. Hall)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADovile_Sakaliene_Penn_2025.jpg"
+  }
+ },
+ {
+  "id": "Q28735068",
+  "name": "Laurynas Kasčiūnas",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "minister"
+  ],
+  "born": 1982,
+  "bornDate": "1982-01-08",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": "img/Q28735068.jpg",
+  "clue": "Saugumo politikos ekspertas, 2024 m. vadovavęs krašto apsaugos ministerijai.",
+  "aka": [],
+  "fame": 9,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALaurynas_Kasciunas_by_Augustas_Didzgalvis.jpg"
+  }
+ },
+ {
+  "id": "Q1762792",
+  "name": "Petras Gražulis",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "mp",
+   "mep"
+  ],
+  "born": 1958,
+  "bornDate": "1958-10-28",
+  "died": null,
+  "place": "Mankūnai",
+  "region": "Alytaus",
+  "country": "Lietuva",
+  "img": "img/Q1762792.jpg",
+  "clue": "Ilgametis Seimo narys, vėliau išrinktas į Europos Parlamentą.",
+  "aka": [],
+  "fame": 9,
+  "credit": {
+   "author": "Philippe Buissin",
+   "license": "European Parliament",
+   "page": "https://commons.wikimedia.org/wiki/File%3APetras_Gra%C5%BEulis_1721738788097_20240723_EP-171120A_PB9_105_%28cropped%29.jpg"
+  }
+ },
+ {
+  "id": "Q345625",
+  "name": "Linas Antanas Linkevičius",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "minister",
+   "diplomat",
+   "engineer"
+  ],
+  "born": 1961,
+  "bornDate": "1961-01-06",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": "img/Q345625.jpg",
+  "clue": "Užsienio reikalų ministras 2012–2020 m.",
+  "aka": [],
+  "fame": 17,
+  "credit": {
+   "author": "Olaf Kosinsky",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2019-10-23_Linas_Antanas_Linkevi%C4%8Dius_by_OlafKosinsky_MG_2127.jpg"
+  }
+ },
+ {
+  "id": "Q27546897",
+  "name": "Aurelijus Veryga",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "minister",
+   "doctor",
+   "mp"
+  ],
+  "born": 1976,
+  "bornDate": "1976-08-08",
+  "died": null,
+  "place": "Užventis",
+  "region": "Šiaulių",
+  "country": "Lietuva",
+  "img": "img/Q27546897.jpg",
+  "clue": "Gydytojas, sveikatos apsaugos ministras, kovojęs su alkoholio vartojimu.",
+  "aka": [],
+  "fame": 7,
+  "credit": {
+   "author": "EU2017EE Estonian Presidency",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AInformal_meeting_of_health_ministers_%28iEPSCO%29._Round_table_Aurelijus_Veryga_%2835654085860%29_%28cropped%29.jpg"
+  }
+ },
+ {
+  "id": "Q3672207",
+  "name": "Arvydas Anušauskas",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "historian",
+   "minister",
+   "mp"
+  ],
+  "born": 1963,
+  "bornDate": "1963-09-29",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": "img/Q3672207.jpg",
+  "clue": "Istorikas, 2020–2024 m. krašto apsaugos ministras.",
+  "aka": [],
+  "fame": 11,
+  "credit": {
+   "author": "U.S. Secretary of Defense",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AArvydas_Anusauskas_%282024%29_%28cropped%29.jpg"
+  }
+ },
+ {
+  "id": "Q1657317",
+  "name": "Ignas Vėgėlė",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "lawyer",
+   "professor"
+  ],
+  "born": 1975,
+  "bornDate": "1975-07-22",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": "img/Q1657317.jpg",
+  "clue": "Teisininkas, 2024 m. prezidento rinkimuose užėmęs trečią vietą.",
+  "aka": [],
+  "fame": 6,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AIgnas_Vegele_by_Augustas_Didzgalvis.jpg"
+  }
+ },
+ {
+  "id": "Q356670",
+  "name": "Kazys Grinius",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "president",
+   "pm",
+   "doctor"
+  ],
+  "born": 1866,
+  "bornDate": "1866-12-17",
+  "died": 1950,
+  "place": "Selema",
+  "region": "Marijampolės",
+  "country": "Lietuva",
+  "img": "img/Q356670.jpg",
+  "clue": "Gydytojas, trečiasis prezidentas, nuverstas 1926 m. perversmo metu.",
+  "aka": [],
+  "fame": 38,
+  "credit": {
+   "author": "unknown (added by arz)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKazys_Grinius.jpg"
+  }
+ },
+ {
+  "id": "Q380985",
+  "name": "Aleksandras Stulginskis",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "president"
+  ],
+  "born": 1885,
+  "bornDate": "1885-02-26",
+  "died": 1969,
+  "place": "Kutaliai",
+  "region": "Tauragės",
+  "country": "Lietuva",
+  "img": "img/Q380985.jpg",
+  "clue": "Antrasis Lietuvos prezidentas, agronomas, išgyvenęs Sibiro lagerius.",
+  "aka": [],
+  "fame": 36,
+  "credit": {
+   "author": "nežinomas",
+   "license": "CC BY-SA 2.5",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAleksandras_Stulginskis_%281885-1969%29.jpg"
+  }
+ },
+ {
+  "id": "Q734808",
+  "name": "Bronislovas Lubys",
+  "gender": "m",
+  "field": "Politika",
+  "roles": [
+   "pm",
+   "businessman"
+  ],
+  "born": 1938,
+  "bornDate": "1938-10-08",
+  "died": 2011,
+  "place": "Plungė",
+  "region": "Telšių",
+  "country": "Lietuva",
+  "img": "img/Q734808.jpg",
+  "clue": "„Achemos grupės“ vadovas, trumpai buvęs ministru pirmininku.",
+  "aka": [],
+  "fame": 22,
+  "credit": {
+   "author": "Kusurija",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABronislLubys_%28cropped%29.jpg"
+  }
+ },
+ {
+  "id": "Q382666",
+  "name": "Simonas Daukantas",
+  "gender": "m",
+  "field": "Istorija",
+  "roles": [
+   "historian",
+   "writer"
+  ],
+  "born": 1793,
+  "bornDate": "1793-10-28",
+  "died": 1864,
+  "place": "Kalviai (Skuodas)",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": "img/Q382666.jpg",
+  "clue": "Pirmasis Lietuvos istoriją parašęs lietuvių kalba.",
+  "aka": [],
+  "fame": 23,
+  "credit": {
+   "author": "Jonas Zenkevičius / Jan Zienkiewicz (1825-1888)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASimonas_Daukantas.png"
+  }
+ },
+ {
+  "id": "Q294136",
+  "name": "Emilija Pliaterytė",
+  "gender": "f",
+  "field": "Istorija",
+  "roles": [
+   "rebel",
+   "officer"
+  ],
+  "born": 1806,
+  "bornDate": "1806-11-13",
+  "died": 1831,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": "img/Q294136.jpg",
+  "clue": "1831 m. sukilimo dalyvė, vadinama lietuviškąja Žana d'Ark.",
+  "aka": [],
+  "fame": 65,
+  "credit": {
+   "author": "Józef Straszewicz",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AEmilia_Plater_%28284384%29.jpg"
+  }
+ },
+ {
+  "id": "Q2409640",
+  "name": "Juozas Lukša-Daumantas",
+  "gender": "m",
+  "field": "Istorija",
+  "roles": [
+   "partisan",
+   "writer"
+  ],
+  "born": 1921,
+  "bornDate": "1921-08-10",
+  "died": 1951,
+  "place": "Juodbūdis",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": "img/Q2409640.jpg",
+  "clue": "Partizanas, prasiveržęs per geležinę uždangą į Vakarus ir sugrįžęs kovoti.",
+  "aka": [
+   "Daumantas"
+  ],
+  "fame": 7,
+  "credit": {
+   "author": "Genocido aukų muziejus",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALuk%C5%A1a_Juozas_%28surname_Daumantas%2C_Vytis%2C_Juodis%2C_Skirmantas%2C_Skraj%C5%ABnas%29.jpg"
+  }
+ },
+ {
+  "id": "Q1376572",
+  "name": "Sigitas Tamkevičius",
+  "gender": "m",
+  "field": "Istorija",
+  "roles": [
+   "cardinal",
+   "priest"
+  ],
+  "born": 1938,
+  "bornDate": "1938-11-07",
+  "died": null,
+  "place": "Gudonys",
+  "region": "Alytaus",
+  "country": "Lietuva",
+  "img": "img/Q1376572.jpg",
+  "clue": "Kardinolas, sovietmečiu leidęs „Lietuvos Katalikų Bažnyčios kroniką“.",
+  "aka": [],
+  "fame": 23,
+  "credit": {
+   "author": "Juliux",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATamkevicius.jpg"
+  }
+ },
+ {
+  "id": "Q932413",
+  "name": "Vydūnas",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "philosopher",
+   "writer"
+  ],
+  "born": 1868,
+  "bornDate": "1868-03-22",
+  "died": 1953,
+  "place": "Jonaičiai (Šilutė)",
+  "region": null,
+  "country": "Lietuva",
+  "img": "img/Q932413.jpg",
+  "clue": "Mažosios Lietuvos filosofas ir rašytojas, vegetarizmo ir sveikos gyvensenos skelbėjas.",
+  "aka": [
+   "Vilhelmas Storosta"
+  ],
+  "fame": 31,
+  "credit": {
+   "author": "nežinomas",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVydunas.jpg"
+  }
+ },
+ {
+  "id": "Q462166",
+  "name": "Salomėja Nėris",
+  "gender": "f",
+  "field": "Literatūra",
+  "roles": [
+   "poet"
+  ],
+  "born": 1904,
+  "bornDate": "1904-11-04",
+  "died": 1945,
+  "place": "Kiršai",
+  "region": "Marijampolės",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Poetė, parašiusi poemą „Eglė žalčių karalienė“.",
+  "aka": [],
+  "fame": 25
+ },
+ {
+  "id": "Q1376466",
+  "name": "Jonas Biliūnas Marčiūs",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "writer"
+  ],
+  "born": 1879,
+  "bornDate": "1879-04-11",
+  "died": 1907,
+  "place": "Niūronys",
+  "region": null,
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Lyrinės prozos pradininkas, apsakymo „Kliudžiau“ autorius.",
+  "aka": [],
+  "fame": 13
+ },
+ {
+  "id": "Q1124485",
+  "name": "Vincas Mykolaitis-Putinas",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "poet",
+   "writer"
+  ],
+  "born": 1893,
+  "bornDate": "1893-05-20",
+  "died": 1967,
+  "place": "Gudeliai",
+  "region": "Marijampolės",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Romano „Altorių šešėly“ autorius.",
+  "aka": [
+   "Putinas"
+  ],
+  "fame": 11
+ },
+ {
+  "id": "Q571888",
+  "name": "Balys Sruoga",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "poet",
+   "writer"
+  ],
+  "born": 1896,
+  "bornDate": "1896-02-02",
+  "died": 1947,
+  "place": "Baibokai",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": "img/Q571888.jpg",
+  "clue": "Parašė „Dievų mišką“ apie Štuthofo koncentracijos stovyklą.",
+  "aka": [],
+  "fame": 15,
+  "credit": {
+   "author": "Adomas Kliučinskis, uploaded by Rimantas Lazdynas",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASruogaBalys.jpg"
+  }
+ },
+ {
+  "id": "Q570952",
+  "name": "Antanas Baranauskas",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "poet",
+   "bishop"
+  ],
+  "born": 1835,
+  "bornDate": "1835-01-17",
+  "died": 1902,
+  "place": "Anykščiai",
+  "region": "Utenos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Poemos „Anykščių šilelis“ autorius, vėliau Seinų vyskupas.",
+  "aka": [],
+  "fame": 23
+ },
+ {
+  "id": "Q1958817",
+  "name": "Juozas Tumas-Vaižgantas",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "writer",
+   "priest"
+  ],
+  "born": 1869,
+  "bornDate": "1869-09-20",
+  "died": 1933,
+  "place": "Maleišiai",
+  "region": "Utenos",
+  "country": "Lietuva",
+  "img": "img/Q1958817.jpg",
+  "clue": "Kunigas ir rašytojas, apysakos „Dėdės ir dėdienės“ autorius.",
+  "aka": [
+   "Vaižgantas"
+  ],
+  "fame": 12,
+  "credit": {
+   "author": "Adomas Kliučinskis, uploaded by Rimantas Lazdynas",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATumasVai%C5%BEgantasJ.jpg"
+  }
+ },
+ {
+  "id": "Q707346",
+  "name": "Vincas Krėvė",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "writer",
+   "professor"
+  ],
+  "born": 1882,
+  "bornDate": "1882-10-19",
+  "died": 1954,
+  "place": "Subartonys",
+  "region": "Alytaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Dramų „Šarūnas“ ir „Skirgaila“ autorius.",
+  "aka": [
+   "Vincas Krėvė-Mickevičius"
+  ],
+  "fame": 21
+ },
+ {
+  "id": "Q459271",
+  "name": "Ieva Simonaitytė",
+  "gender": "f",
+  "field": "Literatūra",
+  "roles": [
+   "writer"
+  ],
+  "born": 1897,
+  "bornDate": "1897-01-23",
+  "died": 1978,
+  "place": "Vanagai",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Romano „Aukštujų Šimonių likimas“ autorė.",
+  "aka": [],
+  "fame": 14
+ },
+ {
+  "id": "Q4993839",
+  "name": "Rūta Šepetys",
+  "gender": "f",
+  "field": "Literatūra",
+  "roles": [
+   "writer"
+  ],
+  "born": 1967,
+  "bornDate": "1967-11-19",
+  "died": null,
+  "place": "Detroitas",
+  "region": null,
+  "country": "Jungtinės Amerikos Valstijos",
+  "img": null,
+  "clue": "JAV gimusi rašytoja, romano „Tarp pilkų debesų“ autorė.",
+  "aka": [],
+  "fame": 19
+ },
+ {
+  "id": "Q438597",
+  "name": "Sigitas Parulskis",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "writer",
+   "poet"
+  ],
+  "born": 1965,
+  "bornDate": "1965-02-10",
+  "died": null,
+  "place": "Obeliai",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": "img/Q438597.jpg",
+  "clue": "Romano „Tamsa ir partneriai“ autorius.",
+  "aka": [],
+  "fame": 6,
+  "credit": {
+   "author": "Kimodin",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASigitas_Parulskis.JPG"
+  }
+ },
+ {
+  "id": "Q383772",
+  "name": "Jurga Ivanauskaitė",
+  "gender": "f",
+  "field": "Literatūra",
+  "roles": [
+   "writer",
+   "painter"
+  ],
+  "born": 1961,
+  "bornDate": "1961-11-14",
+  "died": 2007,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Rašytoja, keliavusi po Tibetą, romano „Ragana ir lietus“ autorė.",
+  "aka": [],
+  "fame": 29
+ },
+ {
+  "id": "Q12672095",
+  "name": "Rūta Vanagaitė",
+  "gender": "f",
+  "field": "Literatūra",
+  "roles": [
+   "writer"
+  ],
+  "born": 1955,
+  "bornDate": "1955-01-25",
+  "died": null,
+  "place": "Šiauliai",
+  "region": "Šiaulių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Knygos „Mūsiškiai“ apie Holokaustą Lietuvoje autorė.",
+  "aka": [],
+  "fame": 10
+ },
+ {
+  "id": "Q16443701",
+  "name": "Andrius Užkalnis",
+  "gender": "m",
+  "field": "Literatūra",
+  "roles": [
+   "journalist",
+   "writer"
+  ],
+  "born": 1970,
+  "bornDate": "1970-11-26",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Apžvalgininkas ir restoranų kritikas, ilgai gyvenęs Londone.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q22202040",
+  "name": "Virginijus Šikšnys",
+  "gender": "m",
+  "field": "Mokslas",
+  "roles": [
+   "scientist",
+   "professor"
+  ],
+  "born": 1956,
+  "bornDate": "1956-01-26",
+  "died": null,
+  "place": "Šiauliai",
+  "region": "Šiaulių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Biochemikas, vienas CRISPR genų redagavimo atradėjų.",
+  "aka": [],
+  "fame": 9
+ },
+ {
+  "id": "Q717629",
+  "name": "Arvydas Šliogeris",
+  "gender": "m",
+  "field": "Mokslas",
+  "roles": [
+   "philosopher"
+  ],
+  "born": 1944,
+  "bornDate": "1944-09-12",
+  "died": 2019,
+  "place": "Panevėžys",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Filosofas, vokiečių egzistencializmo tyrinėtojas ir vertėjas.",
+  "aka": [],
+  "fame": 4
+ },
+ {
+  "id": "Q1376643",
+  "name": "Leonidas Donskis",
+  "gender": "m",
+  "field": "Mokslas",
+  "roles": [
+   "philosopher",
+   "mep"
+  ],
+  "born": 1962,
+  "bornDate": "1962-08-13",
+  "died": 2016,
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Filosofas ir eseistas, buvęs europarlamentaras.",
+  "aka": [],
+  "fame": 10
+ },
+ {
+  "id": "Q2995957",
+  "name": "Antanas Žmuidzinavičius",
+  "gender": "m",
+  "field": "Menas",
+  "roles": [
+   "painter"
+  ],
+  "born": 1876,
+  "bornDate": "1876-10-19",
+  "died": 1966,
+  "place": "Seirijai",
+  "region": "Alytaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Dailininkas, surinkęs garsiąją velnių kolekciją.",
+  "aka": [],
+  "fame": 11
+ },
+ {
+  "id": "Q12658682",
+  "name": "Juozas Statkevičius",
+  "gender": "m",
+  "field": "Menas",
+  "roles": [
+   "designer"
+  ],
+  "born": 1968,
+  "bornDate": "1968-10-15",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Mados dizaineris, kuriantis ir teatro kostiumus.",
+  "aka": [],
+  "fame": 2
+ },
+ {
+  "id": "Q2926088",
+  "name": "Bronius Kutavičius",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "composer"
+  ],
+  "born": 1932,
+  "bornDate": "1932-09-13",
+  "died": 2021,
+  "place": "Molainiai",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Kompozitorius, oratorijos „Paskutinės pagonių apeigos“ autorius.",
+  "aka": [],
+  "fame": 16
+ },
+ {
+  "id": "Q11201210",
+  "name": "Asmik Grigorian",
+  "gender": "f",
+  "field": "Muzika",
+  "roles": [
+   "operasinger"
+  ],
+  "born": 1981,
+  "bornDate": "1981-05-12",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Sopranas, išgarsėjusi Salomėjos vaidmeniu Zalcburgo festivalyje.",
+  "aka": [],
+  "fame": 18
+ },
+ {
+  "id": "Q2745408",
+  "name": "Mūza Rubackytė",
+  "gender": "f",
+  "field": "Muzika",
+  "roles": [
+   "pianist"
+  ],
+  "born": 1955,
+  "bornDate": "1955-05-19",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Pianistė ir pedagogė, koncertavusi geriausiose pasaulio salėse.",
+  "aka": [],
+  "fame": 14
+ },
+ {
+  "id": "Q9016788",
+  "name": "Jurgis Didžiulis",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "songwriter",
+   "producer",
+   "activist"
+  ],
+  "born": 1979,
+  "bornDate": "1979-11-05",
+  "died": null,
+  "place": "Bogota",
+  "region": null,
+  "country": "Kolumbija",
+  "img": null,
+  "clue": "Kolumbijoje gimęs atlikėjas, grupės „InCulto“ lyderis.",
+  "aka": [],
+  "fame": 4
+ },
+ {
+  "id": "Q1388171",
+  "name": "Andrius Pojavis",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer"
+  ],
+  "born": 1983,
+  "bornDate": "1983-11-25",
+  "died": null,
+  "place": "Jurbarkas",
+  "region": "Tauragės",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2013 m. „Eurovizijoje“ dainavo „Something“.",
+  "aka": [],
+  "fame": 31
+ },
+ {
+  "id": "Q110655487",
+  "name": "Monika Liu",
+  "gender": "f",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "songwriter"
+  ],
+  "born": 1988,
+  "bornDate": "1988-02-09",
+  "died": null,
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2022 m. „Eurovizijoje“ dainavo „Sentimentai“.",
+  "aka": [
+   "Monika Liubinaitė"
+  ],
+  "fame": 29
+ },
+ {
+  "id": "Q85640258",
+  "name": "Vaidotas Valiukevičius",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "dancer"
+  ],
+  "born": 1981,
+  "bornDate": null,
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Grupės „The Roop“ solistas („Discoteque“).",
+  "aka": [],
+  "fame": 3
+ },
+ {
+  "id": "Q359556",
+  "name": "Sasha Son",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "songwriter"
+  ],
+  "born": 1983,
+  "bornDate": "1983-09-18",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2009 m. Lietuvos atstovas „Eurovizijoje“ su daina „Love“.",
+  "aka": [
+   "Dmitrijus Šavrovas"
+  ],
+  "fame": 23
+ },
+ {
+  "id": "Q410210",
+  "name": "Aistė Smilgevičiūtė",
+  "gender": "f",
+  "field": "Muzika",
+  "roles": [
+   "singer"
+  ],
+  "born": 1977,
+  "bornDate": "1977-10-29",
+  "died": null,
+  "place": "Plungė",
+  "region": "Telšių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "1999 m. „Eurovizijoje“ žemaitiškai dainavo „Strazdas“.",
+  "aka": [],
+  "fame": 18
+ },
+ {
+  "id": "Q1342090",
+  "name": "Ovidijus Vyšniauskas",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "composer"
+  ],
+  "born": 1957,
+  "bornDate": "1957-03-19",
+  "died": null,
+  "place": "Marijampolė",
+  "region": "Marijampolės",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Pirmasis Lietuvos atstovas „Eurovizijoje“ (1994).",
+  "aka": [],
+  "fame": 15
+ },
+ {
+  "id": "Q86003152",
+  "name": "Justinas Jarutis",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "songwriter"
+  ],
+  "born": 1988,
+  "bornDate": "1988-09-21",
+  "died": null,
+  "place": "Kupiškis",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Grupės „Freaks On Floor“ įkūrėjas ir vokalistas.",
+  "aka": [],
+  "fame": 3
+ },
+ {
+  "id": "Q18015049",
+  "name": "Ten Walls",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "dj",
+   "producer"
+  ],
+  "born": 1983,
+  "bornDate": "1983-01-19",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Jo kūrinys „Walking with Elephants“ 2014 m. tapo hitu Didžiojoje Britanijoje.",
+  "aka": [
+   "Marijus Adomaitis",
+   "Mario Basanov"
+  ],
+  "fame": 4
+ },
+ {
+  "id": "Q12340927",
+  "name": "Viktoras Diawara",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "producer"
+  ],
+  "born": 1978,
+  "bornDate": "1978-02-13",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Grupės „Skamp“ narys.",
+  "aka": [],
+  "fame": 4
+ },
+ {
+  "id": "Q12663583",
+  "name": "Linas Adomaitis",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer",
+   "violinist",
+   "composer"
+  ],
+  "born": 1976,
+  "bornDate": "1976-04-10",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Smuikininkas, atlikėjas ir prodiuseris, žinomas ir kaip Adoms.",
+  "aka": [],
+  "fame": 3
+ },
+ {
+  "id": "Q16471733",
+  "name": "Rytis Cicinas",
+  "gender": "m",
+  "field": "Muzika",
+  "roles": [
+   "singer"
+  ],
+  "born": 1973,
+  "bornDate": "1973-04-11",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Vadinamas Lietuvos estrados „princu“.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q47069683",
+  "name": "Mantas Katleris",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian",
+   "tvhost",
+   "businessman"
+  ],
+  "born": 1987,
+  "bornDate": null,
+  "died": null,
+  "place": "Panevėžys",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Humoristas ir laidų vedėjas, besiverčiantis ir verslu.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q130342616",
+  "name": "Olegas Šurajevas",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian",
+   "activist"
+  ],
+  "born": 1988,
+  "bornDate": "1988-07-09",
+  "died": null,
+  "place": "Kijevas",
+  "region": null,
+  "country": "Ukraina",
+  "img": null,
+  "clue": "Ukrainoje gimęs humoristas ir visuomenininkas.",
+  "aka": [
+   "Oleg Šurajev"
+  ],
+  "fame": 1
+ },
+ {
+  "id": "Q16443698",
+  "name": "Andrius Rožickas",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "tvhost",
+   "comedian",
+   "director"
+  ],
+  "born": 1970,
+  "bornDate": "1970-10-19",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Humoro laidos „Bentski šou“ kūrėjas, duete su Tynta.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q61108688",
+  "name": "Mantas Stonkus",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "actor",
+   "comedian",
+   "tvhost"
+  ],
+  "born": 1987,
+  "bornDate": "1987-05-03",
+  "died": null,
+  "place": "Plungė",
+  "region": "Telšių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Aktorius, humoristas ir renginių vedėjas.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q5620418",
+  "name": "Rolandas Kazlas",
+  "gender": "m",
+  "field": "Kinas ir teatras",
+  "roles": [
+   "actor",
+   "director"
+  ],
+  "born": 1969,
+  "bornDate": "1969-05-11",
+  "died": null,
+  "place": "Molėtai",
+  "region": "Utenos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Aktorius ir režisierius, mėgstantis komišką žanrą.",
+  "aka": [],
+  "fame": 7
+ },
+ {
+  "id": "Q16476697",
+  "name": "Vitalijus Cololo",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian",
+   "teacher"
+  ],
+  "born": 1974,
+  "bornDate": "1974-08-03",
+  "died": 2019,
+  "place": "Druskininkai",
+  "region": "Alytaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Graikų kilmės humoristas ir renginių vedėjas, miręs 2019 m.",
+  "aka": [],
+  "fame": 2
+ },
+ {
+  "id": "Q1240534",
+  "name": "Donalda Meiželytė",
+  "gender": "f",
+  "field": "TV ir humoras",
+  "roles": [
+   "tvhost",
+   "singer",
+   "mp"
+  ],
+  "born": 1975,
+  "bornDate": "1975-08-07",
+  "died": null,
+  "place": "Šilutė",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "„Dviračio žynių“ dainuškų atlikėja, buvusi Seimo narė.",
+  "aka": [],
+  "fame": 4
+ },
+ {
+  "id": "Q61108665",
+  "name": "Justinas Jankevičius",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian",
+   "tvhost"
+  ],
+  "born": 1985,
+  "bornDate": null,
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Vienas „Humoro klubo“ įkūrėjų.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q106523282",
+  "name": "Mantas Bartuševičius",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian",
+   "actor"
+  ],
+  "born": 1991,
+  "bornDate": null,
+  "died": null,
+  "place": "Vilkija",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Komikas ir vaizdo įrašų kūrėjas.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q12656401",
+  "name": "Haroldas Mackevičius",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian",
+   "producer"
+  ],
+  "born": 1966,
+  "bornDate": null,
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Humoristas, scenaristas ir TV laidų prodiuseris.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q16451474",
+  "name": "Giedrius Viduolis",
+  "gender": "m",
+  "field": "TV ir humoras",
+  "roles": [
+   "comedian"
+  ],
+  "born": 1968,
+  "bornDate": null,
+  "died": null,
+  "place": "Panemunėlis",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Humoro grupės „Ambrozija“ narys, žinomas kaip „Tata“.",
+  "aka": [],
+  "fame": 1
+ },
+ {
+  "id": "Q288998",
+  "name": "Arūnas Žebriūnas",
+  "gender": "m",
+  "field": "Kinas ir teatras",
+  "roles": [
+   "director"
+  ],
+  "born": 1930,
+  "bornDate": "1930-08-08",
+  "died": 2013,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Filmų „Gražuolė“ ir „Velnio nuotaka“ režisierius.",
+  "aka": [],
+  "fame": 7
+ },
+ {
+  "id": "Q348537",
+  "name": "Vytautas Žalakevičius",
+  "gender": "m",
+  "field": "Kinas ir teatras",
+  "roles": [
+   "director"
+  ],
+  "born": 1930,
+  "bornDate": "1930-04-14",
+  "died": 1996,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Filmo „Niekas nenorėjo mirti“ režisierius.",
+  "aka": [],
+  "fame": 17
+ },
+ {
+  "id": "Q694971",
+  "name": "Regimantas Adomaitis",
+  "gender": "m",
+  "field": "Kinas ir teatras",
+  "roles": [
+   "actor"
+  ],
+  "born": 1937,
+  "bornDate": "1937-01-31",
+  "died": 2022,
+  "place": "Šiauliai",
+  "region": "Šiaulių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Kino ir teatro aktorius, vaidinęs filme „Niekas nenorėjo mirti“.",
+  "aka": [],
+  "fame": 20
+ },
+ {
+  "id": "Q127165",
+  "name": "Algimantas Puipa",
+  "gender": "m",
+  "field": "Kinas ir teatras",
+  "roles": [
+   "director"
+  ],
+  "born": 1951,
+  "bornDate": "1951-06-14",
+  "died": null,
+  "place": "Antalieptė",
+  "region": "Utenos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Kino režisierius, nuo 8-ojo dešimtmečio kuriantis vaidybinius filmus.",
+  "aka": [],
+  "fame": 9
+ },
+ {
+  "id": "Q4102578",
+  "name": "Jonas Vaitkus",
+  "gender": "m",
+  "field": "Kinas ir teatras",
+  "roles": [
+   "director"
+  ],
+  "born": 1944,
+  "bornDate": "1944-05-20",
+  "died": null,
+  "place": "Armonai",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Teatro ir kino režisierius, teatro pedagogas.",
+  "aka": [],
+  "fame": 6
+ },
+ {
+  "id": "Q348297",
+  "name": "Nerius Numa",
+  "gender": "m",
+  "field": "Verslas",
+  "roles": [
+   "businessman"
+  ],
+  "born": 1967,
+  "bornDate": "1967-05-12",
+  "died": null,
+  "place": "Šilalė",
+  "region": "Tauragės",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "„VP grupės“ įkūrėjas, vienas turtingiausių lietuvių.",
+  "aka": [
+   "Nerijus Numavičius"
+  ],
+  "fame": 8
+ },
+ {
+  "id": "Q561857",
+  "name": "Saulius Štombergas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball",
+   "coach"
+  ],
+  "born": 1973,
+  "bornDate": "1973-12-14",
+  "died": null,
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Buvęs rinktinės kapitonas, nešęs vėliavą Atėnų olimpiadoje.",
+  "aka": [],
+  "fame": 22
+ },
+ {
+  "id": "Q734735",
+  "name": "Paulius Jankūnas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball"
+  ],
+  "born": 1984,
+  "bornDate": "1984-04-29",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Ilgametis „Žalgirio“ kapitonas.",
+  "aka": [],
+  "fame": 22
+ },
+ {
+  "id": "Q557576",
+  "name": "Arvydas Macijauskas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball"
+  ],
+  "born": 1980,
+  "bornDate": "1980-01-19",
+  "died": null,
+  "place": "Klaipėda",
+  "region": "Klaipėdos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Taiklus atakuojantis gynėjas, trumpai žaidęs NBA.",
+  "aka": [],
+  "fame": 21
+ },
+ {
+  "id": "Q335767",
+  "name": "Ramūnas Šiškauskas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball",
+   "coach"
+  ],
+  "born": 1978,
+  "bornDate": "1978-09-10",
+  "died": null,
+  "place": "Kaišiadorys",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Buvęs rinktinės kapitonas, ilgai žaidęs Maskvos CSKA.",
+  "aka": [],
+  "fame": 30
+ },
+ {
+  "id": "Q380006",
+  "name": "Darius Songaila",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball",
+   "coach"
+  ],
+  "born": 1978,
+  "bornDate": "1978-02-14",
+  "died": null,
+  "place": "Marijampolė",
+  "region": "Marijampolės",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2003 m. Europos čempionas, žaidęs NBA.",
+  "aka": [],
+  "fame": 29
+ },
+ {
+  "id": "Q269018",
+  "name": "Mantas Kalnietis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball"
+  ],
+  "born": 1986,
+  "bornDate": "1986-09-06",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Ilgametis pagrindinis rinktinės įžaidėjas.",
+  "aka": [],
+  "fame": 23
+ },
+ {
+  "id": "Q24410",
+  "name": "Jonas Mačiulis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball"
+  ],
+  "born": 1985,
+  "bornDate": "1985-02-10",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Krepšininkas, kurį dėl vardo draugai vadino „Maironiu“.",
+  "aka": [],
+  "fame": 26
+ },
+ {
+  "id": "Q16236172",
+  "name": "Marius Grigonis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball"
+  ],
+  "born": 1994,
+  "bornDate": "1994-04-26",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Atakuojantis gynėjas, „Žalgirio“ ir rinktinės lyderis.",
+  "aka": [],
+  "fame": 18
+ },
+ {
+  "id": "Q47158953",
+  "name": "Rokas Jokubaitis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball"
+  ],
+  "born": 2000,
+  "bornDate": "2000-11-19",
+  "died": null,
+  "place": "Mažeikiai",
+  "region": "Telšių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Jaunas įžaidėjas, žaidęs „Barcelonoje“.",
+  "aka": [],
+  "fame": 15
+ },
+ {
+  "id": "Q1319269",
+  "name": "Gintaras Krapikas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "basketball",
+   "coach"
+  ],
+  "born": 1961,
+  "bornDate": "1961-07-06",
+  "died": null,
+  "place": "Kretinga",
+  "region": "Telšių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Beveik visą karjerą žaidęs „Žalgiryje“, vėliau jo treneris.",
+  "aka": [],
+  "fame": 15
+ },
+ {
+  "id": "Q728286",
+  "name": "Andrius Gudžius",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "athlete"
+  ],
+  "born": 1991,
+  "bornDate": "1991-02-14",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2017 m. pasaulio disko metimo čempionas.",
+  "aka": [],
+  "fame": 28
+ },
+ {
+  "id": "Q242117",
+  "name": "Austra Skujytė",
+  "gender": "f",
+  "field": "Sportas",
+  "roles": [
+   "athlete"
+  ],
+  "born": 1979,
+  "bornDate": "1979-08-12",
+  "died": null,
+  "place": "Biržai",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Septynkovininkė, 2004 m. Atėnų olimpinė vicečempionė.",
+  "aka": [],
+  "fame": 24
+ },
+ {
+  "id": "Q14404741",
+  "name": "Danas Rapšys",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "swimmer"
+  ],
+  "born": 1995,
+  "bornDate": "1995-05-21",
+  "died": null,
+  "place": "Panevėžys",
+  "region": "Panevėžio",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2024 m. pasaulio vicečempionas 200 m laisvuoju stiliumi.",
+  "aka": [],
+  "fame": 23
+ },
+ {
+  "id": "Q3129167",
+  "name": "Mindaugas Griškonis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "rower"
+  ],
+  "born": 1986,
+  "bornDate": "1986-01-17",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Irkluotojas, daugkartinis Europos čempionas.",
+  "aka": [],
+  "fame": 20
+ },
+ {
+  "id": "Q44125",
+  "name": "Diana Žiliūtė",
+  "gender": "f",
+  "field": "Sportas",
+  "roles": [
+   "cyclist"
+  ],
+  "born": 1976,
+  "bornDate": "1976-05-28",
+  "died": null,
+  "place": "Rietavas",
+  "region": "Telšių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "1998 m. pasaulio plento čempionė, 2000 m. olimpinė prizininkė.",
+  "aka": [],
+  "fame": 20
+ },
+ {
+  "id": "Q1159277",
+  "name": "Danas Pozniakas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "boxer",
+   "coach"
+  ],
+  "born": 1939,
+  "bornDate": "1939-10-19",
+  "died": 2005,
+  "place": "Lenkija",
+  "region": null,
+  "country": "Lenkija",
+  "img": null,
+  "clue": "Pirmasis Lietuvos olimpinis čempionas (1968, boksas).",
+  "aka": [],
+  "fame": 16
+ },
+ {
+  "id": "Q20893948",
+  "name": "Eimantas Stanionis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "boxer"
+  ],
+  "born": 1994,
+  "bornDate": "1994-08-17",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Profesionalus boksininkas, WBA pasaulio čempionas.",
+  "aka": [],
+  "fame": 12
+ },
+ {
+  "id": "Q971513",
+  "name": "Aleksandras Kazakevičius",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "wrestler"
+  ],
+  "born": 1986,
+  "bornDate": "1986-06-12",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Graikų-romėnų imtynininkas, 2012 m. olimpinis bronzos prizininkas.",
+  "aka": [
+   "Aleksandr Kazakevič"
+  ],
+  "fame": 17
+ },
+ {
+  "id": "Q952007",
+  "name": "Povilas Vanagas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "skater"
+  ],
+  "born": 1970,
+  "bornDate": "1970-07-23",
+  "died": null,
+  "place": "Šiauliai",
+  "region": "Šiaulių",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Šoko ant ledo poroje su žmona – pasaulio čempionato bronza.",
+  "aka": [],
+  "fame": 15
+ },
+ {
+  "id": "Q270327",
+  "name": "Margarita Drobiazko",
+  "gender": "f",
+  "field": "Sportas",
+  "roles": [
+   "skater"
+  ],
+  "born": 1971,
+  "bornDate": "1971-12-21",
+  "died": null,
+  "place": "Maskva",
+  "region": null,
+  "country": "Rusija",
+  "img": null,
+  "clue": "Maskvoje gimusi šokėja ant ledo, su vyru atstovavusi Lietuvai.",
+  "aka": [],
+  "fame": 18
+ },
+ {
+  "id": "Q118847991",
+  "name": "Dominika Banevič",
+  "gender": "f",
+  "field": "Sportas",
+  "roles": [
+   "dancer"
+  ],
+  "born": 2007,
+  "bornDate": "2007-06-08",
+  "died": null,
+  "place": "Vilnius",
+  "region": "Vilniaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Breiko šokėja, Paryžiaus olimpinių žaidynių vicečempionė.",
+  "aka": [
+   "Nicka",
+   "B-Girl Nicka"
+  ],
+  "fame": 19
+ },
+ {
+  "id": "Q503216",
+  "name": "Andrejus Zadneprovskis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "pentathlete"
+  ],
+  "born": 1974,
+  "bornDate": "1974-08-31",
+  "died": null,
+  "place": "Karaliaučius",
+  "region": null,
+  "country": "Rusija",
+  "img": null,
+  "clue": "Dukart pasaulio penkiakovės čempionas, olimpinis prizininkas.",
+  "aka": [],
+  "fame": 22
+ },
+ {
+  "id": "Q4967877",
+  "name": "Brigita Virbalytė",
+  "gender": "f",
+  "field": "Sportas",
+  "roles": [
+   "athlete",
+   "journalist"
+  ],
+  "born": 1985,
+  "bornDate": "1985-02-01",
+  "died": null,
+  "place": "Alytus",
+  "region": "Alytaus",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Sportinio ėjimo rekordininkė, tapusi sporto žurnaliste.",
+  "aka": [],
+  "fame": 8
+ },
+ {
+  "id": "Q2744601",
+  "name": "Giedrius Titenis",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "swimmer"
+  ],
+  "born": 1989,
+  "bornDate": "1989-07-21",
+  "died": null,
+  "place": "Anykščiai",
+  "region": "Utenos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Krūtine plaukiantis olimpietis iš Anykščių.",
+  "aka": [],
+  "fame": 16
+ },
+ {
+  "id": "Q459185",
+  "name": "Simona Krupeckaitė",
+  "gender": "f",
+  "field": "Sportas",
+  "roles": [
+   "cyclist"
+  ],
+  "born": 1982,
+  "bornDate": "1982-12-13",
+  "died": null,
+  "place": "Utena",
+  "region": "Utenos",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "2009 m. pasaulio treko čempionė.",
+  "aka": [],
+  "fame": 19
+ },
+ {
+  "id": "Q155484",
+  "name": "Valdas Ivanauskas",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "footballer",
+   "coach"
+  ],
+  "born": 1966,
+  "bornDate": "1966-07-31",
+  "died": null,
+  "place": "Kaunas",
+  "region": "Kauno",
+  "country": "Lietuva",
+  "img": null,
+  "clue": "Šimtmečio futbolo rinktinės narys, vėliau treneris.",
+  "aka": [],
+  "fame": 18
+ },
+ {
+  "id": "Q1656854",
+  "name": "Fedor Černych",
+  "gender": "m",
+  "field": "Sportas",
+  "roles": [
+   "footballer"
+  ],
+  "born": 1991,
+  "bornDate": "1991-05-21",
+  "died": null,
+  "place": "Maskva",
+  "region": null,
+  "country": "Rusija",
+  "img": null,
+  "clue": "Maskvoje gimęs Lietuvos rinktinės saugas.",
+  "aka": [
+   "Fiodoras Černychas"
+  ],
+  "fame": 23
  }
 ];
