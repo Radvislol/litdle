@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Litdle – atspėk dienos lietuvį</title>
-<meta name="claude:search" content="Litdle is a daily guessing game in the style of Wordle, Loldle and Marveldle about famous Lithuanians: politicians, singers, athletes, writers and historical figures. Four daily puzzles: a classic grid of coloured tiles comparing gender, field, roles, birth year and birthplace; an emoji puzzle; a famous-works puzzle; and a pixelated portrait that sharpens with each guess. Plain newspaper-puzzle look in black and white with green and yellow result tiles, plus an endless mode, stats and a share grid.">
+<meta name="claude:search" content="Litdle is a daily guessing game in the style of Wordle, Loldle and Marveldle about famous Lithuanians: politicians, singers, athletes, writers and historical figures. Four daily puzzles: a classic grid of coloured tiles comparing gender, field, roles, age and birthplace; an emoji puzzle; a famous-works puzzle; and a pixelated portrait that sharpens with each guess. Plain newspaper-puzzle look in black and white with green and yellow result tiles, plus an endless mode, stats and a share grid.">
 <meta name="description" content="Kasdienis žaidimas: atspėk žinomą lietuvį pagal korteles, emoji, kūrinius arba nuotrauką.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'><rect width='3' height='1' fill='%23FDB913'/><rect y='1' width='3' height='1' fill='%23006A44'/><rect y='2' width='3' height='1' fill='%23C1272D'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,7 @@
 <main class="wrap">
   <section class="intro" id="status">
     <h1 id="status-title">Kas šiandien slepiasi?</h1>
+    <p class="how" id="status-how"></p>
     <p class="meta" id="status-meta"></p>
     <div class="controls" id="chips" hidden></div>
   </section>
@@ -63,7 +64,7 @@
 
   <div class="board" id="board" hidden>
     <div class="row head" aria-hidden="true">
-      <div>Asmuo</div><div>Lytis</div><div>Sritis</div><div>Veikla</div><div>Gimė</div><div>Gimtinė</div><div>Statusas</div>
+      <div>Asmuo</div><div>Lytis</div><div>Sritis</div><div>Veikla</div><div>Amžius</div><div>Gimtinė</div><div>Statusas</div>
     </div>
     <div id="rows"></div>
   </div>
@@ -74,7 +75,8 @@
     <span><i class="sw ok"></i>sutampa</span>
     <span><i class="sw part"></i>iš dalies</span>
     <span><i class="sw no"></i>nesutampa</span>
-    <span>↑ ieškomas gimė vėliau, ↓ anksčiau</span>
+    <span>↑ daugiau: ieškomas asmuo vyresnis</span>
+    <span>↓ mažiau: jaunesnis</span>
   </p>
 
   <p class="yesterday" id="yesterday"></p>
@@ -89,16 +91,16 @@
 
 <dialog id="dlg-help" class="dlg">
   <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
-  <h2>Kaip žaisti</h2>
+  <h2 tabindex="-1" autofocus>Kaip žaisti</h2>
   <p>Kasdien keturi galvosūkiai apie žinomus lietuvius: politikus, dainininkus, sportininkus, aktorius, rašytojus ir istorines asmenybes. Spėjimų kiek nori, bet kuo mažiau, tuo geriau. Nauji galvosūkiai kasdien vidurnaktį Lietuvos laiku.</p>
   <h3>Klasika</h3>
   <p>Po kiekvieno spėjimo matai, kiek jis artimas atsakymui:</p>
   <div class="legend-demo">
-    <div class="cell ok">Sutampa</div><div class="cell part">Iš dalies</div><div class="cell no">Nesutampa</div><div class="cell no">1964 <span class="arrow">↑</span></div>
+    <div class="cell ok">Sutampa</div><div class="cell part">Iš dalies</div><div class="cell no">Nesutampa</div><div class="cell no"><b>62 m.</b><span class="dir">↑ daugiau</span></div>
   </div>
   <ul class="rules">
     <li><b>Veikla</b> iš dalies, kai sutampa bent viena profesija ar pareigos.</li>
-    <li><b>Gimė</b> iš dalies, kai skirtumas iki 5 metų. Rodyklė ↑ reiškia, kad ieškomas asmuo gimė vėliau, ↓ – anksčiau.</li>
+    <li><b>Amžius</b>: „↑&nbsp;daugiau“ reiškia, kad ieškomas asmuo vyresnis, „↓&nbsp;mažiau“ – jaunesnis. Iš dalies, kai skirtumas iki 5 metų. Mirusiems rodoma, kiek metų jiems būtų dabar.</li>
     <li><b>Gimtinė</b> iš dalies, kai ta pati apskritis arba ta pati užsienio šalis.</li>
   </ul>
   <p>Po 4 spėjimų gali pažiūrėti užuominą, po 8 – inicialus, po 12 – sulietą nuotrauką.</p>
@@ -110,7 +112,7 @@
 
 <dialog id="dlg-stats" class="dlg">
   <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
-  <h2>Statistika</h2>
+  <h2 tabindex="-1" autofocus>Statistika</h2>
   <div class="scroll"><table class="stats-table" id="stats"></table></div>
   <h3 id="dist-title">Klasika: per kiek spėjimų</h3>
   <div class="dist" id="dist"></div>
@@ -120,7 +122,7 @@
 
 <dialog id="dlg-credits" class="dlg">
   <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
-  <h2>Nuotraukų autoriai</h2>
+  <h2 tabindex="-1" autofocus>Nuotraukų autoriai</h2>
   <p class="muted">Visos nuotraukos iš Wikimedia Commons, naudojamos pagal nurodytas licencijas, apkirptos ir sumažintos.</p>
   <ul class="credits" id="credits"></ul>
 </dialog>

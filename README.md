@@ -25,7 +25,7 @@ In **Klasika**, a row of tiles flips open after each guess:
 | **Lytis** (gender) | same | – | different |
 | **Sritis** (field: Politika, Muzika, Sportas, Kinas ir teatras, TV ir humoras, Literatūra, Istorija, Mokslas, Menas) | same | – | different |
 | **Veikla** (roles, e.g. Prezidentas, Krepšininkas, TV vedėjas) | identical set | at least one shared | none shared |
-| **Gimė** (birth year + current age, with ↑ / ↓ arrow) | same year | within 5 years | further off |
+| **Amžius** (age; for someone who has died, the age they would be now) with *↑ daugiau* (the hidden person is older) or *↓ mažiau* (younger) | same age | within 5 years | further off |
 | **Gimtinė** (birthplace, with county) | same place | same county (or same foreign country) | different |
 | **Statusas** (alive / deceased) | same | – | different |
 

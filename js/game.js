@@ -8,16 +8,16 @@
   const HINT_AT = { clue: 4, initials: 8, photo: 12 }; // classic: guesses before each hint unlocks
   const EXTRA_AT = { field: 5, clue: 8 };               // emoji, works, photo: misses before these show
   const PIXELS = [6, 9, 13, 19, 28, 42];                // photo: columns of pixels after 0, 1, 2… misses
-  const CLOSE_YEARS = 5;            // birth years this close turn yellow
+  const CLOSE_YEARS = 5;            // ages this close turn yellow
   const TZ = "Europe/Vilnius";
 
   // Modes. "store" and "stats" keep the keys earlier versions used, so nobody loses a streak.
   const MODES = {
-    classic: { label: "Klasika", title: "Kas šiandien slepiasi?", store: "daily", stats: "stats", share: "Litdle" },
-    emoji: { label: "Emoji", title: "Kas slepiasi už šių emoji?", store: "day:emoji", stats: "stats:emoji", share: "Litdle Emoji", pool: p => p.emoji && p.emoji.length },
-    works: { label: "Kūriniai", title: "Kieno šie kūriniai?", store: "day:works", stats: "stats:works", share: "Litdle Kūriniai", pool: p => p.works && p.works.length },
-    photo: { label: "Nuotrauka", title: "Kas šioje nuotraukoje?", store: "day:photo", stats: "stats:photo", share: "Litdle Nuotrauka", pool: p => p.img },
-    endless: { label: "Begalinis", store: "endless" },
+    classic: { label: "Klasika", title: "Kas šiandien slepiasi?", how: "Spėk asmenį, o langeliai parodys, kas sutampa su atsakymu.", store: "daily", stats: "stats", share: "Litdle" },
+    emoji: { label: "Emoji", title: "Kas slepiasi už šių emoji?", how: "Kiekviena klaida atveria dar vieną emoji.", store: "day:emoji", stats: "stats:emoji", share: "Litdle Emoji", pool: p => p.emoji && p.emoji.length },
+    works: { label: "Kūriniai", title: "Kieno šie kūriniai?", how: "Kiekviena klaida atveria dar vieną šio žmogaus kūrinį.", store: "day:works", stats: "stats:works", share: "Litdle Kūriniai", pool: p => p.works && p.works.length },
+    photo: { label: "Nuotrauka", title: "Kas šioje nuotraukoje?", how: "Kiekviena klaida padaro nuotrauką ryškesnę.", store: "day:photo", stats: "stats:photo", share: "Litdle Nuotrauka", pool: p => p.img },
+    endless: { label: "Begalinis", store: "endless", how: "Klasikinės taisyklės, o raundų kiek tik nori." },
   };
   const DAILY = ["classic", "emoji", "works", "photo"];
 
@@ -130,8 +130,8 @@
     return BY_ID[o[((n % o.length) + o.length) % o.length]];
   }
 
+  // Years since birth, today. For someone who has died, the age they would be now.
   function age(p) {
-    if (p.died) return null;
     const t = vilniusParts().date;
     let a = +t.slice(0, 4) - p.born;
     if (p.bornDate && t.slice(5) < p.bornDate.slice(5)) a--;
@@ -143,7 +143,7 @@
     const gr = new Set(g.roles), tr = new Set(t.roles);
     const shared = [...gr].filter(r => tr.has(r)).length;
     const roles = shared === gr.size && shared === tr.size ? "ok" : shared ? "part" : "no";
-    const diff = t.born - g.born;
+    const diff = age(t) - age(g); // > 0: the hidden person is older
     const born = diff === 0 ? "ok" : Math.abs(diff) <= CLOSE_YEARS ? "part" : "no";
     let place = "no";
     if (g.place === t.place && g.country === t.country) place = "ok";
@@ -308,12 +308,15 @@
       [c.gender, lbl("Lytis") + (f ? "Moteris" : "Vyras")],
       [c.field, lbl("Sritis") + esc(g.field)],
       [c.roles, lbl("Veikla") + rolesHtml(g, f)],
-      [c.born, lbl("Gimė") + `<b>${g.born}${c.dir ? ` <span class="arrow" aria-label="${c.dir === "up" ? "vėliau" : "anksčiau"}">${c.dir === "up" ? "↑" : "↓"}</span>` : ""}</b><small>${a != null ? a + " m." : "mirė " + g.died}</small>`],
+      [c.born, lbl("Amžius") + `<b>${a} m.</b>` +
+        (c.dir ? `<span class="dir" title="${c.dir === "up" ? "Ieškomas asmuo vyresnis" : "Ieškomas asmuo jaunesnis"}">${c.dir === "up" ? "↑ daugiau" : "↓ mažiau"}</span>` : "") +
+        (g.died ? `<small>${f ? "jei būtų gyva" : "jei būtų gyvas"}</small>` : ""), `Gimė ${g.bornDate || g.born}${g.died ? `, mirė ${g.died}` : ""}`],
       [c.place, lbl("Gimtinė") + `${esc(g.place)}<small>${esc(placeSub(g))}</small>`],
       [c.status, lbl("Statusas") + (g.died ? (f ? "Mirusi" : "Miręs") : (f ? "Gyva" : "Gyvas"))],
     ];
     cells.forEach((x, i) => {
       const cell = x instanceof Element ? x : el("div", "cell " + x[0], x[1]);
+      if (!(x instanceof Element) && x[2]) cell.title = x[2];
       if (animate) { cell.classList.add("reveal"); cell.style.animationDelay = `${i * 0.1}s`; }
       r.appendChild(cell);
     });
@@ -461,6 +464,8 @@
     tries.hidden = classic || !n;
 
     const count = n ? `, ${n} ${guessesWord(n)}` : "";
+    $("#status-how").textContent = MODES[mode].how;
+    $("#status-how").hidden = n > 0 || done; // only until the first guess
     if (mode !== "endless") {
       $("#status-title").textContent = state.won ? "Atspėta!" : MODES[mode].title;
       $("#status-meta").innerHTML = `Nr. ${state.number}, ${ltDate(today)}${count}`;
@@ -480,7 +485,10 @@
     renderStage();
     $("#guess-form").hidden = done;
     clearTimeout(render.winTimer);
-    if (done) render.winTimer = setTimeout(renderWin, animateLast ? (classic ? 7 * 100 + 450 : 350) : 0);
+    if (done) render.winTimer = setTimeout(() => {
+      renderWin();
+      if (animateLast) $("#win").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, animateLast ? (classic ? 7 * 100 + 450 : 350) : 0);
     else { $("#win").hidden = true; clearInterval(countdownTimer); }
   }
 
@@ -496,6 +504,7 @@
     const next = DAILY.find(m => m !== mode && !savedDaily(m)?.won);
     w.innerHTML = `
       <h2>${title}</h2>
+      ${state.won && mode !== "endless" ? `<p class="streak">${streakText()}</p>` : ""}
       <div class="who"></div>
       <p class="clue">${esc(t.clue)}</p>
       <div class="actions">
@@ -514,6 +523,11 @@
     $("#to-next")?.addEventListener("click", () => { setMode(next || "endless"); scrollTo({ top: 0 }); });
     clearInterval(countdownTimer);
     if (mode !== "endless") { tick(); countdownTimer = setInterval(tick, 1000); }
+  }
+  function streakText() {
+    const st = store.get(MODES[mode].stats, blankStats());
+    const s = st.lastWin === today ? st.streak : 0;
+    return s > 1 ? `Serija: ${s} ${plural(s, "diena", "dienos", "dienų")} iš eilės.` : "Rytoj vėl, ir serija augs.";
   }
   function tick() {
     const p = vilniusParts();
@@ -608,7 +622,7 @@
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", i === active);
       li.appendChild(avatar(p, "avatar", mode !== "photo")); // in the photo puzzle, faces in the list would give it away
-      li.appendChild(el("div", null, `<div class="s-name">${highlightName(p.name, input.value)}</div><div class="s-sub">${esc(p.field)}</div>`));
+      li.appendChild(el("div", null, `<div class="s-name">${highlightName(p.name, input.value)}</div><div class="s-sub">${esc(p.field)}, ${p.died ? `${p.born}–${p.died}` : `${age(p)} m.`}</div>`));
       li.onmousedown = e => { e.preventDefault(); submitGuess(p); };
       list.appendChild(li);
     });
