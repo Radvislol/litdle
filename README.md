@@ -71,7 +71,7 @@ img/Q….jpg              ← generated portrait crops (+ author/licence in data
 
 **Works are checked too.** A work only reaches the game if its title appears in the person's lt.wikipedia article; the rest are printed as `WORK not in article, left out`. Where the article words it differently (it calls Kudirka "Lietuvos himno autorius" rather than naming *Tautiška giesmė*), list the title in `worksChecked` after checking it yourself.
 
-**Emoji and works are hand-written.** 109 people have four emoji (vaguest first) and 55 have one to four works (best-known last). The emoji pool is everyone with emoji, the works pool everyone with at least one confirmed work, and the photo pool the better-known people who have a portrait.
+**Emoji and works are hand-written.** 210 people have four emoji (vaguest first) and 61 have two to four works (best-known last). The emoji pool is everyone with emoji, the works pool everyone with at least one confirmed work, and the photo pool the better-known people who have a portrait.
 
 The script caches Wikidata responses in `scripts/.cache/` and skips portraits that already exist. Wikimedia rate-limits heavily, so a first run can take a while. Just run it again if a few images fail.
 
