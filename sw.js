@@ -1,14 +1,19 @@
 /* Litdle offline support. Pages, scripts and styles come from the network when it answers within a
    few seconds (so updates arrive at once) and from the cache otherwise; portraits come from the cache
    first. After installing, every portrait is cached in the background, so all five puzzles work offline. */
-const CACHE = "litdle-v1";
+const CACHE = "litdle-v2";
 const SHELL = ["./", "index.html", "css/style.css", "js/game.js", "js/data.js", "js/schedule.js", "js/prefs.js",
   "manifest.webmanifest", "img/icon-192.png", "img/icon-512.png", "img/apple-touch-icon.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+// the stylesheet loads before this worker controls the first visit, so fetch it once more here
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap";
 const NETWORK_WAIT = 4000; // ms before falling back to the cached copy
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(SHELL);
+    try { await c.add(new Request(FONT_CSS, { mode: "no-cors" })); } catch { /* fonts are optional */ }
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
