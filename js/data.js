@@ -1223,10 +1223,15 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q2983565.jpg",
   "clue": "Įkūrė Lietuvos kamerinį orkestrą.",
   "aka": [],
-  "fame": 13
+  "fame": 13,
+  "credit": {
+   "author": "Rimantas Lazdynas",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2006_09_08_Sondeckis.jpg"
+  }
  },
  {
   "id": "Q471687",
@@ -2309,10 +2314,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q316261.jpg",
   "clue": "2010 m. pasaulio čempionato bronzos laimėtojų lyderis.",
   "aka": [],
-  "fame": 29
+  "fame": 29,
+  "credit": {
+   "author": "Algirdas at Lithuanian Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ALinas_Kleiza1.2009-07-31_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q311832",
@@ -2713,10 +2723,15 @@ window.PEOPLE = [
   "place": "Naisiai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q145315.jpg",
   "clue": "Agronomas ir ūkininkas, Lietuvos valstiečių ir žaliųjų sąjungos lyderis.",
   "aka": [],
-  "fame": 15
+  "fame": 15,
+  "credit": {
+   "author": "Pulsaras",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARam%C5%ABnas_Karbauskis.jpg"
+  }
  },
  {
   "id": "Q27808316",
@@ -3369,7 +3384,7 @@ window.PEOPLE = [
   "place": "Kiršai",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q462166.jpg",
   "clue": "Poetė, parašiusi poemą „Eglė žalčių karalienė“.",
   "aka": [],
   "fame": 25,
@@ -3379,6 +3394,11 @@ window.PEOPLE = [
    "🐎",
    "🌸"
   ],
+  "credit": {
+   "author": "nežinomas",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3ANeris_Salomeja.jpg"
+  },
   "works": [
    [
     "Anksti rytą",
@@ -3408,10 +3428,15 @@ window.PEOPLE = [
   "place": "Niūronys",
   "region": null,
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q1376466.jpg",
   "clue": "Lyrinės prozos pradininkas, apsakymo „Kliudžiau“ autorius.",
   "aka": [],
   "fame": 13,
+  "credit": {
+   "author": "Kraupu",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Biliunas.jpg"
+  },
   "works": [
    [
     "Ubagas",
@@ -3446,12 +3471,17 @@ window.PEOPLE = [
   "place": "Gudeliai",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q1124485.jpg",
   "clue": "Romano „Altorių šešėly“ autorius.",
   "aka": [
    "Putinas"
   ],
   "fame": 11,
+  "credit": {
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVincasMPutinas.jpg"
+  },
   "works": [
    [
     "Tarp dviejų aušrų",
@@ -3527,7 +3557,7 @@ window.PEOPLE = [
   "place": "Anykščiai",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q570952.jpg",
   "clue": "Poemos „Anykščių šilelis“ autorius, vėliau Seinų vyskupas.",
   "aka": [],
   "fame": 23,
@@ -3537,6 +3567,11 @@ window.PEOPLE = [
    "🌲",
    "🪓"
   ],
+  "credit": {
+   "author": "Jan Mieczkowski photo studio in Warsaw",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAntanas_Baranauskas_in_1899_portrait_%28cropped%29.jpeg"
+  },
   "works": [
    [
     "Kelionė Peterburkan",
@@ -3606,7 +3641,7 @@ window.PEOPLE = [
   "place": "Subartonys",
   "region": "Alytaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q707346.jpg",
   "clue": "Dramų „Šarūnas“ ir „Skirgaila“ autorius.",
   "aka": [
    "Vincas Krėvė-Mickevičius"
@@ -3618,6 +3653,11 @@ window.PEOPLE = [
    "🏰",
    "📜"
   ],
+  "credit": {
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AV.Kreve.jpg"
+  },
   "works": [
    [
     "Šarūnas",
@@ -3755,10 +3795,15 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q383772.jpg",
   "clue": "Rašytoja, keliavusi po Tibetą, romano „Ragana ir lietus“ autorė.",
   "aka": [],
   "fame": 29,
+  "credit": {
+   "author": "The original uploader was Ganto at Esperanto Wikipedia.",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJurga_ivanauskait%C4%97_02.jpg"
+  },
   "works": [
    [
     "Placebas",
@@ -3828,7 +3873,7 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q22202040.jpg",
   "clue": "Biochemikas, vienas CRISPR genų redagavimo atradėjų.",
   "aka": [],
   "fame": 9,
@@ -3837,7 +3882,12 @@ window.PEOPLE = [
    "🔬",
    "✂️",
    "🏆"
-  ]
+  ],
+  "credit": {
+   "author": "Gie2016",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVSiksnys.jpg"
+  }
  },
  {
   "id": "Q717629",
@@ -3853,10 +3903,15 @@ window.PEOPLE = [
   "place": "Panevėžys",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q717629.jpg",
   "clue": "Filosofas, vokiečių egzistencializmo tyrinėtojas ir vertėjas.",
   "aka": [],
-  "fame": 4
+  "fame": 4,
+  "credit": {
+   "author": "Alma Pater",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASliogeris03.JPG"
+  }
  },
  {
   "id": "Q1376643",
@@ -3873,10 +3928,15 @@ window.PEOPLE = [
   "place": "Klaipėda",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q1376643.jpg",
   "clue": "Filosofas ir eseistas, buvęs europarlamentaras.",
   "aka": [],
-  "fame": 10
+  "fame": 10,
+  "credit": {
+   "author": "EU",
+   "license": "European Parliament",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADONSKIS_Leonidas_MEP_-_7th_Parliamentary_term.jpg"
+  }
  },
  {
   "id": "Q2995957",
@@ -3892,10 +3952,15 @@ window.PEOPLE = [
   "place": "Seirijai",
   "region": "Alytaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q2995957.jpg",
   "clue": "Dailininkas, surinkęs garsiąją velnių kolekciją.",
   "aka": [],
-  "fame": 11
+  "fame": 11,
+  "credit": {
+   "author": "Unknown authorUnknown author",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAntanas-Zmuidzinavicius-1954-01-namie.jpg"
+  }
  },
  {
   "id": "Q12658682",
@@ -3971,7 +4036,7 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q11201210.jpg",
   "clue": "Sopranas, išgarsėjusi Salomėjos vaidmeniu Zalcburgo festivalyje.",
   "aka": [],
   "fame": 18,
@@ -3980,7 +4045,12 @@ window.PEOPLE = [
    "🎤",
    "🇦🇲",
    "🗡️"
-  ]
+  ],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAsmik_Grigorian_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q2745408",
@@ -3996,10 +4066,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q2745408.jpg",
   "clue": "Pianistė ir pedagogė, koncertavusi geriausiose pasaulio salėse.",
   "aka": [],
-  "fame": 14
+  "fame": 14,
+  "credit": {
+   "author": "Alexander Doria",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMuza_Rubackyt%C3%A9-Rochemont%C3%A8s.jpg"
+  }
  },
  {
   "id": "Q9016788",
@@ -4018,10 +4093,15 @@ window.PEOPLE = [
   "place": "Bogota",
   "region": null,
   "country": "Kolumbija",
-  "img": null,
+  "img": "img/Q9016788.jpg",
   "clue": "Kolumbijoje gimęs atlikėjas, grupės „InCulto“ lyderis.",
   "aka": [],
   "fame": 4,
+  "credit": {
+   "author": "Jurgispranasdidziulisvalencia",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJurgis_Didziulis_portrait.png"
+  },
   "works": [
    [
     "Eastern European Funk",
@@ -4047,7 +4127,7 @@ window.PEOPLE = [
   "place": "Jurbarkas",
   "region": "Tauragės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q1388171.jpg",
   "clue": "2013 m. „Eurovizijoje“ dainavo „Something“.",
   "aka": [],
   "fame": 31,
@@ -4057,6 +4137,11 @@ window.PEOPLE = [
    "🇪🇺",
    "2️⃣0️⃣1️⃣3️⃣"
   ],
+  "credit": {
+   "author": "Albin Olsson",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAndrius_Pojavis%2C_ESC2013_press_conference_05.jpg"
+  },
   "works": [
    [
     "Something",
@@ -4079,7 +4164,7 @@ window.PEOPLE = [
   "place": "Klaipėda",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q110655487.jpg",
   "clue": "2022 m. „Eurovizijoje“ dainavo „Sentimentai“.",
   "aka": [
    "Monika Liubinaitė"
@@ -4091,6 +4176,11 @@ window.PEOPLE = [
    "💇‍♀️",
    "🎞️"
   ],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMonika_Liubinaite_by_Augustas_Didzgalvis_%28cropped%29.jpg"
+  },
   "works": [
    [
     "Sentimentai",
@@ -4113,7 +4203,7 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q85640258.jpg",
   "clue": "Grupės „The Roop“ solistas („Discoteque“).",
   "aka": [],
   "fame": 3,
@@ -4123,6 +4213,11 @@ window.PEOPLE = [
    "🇪🇺",
    "🔥"
   ],
+  "credit": {
+   "author": "VoxelVexel",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ATheRoop20200904_%28cropped%29.jpg"
+  },
   "works": [
    [
     "On Fire",
@@ -4149,7 +4244,7 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q359556.jpg",
   "clue": "2009 m. Lietuvos atstovas „Eurovizijoje“ su daina „Love“.",
   "aka": [
    "Dmitrijus Šavrovas"
@@ -4161,6 +4256,11 @@ window.PEOPLE = [
    "🇪🇺",
    "❤️"
   ],
+  "credit": {
+   "author": "Gailė Paštukaitė & Julius (User:Juliux),",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASashaSong.jpg"
+  },
   "works": [
    [
     "Love",
@@ -4182,7 +4282,7 @@ window.PEOPLE = [
   "place": "Plungė",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q410210.jpg",
   "clue": "1999 m. „Eurovizijoje“ žemaitiškai dainavo „Strazdas“.",
   "aka": [],
   "fame": 18,
@@ -4192,6 +4292,11 @@ window.PEOPLE = [
    "🐦",
    "🌳"
   ],
+  "credit": {
+   "author": "Andrius Vanagas",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAiste_Smilgeviciute_2011.JPG"
+  },
   "works": [
    [
     "Strazdas",
@@ -4240,10 +4345,15 @@ window.PEOPLE = [
   "place": "Kupiškis",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q86003152.jpg",
   "clue": "Grupės „Freaks On Floor“ įkūrėjas ir vokalistas.",
   "aka": [],
-  "fame": 3
+  "fame": 3,
+  "credit": {
+   "author": "ALGIS RAMANAUSKAS",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJustinas_Jarutis_in_December_2024_%28cropped%29.png"
+  }
  },
  {
   "id": "Q18015049",
@@ -4316,10 +4426,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q12663583.jpg",
   "clue": "Smuikininkas, atlikėjas ir prodiuseris, žinomas ir kaip Adoms.",
   "aka": [],
-  "fame": 3
+  "fame": 3,
+  "credit": {
+   "author": "Gnarls Barkley at Lithuanian Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAdoms.JPG"
+  }
  },
  {
   "id": "Q16471733",
@@ -4335,10 +4450,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q16471733.jpg",
   "clue": "Vadinamas Lietuvos estrados „princu“.",
   "aka": [],
-  "fame": 1
+  "fame": 1,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARytis_Cicinas_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q47069683",
@@ -4376,12 +4496,17 @@ window.PEOPLE = [
   "place": "Kijevas",
   "region": null,
   "country": "Ukraina",
-  "img": null,
+  "img": "img/Q130342616.jpg",
   "clue": "Ukrainoje gimęs humoristas ir visuomenininkas.",
   "aka": [
    "Oleg Šurajev"
   ],
-  "fame": 1
+  "fame": 1,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AOleg_Surajev_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q16443698",
@@ -4420,10 +4545,15 @@ window.PEOPLE = [
   "place": "Plungė",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q61108688.jpg",
   "clue": "Aktorius, humoristas ir renginių vedėjas.",
   "aka": [],
-  "fame": 1
+  "fame": 1,
+  "credit": {
+   "author": "The original uploader was VoxelVexel at Lithuanian Wikipedia.",
+   "license": "GFDL",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMantas_stonkus_20180721.jpg"
+  }
  },
  {
   "id": "Q5620418",
@@ -4440,10 +4570,15 @@ window.PEOPLE = [
   "place": "Molėtai",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q5620418.jpg",
   "clue": "Aktorius ir režisierius, mėgstantis komišką žanrą.",
   "aka": [],
-  "fame": 7
+  "fame": 7,
+  "credit": {
+   "author": "Andrius Vanagas",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARolandas_Kazlas_su_grupe_%282011-10-22%29_2.jpg"
+  }
  },
  {
   "id": "Q16476697",
@@ -4647,10 +4782,15 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q694971.jpg",
   "clue": "Kino ir teatro aktorius, vaidinęs filme „Niekas nenorėjo mirti“.",
   "aka": [],
-  "fame": 20
+  "fame": 20,
+  "credit": {
+   "author": "PITERINFO © ANDREY KIRILLOV",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARegimantas_Adomaitis_%2824-10-2016%29_%28cropped%29.png"
+  }
  },
  {
   "id": "Q127165",
@@ -4699,10 +4839,15 @@ window.PEOPLE = [
   "place": "Armonai",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q4102578.jpg",
   "clue": "Teatro ir kino režisierius, teatro pedagogas.",
   "aka": [],
-  "fame": 6
+  "fame": 6,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Vaitkus_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q348297",
@@ -4718,12 +4863,17 @@ window.PEOPLE = [
   "place": "Šilalė",
   "region": "Tauragės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q348297.jpg",
   "clue": "„VP grupės“ įkūrėjas, vienas turtingiausių lietuvių.",
   "aka": [
    "Nerijus Numavičius"
   ],
-  "fame": 8
+  "fame": 8,
+  "credit": {
+   "author": "Wikipedia readerLT",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ANerijus_Numavi%C4%8Dius.jpg"
+  }
  },
  {
   "id": "Q561857",
@@ -4740,10 +4890,15 @@ window.PEOPLE = [
   "place": "Klaipėda",
   "region": "Klaipėdos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q561857.jpg",
   "clue": "Buvęs rinktinės kapitonas, nešęs vėliavą Atėnų olimpiadoje.",
   "aka": [],
-  "fame": 22
+  "fame": 22,
+  "credit": {
+   "author": "Ultraslansi",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ASaulius_%C5%A0tombergas.JPG"
+  }
  },
  {
   "id": "Q734735",
@@ -4759,10 +4914,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q734735.jpg",
   "clue": "Ilgametis „Žalgirio“ kapitonas.",
   "aka": [],
-  "fame": 22
+  "fame": 22,
+  "credit": {
+   "author": "Sakhalinio",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3APaulius_Jank%C5%ABnas_13_BC_%C5%BDalgiris_EuroLeague_20180223.jpg"
+  }
  },
  {
   "id": "Q557576",
@@ -4798,10 +4958,15 @@ window.PEOPLE = [
   "place": "Kaišiadorys",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q335767.jpg",
   "clue": "Buvęs rinktinės kapitonas, ilgai žaidęs Maskvos CSKA.",
   "aka": [],
-  "fame": 30
+  "fame": 30,
+  "credit": {
+   "author": "This photo is a work by Artem Korzhimanov. You can find more of my works in my gallery and in the category Photos by User:Artem Korzhimanov. Even more of my works can be found in my galleries at Picasa and Panoramio.",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ARam%C5%ABnas_%C5%A0i%C5%A1kauskas_at_all-star_PBL_game_2011.JPG"
+  }
  },
  {
   "id": "Q380006",
@@ -4818,10 +4983,15 @@ window.PEOPLE = [
   "place": "Marijampolė",
   "region": "Marijampolės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q380006.jpg",
   "clue": "2003 m. Europos čempionas, žaidęs NBA.",
   "aka": [],
-  "fame": 29
+  "fame": 29,
+  "credit": {
+   "author": "Keith Allison",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADarius_Songaila_Wizards.jpg"
+  }
  },
  {
   "id": "Q269018",
@@ -4837,10 +5007,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q269018.jpg",
   "clue": "Ilgametis pagrindinis rinktinės įžaidėjas.",
   "aka": [],
-  "fame": 23
+  "fame": 23,
+  "credit": {
+   "author": "Sakhalinio",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMantas_Kalnietis_9_AX_Armani_Exchange_Olimpia_Milan_20171130_%282%29_%28cropped%29.jpg"
+  }
  },
  {
   "id": "Q24410",
@@ -4856,10 +5031,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q24410.jpg",
   "clue": "Krepšininkas, kurį dėl vardo draugai vadino „Maironiu“.",
   "aka": [],
-  "fame": 26
+  "fame": 26,
+  "credit": {
+   "author": "Sakhalinio",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Ma%C4%8Diulis_8_Real_Madrid_Baloncesto_Euroleague_20171012.jpg"
+  }
  },
  {
   "id": "Q16236172",
@@ -4875,10 +5055,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q16236172.jpg",
   "clue": "Atakuojantis gynėjas, „Žalgirio“ ir rinktinės lyderis.",
   "aka": [],
-  "fame": 18
+  "fame": 18,
+  "credit": {
+   "author": "User:Zafer",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMarius_Grigonis_40_BC_%C5%BDalgiris_EuroLeague_20261013_%283%29_%28cropped%29.JPG"
+  }
  },
  {
   "id": "Q47158953",
@@ -4894,10 +5079,15 @@ window.PEOPLE = [
   "place": "Mažeikiai",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q47158953.jpg",
   "clue": "Jaunas įžaidėjas, žaidęs „Barcelonoje“.",
   "aka": [],
-  "fame": 15
+  "fame": 15,
+  "credit": {
+   "author": "Sandro Halank, Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2026-11-22_ALBA_Berlin_gegen_FC_Bayern_M%C3%BCnchen_%28Basketball-Bundesliga_2026-27%29_by_Sandro_Halank%E2%80%93033.jpg"
+  }
  },
  {
   "id": "Q1319269",
@@ -4914,10 +5104,15 @@ window.PEOPLE = [
   "place": "Kretinga",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q1319269.jpg",
   "clue": "Beveik visą karjerą žaidęs „Žalgiryje“, vėliau jo treneris.",
   "aka": [],
-  "fame": 15
+  "fame": 15,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AGintaras_Krapikas_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q728286",
@@ -4933,7 +5128,7 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q728286.jpg",
   "clue": "2017 m. pasaulio disko metimo čempionas.",
   "aka": [],
   "fame": 28,
@@ -4942,7 +5137,12 @@ window.PEOPLE = [
    "🥇",
    "🌍",
    "2️⃣0️⃣1️⃣7️⃣"
-  ]
+  ],
+  "credit": {
+   "author": "Chell Hill",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2018-06-07_-_Andrius_Gudzius_BG.jpg"
+  }
  },
  {
   "id": "Q242117",
@@ -4958,7 +5158,7 @@ window.PEOPLE = [
   "place": "Biržai",
   "region": "Panevėžio",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q242117.jpg",
   "clue": "Septynkovininkė, 2004 m. Atėnų olimpinė vicečempionė.",
   "aka": [],
   "fame": 24,
@@ -4967,7 +5167,12 @@ window.PEOPLE = [
    "7️⃣",
    "🥈",
    "🏅"
-  ]
+  ],
+  "credit": {
+   "author": "Erik van Leeuwen, attribution: Erik van Leeuwen (bron: Wikipedia).",
+   "license": "GFDL",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAustra_Skujyte_Paris_2011.jpg"
+  }
  },
  {
   "id": "Q14404741",
@@ -5002,7 +5207,7 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q3129167.jpg",
   "clue": "Irkluotojas, daugkartinis Europos čempionas.",
   "aka": [],
   "fame": 20,
@@ -5011,7 +5216,12 @@ window.PEOPLE = [
    "🌊",
    "💪",
    "🥈"
-  ]
+  ],
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AMindaugas_Griskonis_2014.jpg"
+  }
  },
  {
   "id": "Q44125",
@@ -5027,7 +5237,7 @@ window.PEOPLE = [
   "place": "Rietavas",
   "region": "Telšių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q44125.jpg",
   "clue": "1998 m. pasaulio plento čempionė, 2000 m. olimpinė prizininkė.",
   "aka": [],
   "fame": 20,
@@ -5036,7 +5246,12 @@ window.PEOPLE = [
    "🌍",
    "🏆",
    "🥉"
-  ]
+  ],
+  "credit": {
+   "author": "James F. Perry",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AZiliute0206_581.jpg"
+  }
  },
  {
   "id": "Q1159277",
@@ -5053,7 +5268,7 @@ window.PEOPLE = [
   "place": "Lenkija",
   "region": null,
   "country": "Lenkija",
-  "img": null,
+  "img": "img/Q1159277.jpg",
   "clue": "Pirmasis Lietuvos olimpinis čempionas (1968, boksas).",
   "aka": [],
   "fame": 16,
@@ -5062,7 +5277,12 @@ window.PEOPLE = [
    "🥇",
    "🇲🇽",
    "1️⃣9️⃣6️⃣8️⃣"
-  ]
+  ],
+  "credit": {
+   "author": "Boris Semenov",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ADanas_Pozniakas.jpg"
+  }
  },
  {
   "id": "Q20893948",
@@ -5103,7 +5323,7 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q971513.jpg",
   "clue": "Graikų-romėnų imtynininkas, 2012 m. olimpinis bronzos prizininkas.",
   "aka": [
    "Aleksandr Kazakevič"
@@ -5114,7 +5334,12 @@ window.PEOPLE = [
    "🥇",
    "🇰🇷",
    "1️⃣9️⃣8️⃣8️⃣"
-  ]
+  ],
+  "credit": {
+   "author": "Alfredas Pliadis (MOD)",
+   "license": "GFDL",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAleksandr_Kazakevi%C4%8D_cropped.jpg"
+  }
  },
  {
   "id": "Q952007",
@@ -5130,7 +5355,7 @@ window.PEOPLE = [
   "place": "Šiauliai",
   "region": "Šiaulių",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q952007.jpg",
   "clue": "Šoko ant ledo poroje su žmona – pasaulio čempionato bronza.",
   "aka": [],
   "fame": 15,
@@ -5139,7 +5364,12 @@ window.PEOPLE = [
    "👨",
    "👫",
    "🕺"
-  ]
+  ],
+  "credit": {
+   "author": "Национальное телевидение Чувашии",
+   "license": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AVanagas_in_2012.jpg"
+  }
  },
  {
   "id": "Q270327",
@@ -5180,7 +5410,7 @@ window.PEOPLE = [
   "place": "Vilnius",
   "region": "Vilniaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q118847991.jpg",
   "clue": "Breiko šokėja, Paryžiaus olimpinių žaidynių vicečempionė.",
   "aka": [
    "Nicka",
@@ -5192,7 +5422,12 @@ window.PEOPLE = [
    "🎧",
    "🔄",
    "🥈"
-  ]
+  ],
+  "credit": {
+   "author": "The original uploader was Italas at Lithuanian Wikipedia.",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AD._Banevi%C4%8D_2023.jpg"
+  }
  },
  {
   "id": "Q503216",
@@ -5208,10 +5443,15 @@ window.PEOPLE = [
   "place": "Karaliaučius",
   "region": null,
   "country": "Rusija",
-  "img": null,
+  "img": "img/Q503216.jpg",
   "clue": "Dukart pasaulio penkiakovės čempionas, olimpinis prizininkas.",
   "aka": [],
-  "fame": 22
+  "fame": 22,
+  "credit": {
+   "author": "Augustas Didžgalvis",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AAndrejus_Zadneprovskis_by_Augustas_Didzgalvis.jpg"
+  }
  },
  {
   "id": "Q4967877",
@@ -5228,10 +5468,15 @@ window.PEOPLE = [
   "place": "Alytus",
   "region": "Alytaus",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q4967877.jpg",
   "clue": "Sportinio ėjimo rekordininkė, tapusi sporto žurnaliste.",
   "aka": [],
-  "fame": 8
+  "fame": 8,
+  "credit": {
+   "author": "Aronu",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3ABrigitaVirbalyte_01_%28cropped%29.JPG"
+  }
  },
  {
   "id": "Q2744601",
@@ -5247,10 +5492,15 @@ window.PEOPLE = [
   "place": "Anykščiai",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q2744601.jpg",
   "clue": "Krūtine plaukiantis olimpietis iš Anykščių.",
   "aka": [],
-  "fame": 16
+  "fame": 16,
+  "credit": {
+   "author": "Voltmetro",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AKazan_2015_-_final_50m_breast_Giedrius_Titenis.JPG"
+  }
  },
  {
   "id": "Q459185",
@@ -5266,10 +5516,15 @@ window.PEOPLE = [
   "place": "Utena",
   "region": "Utenos",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q459185.jpg",
   "clue": "2009 m. pasaulio treko čempionė.",
   "aka": [],
-  "fame": 19
+  "fame": 19,
+  "credit": {
+   "author": "Nicola",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3A2015_UEC_Track_Elite_European_Championships_203_%28cropped%29.JPG"
+  }
  },
  {
   "id": "Q155484",
@@ -5286,10 +5541,15 @@ window.PEOPLE = [
   "place": "Kaunas",
   "region": "Kauno",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q155484.jpg",
   "clue": "Šimtmečio futbolo rinktinės narys, vėliau treneris.",
   "aka": [],
-  "fame": 18
+  "fame": 18,
+  "credit": {
+   "author": "www.theedinburghblog.co .uk",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AValdas_Ivanauskas.jpg"
+  }
  },
  {
   "id": "Q1656854",
@@ -5305,11 +5565,16 @@ window.PEOPLE = [
   "place": "Maskva",
   "region": null,
   "country": "Rusija",
-  "img": null,
+  "img": "img/Q1656854.jpg",
   "clue": "Maskvoje gimęs Lietuvos rinktinės saugas.",
   "aka": [
    "Fiodoras Černychas"
   ],
-  "fame": 23
+  "fame": 23,
+  "credit": {
+   "author": "Антон Зайцев",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File%3AFiodor_%C4%8Cernych_2018.jpg"
+  }
  }
 ];

@@ -280,14 +280,21 @@ IMG_REFUSED = 0  # consecutive rate-limit refusals; after a few we stop asking t
 
 def download_thumb(file_name, dest):
     """Save a cropped, resized JPEG portrait; skip if it already exists.
-    Wikimedia rate-limits thumbnails hard, so a refusal is skipped quickly (re-run later to fill gaps)."""
+    If Wikimedia refuses several in a row, the rest wait for the next run."""
     global IMG_REFUSED
     if dest.exists():
         return True
     if IMG_REFUSED >= 3:
         return False
     from PIL import Image, ImageOps
-    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(file_name.replace(" ", "_")) + "?width=500"  # a standard thumbnail size: Wikimedia throttles odd sizes hardest
+    # Ask the API for the thumbnail's address: it points at a standard, cached size, which Wikimedia
+    # serves freely, while Special:FilePath redirects are throttled hard.
+    pages = get("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": "File:" + file_name,
+                "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 330})["query"]["pages"]
+    url = ((pages[0].get("imageinfo") or [{}])[0]).get("thumburl")
+    if not url:
+        print("  image skipped:", file_name, "(no such file on Commons)", file=sys.stderr)
+        return False
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             data = r.read()
