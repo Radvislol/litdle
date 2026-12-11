@@ -208,8 +208,14 @@ def plan(old, pool, n_today, rng, avoid=None, replan=False):
             rng.shuffle(deck)
         day = len(ids)
         taken = {a[day] for a in (avoid or []) if day < len(a)}
-        pick = next((i for i in deck if i not in taken and (not ids or i != ids[-1])), deck[0])
-        deck.remove(pick)
+        free = lambda i: i not in taken and (not ids or i != ids[-1])
+        pick = next((i for i in deck if free(i)), None)
+        if pick is None:  # only taken people left in this deck: borrow someone not seen lately
+            recent = set(ids[-(len(pool) // 2):])
+            spare = [i for i in pool if free(i) and i not in recent] or [i for i in pool if free(i)] or deck
+            pick = rng.choice(spare)
+        if pick in deck:
+            deck.remove(pick)
         ids.append(pick)
     return ids[:horizon], kept
 
