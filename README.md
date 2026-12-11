@@ -6,9 +6,21 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no server. Open 
 
 ## How to play
 
-Each day everyone gets the same hidden person, and a new one arrives at midnight Lithuanian time. You type a name, pick it from the autocomplete and submit it. A row of cards then flips open, comparing your guess with the answer:
+There are four daily puzzles, each with its own hidden person; new ones arrive at midnight Lithuanian time. Everyone gets the same puzzles on the same day.
 
-| Card | Green | Orange | Red |
+| Tab | What you see | What opens up as you miss |
+|---|---|---|
+| **Klasika** | a grid of tiles comparing your guess with the answer (below) | a clue after 4 guesses, initials after 8, a blurred photo after 12 |
+| **Emoji** | one of four emoji describing the person | another emoji with each miss |
+| **Kūriniai** | one of the person's famous works (book, song, film, play…) | another work with each miss |
+| **Nuotrauka** | the portrait at 6 pixels across | a sharper portrait with each miss |
+| **Begalinis** | classic rules, as many rounds as you like | |
+
+In the emoji, works and photo puzzles the person's field shows after 5 misses and the written clue after 8, and a wrong guess from the same field is marked *ta pati sritis*.
+
+In **Klasika**, a row of tiles flips open after each guess:
+
+| Tile | Green | Yellow | Grey |
 |---|---|---|---|
 | **Lytis** (gender) | same | – | different |
 | **Sritis** (field: Politika, Muzika, Sportas, Kinas ir teatras, TV ir humoras, Literatūra, Istorija, Mokslas, Menas) | same | – | different |
@@ -20,39 +32,45 @@ Each day everyone gets the same hidden person, and a new one arrives at midnight
 Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a written **clue** unlocks, after 8 the **initials** (`A_____ S______`), and after 12 a **blurred photo** that sharpens with every further guess.
 
 ### Features
-- **Daily mode** with a puzzle number, countdown to the next person and yesterday's answer. Daily answers are drawn from the best-known people, so they stay guessable.
+- **Daily puzzles** with a puzzle number, countdown, yesterday's answer and a tick on each tab you've solved. After a win, a button takes you to the next unsolved puzzle. No two puzzles share a person on the same day.
 - **Endless mode** that deals from a shuffled deck (crypto RNG): everyone comes up once before anyone repeats, and today's daily answer is never dealt. You can choose a difficulty (*Žinomiausi*, the best-known half, or *Visi*, everyone) and a field (Sportas, Muzika, Politika…), skip a person or give up, and it has its own stats.
 - **Share button** that copies an emoji grid without spoilers:
   ```
-  Litdle #12 🇱🇹
+  Litdle #12
   Atspėjau per 4 spėjimus
 
-  🟩🟥🟧⬆️🟥🟩
-  🟩🟩🟥⬇️🟧🟩
-  🟩🟩🟧⬆️🟩🟩
+  🟩⬜🟨⬆️⬜🟩
+  🟩🟩⬜⬇️🟨🟩
+  🟩🟩🟨⬆️🟩🟩
   🟩🟩🟩🟩🟩🟩
   ```
-- **Stats** for both modes: wins, average guesses, streaks, guess distribution (kept in `localStorage`).
+  The other puzzles share one line, e.g. `Litdle Emoji #12` and `⬜⬜🟩`.
+- **Stats** for every puzzle: wins, average guesses, streaks, guess distribution (kept in `localStorage`).
 - **Diacritic-insensitive search** that highlights the match: `sarunas` finds *Šarūnas*, and aliases work (`Donatas Montvydas` → Donny Montell).
 - **Portraits** stored locally in `img/` (240×300 JPEG crops from Wikimedia Commons), with an author and licence credit for every photo.
 - **Phone layout:** each guess becomes a compact card (portrait and name, then 6 labelled tiles), so there's no sideways scrolling.
-- Confetti on a win, keyboard navigation, and reduced motion respected.
+- Light and dark themes, keyboard navigation, and reduced motion respected.
+- In the photo puzzle the autocomplete shows initials instead of faces, so it can't be matched against the list.
 
 ## Data
 
-178 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata and Commons**, not from memory. The **field, roles and clue** are written by hand.
+177 people. Each one's **gender, birth date, birthplace, county and portrait come from Wikidata and Commons**, not from memory. The **field, roles and clue** are written by hand.
 
 ```
-scripts/people.json     ← edit this: lt.wikipedia title, field, roles, clue (+ optional overrides)
+scripts/people.json     ← edit this: lt.wikipedia title, field, roles, clue, emoji, works (+ optional overrides)
 scripts/build_data.py   ← fetches Wikidata facts and writes js/data.js
 js/data.js              ← generated, don't edit by hand
-js/schedule.js          ← generated daily answers, one per day (past days, today and tomorrow are never changed)
+js/schedule.js          ← generated daily answers for every puzzle, one per day (past days, today and tomorrow never change)
 img/Q….jpg              ← generated portrait crops (+ author/licence in data.js)
 ```
 
 **Fame.** Each person gets a `fame` score: the number of Wikipedia language editions with an article about them. Daily answers come from the best-known 65% (`DAILY_FAME_SHARE`), and endless mode's *Žinomiausi* uses the top half.
 
 **Cross-check.** Wikidata is sometimes wrong about Lithuanian birthplaces (it once had Jurga Šeduikytė born in Telšiai instead of Klaipėda). The builder compares each birth year and birthplace with the opening line of the person's lt.wikipedia article and prints `CHECK` lines where they disagree. Fix those with an override in `people.json` (e.g. `"place": "Klaipėda", "region": "Klaipėdos"`); an overridden field is no longer reported.
+
+**Works are checked too.** A work only reaches the game if its title appears in the person's lt.wikipedia article; the rest are printed as `WORK not in article, left out`. Where the article words it differently (it calls Kudirka "Lietuvos himno autorius" rather than naming *Tautiška giesmė*), list the title in `worksChecked` after checking it yourself.
+
+**Emoji and works are hand-written.** 109 people have four emoji (vaguest first) and 55 have one to four works (best-known last). The emoji pool is everyone with emoji, the works pool everyone with at least one confirmed work, and the photo pool the better-known people who have a portrait.
 
 The script caches Wikidata responses in `scripts/.cache/` and skips portraits that already exist. Wikimedia rate-limits heavily, so a first run can take a while. Just run it again if a few images fail.
 
@@ -65,14 +83,14 @@ To add a person, append an entry to `scripts/people.json` and run `python3 scrip
 
 - `wiki` is the exact lt.wikipedia.org article title. Disambiguated names need the suffix, e.g. `"Saulius Sondeckis (1928)"`.
 - `roles` are keys from the `ROLES` table at the top of `js/game.js`, which holds the masculine and feminine label for each key. Add a new key there if needed.
-- Optional fields: `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
+- Optional fields: `emoji` (four emoji, one per reveal; keycap runs like `1️⃣9️⃣6️⃣8️⃣` count as one), `works` (`[["Metai", "poema"], …]`), `worksChecked`, `name` (display name), `aka` (search aliases), and overrides for `born`, `bornDate`, `died`, `place`, `region`, `country`, `gender`, `img` when Wikidata is wrong or clumsy.
 - The clue should help without simply giving the name away.
 
-Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only people who left the daily pool) and adds days at the end if it is short. After adding people, run `python3 scripts/build_data.py --replan` to work them in: it keeps every day up to tomorrow and re-plans the days after that (no repeats until the pool is used up). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`).
+Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only people who left the daily pool) and adds days at the end if it is short. After adding people, run `python3 scripts/build_data.py --replan` to work them in: it keeps every day up to tomorrow and re-plans the days after that (no repeats until the pool is used up). Days past the end of the schedule fall back to a seeded shuffle (`SHUFFLE_SEED` in `js/game.js`). New puzzles get planned automatically the first time they appear in the builder.
 
 ## Ideas for later
-- A "Kas pasakė?" quote mode and a blurred-photo mode, like Loldle's extra modes.
-- Difficulty tiers so household names come up more often than niche figures.
+- A "Kas pasakė?" quote mode, once there is a source of verified quotes.
+- A daily archive to replay past puzzles.
 - An English interface toggle.
 - Even more people: influencers, YouTubers and current sports stars.
 

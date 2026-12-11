@@ -19,6 +19,12 @@ window.PEOPLE = [
   "clue": "Prieš tapdamas politiku dirbo banko vyriausiuoju ekonomistu.",
   "aka": [],
   "fame": 65,
+  "emoji": [
+   "🏦",
+   "📈",
+   "🗳️",
+   "🇱🇹"
+  ],
   "credit": {
    "author": "European Union",
    "license": "Attribution",
@@ -45,6 +51,12 @@ window.PEOPLE = [
   "clue": "Prieš grįždama į Lietuvą buvo Europos Komisijos narė, atsakinga už biudžetą.",
   "aka": [],
   "fame": 79,
+  "emoji": [
+   "🏛️",
+   "🇪🇺",
+   "💶",
+   "🥋"
+  ],
   "credit": {
    "author": "Olaf Kosinsky",
    "license": "CC BY-SA 3.0 de",
@@ -70,6 +82,12 @@ window.PEOPLE = [
   "clue": "Ilgus metus dirbo JAV aplinkos apsaugos agentūroje.",
   "aka": [],
   "fame": 58,
+  "emoji": [
+   "🇺🇸",
+   "🌿",
+   "🏛️",
+   "2️⃣"
+  ],
   "credit": {
    "author": "Blowwhite",
    "license": "CC0",
@@ -97,6 +115,12 @@ window.PEOPLE = [
   "clue": "Muzikologas, ilgai tyrinėjęs M. K. Čiurlionio kūrybą.",
   "aka": [],
   "fame": 45,
+  "emoji": [
+   "🎹",
+   "📜",
+   "🧔",
+   "1️⃣9️⃣9️⃣0️⃣"
+  ],
   "credit": {
    "author": "Foto-AG Gymnasium Melle",
    "license": "CC BY-SA 3.0",
@@ -123,6 +147,12 @@ window.PEOPLE = [
   "clue": "Buvo ir prezidentas, ir ministras pirmininkas.",
   "aka": [],
   "fame": 55,
+  "emoji": [
+   "⚙️",
+   "☭",
+   "✂️",
+   "🏛️"
+  ],
   "credit": {
    "author": "Magnus Fröderberg",
    "license": "CC BY 2.5 dk",
@@ -150,6 +180,12 @@ window.PEOPLE = [
   "clue": "Dukart pateko į antrąjį prezidento rinkimų turą.",
   "aka": [],
   "fame": 67,
+  "emoji": [
+   "📊",
+   "💶",
+   "🏛️",
+   "🥈"
+  ],
   "credit": {
    "author": "Rokasdarulis",
    "license": "CC BY-SA 4.0",
@@ -176,6 +212,12 @@ window.PEOPLE = [
   "clue": "Žinomo politiko anūkas, vadovavęs užsienio reikalų ministerijai.",
   "aka": [],
   "fame": 27,
+  "emoji": [
+   "🏛️",
+   "🌍",
+   "🧳",
+   "👴"
+  ],
   "credit": {
    "author": "Mindaugas Mikulėnas",
    "license": "CC BY-SA 4.0",
@@ -203,6 +245,12 @@ window.PEOPLE = [
   "clue": "Prieš ateidamas į politiką vadovavo Lietuvos policijai; vėliau premjeras ir Seimo pirmininkas.",
   "aka": [],
   "fame": 41,
+  "emoji": [
+   "👮",
+   "🚓",
+   "🏛️",
+   "🗳️"
+  ],
   "credit": {
    "author": "EU2016 NL from The Netherlands",
    "license": "CC BY 2.0",
@@ -230,6 +278,12 @@ window.PEOPLE = [
   "clue": "Akrobatinio skraidymo lakūnas, buvęs Vilniaus meras.",
   "aka": [],
   "fame": 42,
+  "emoji": [
+   "✈️",
+   "🏙️",
+   "🏛️",
+   "⚖️"
+  ],
   "credit": {
    "author": "Christian CREUTZ",
    "license": "European Parliament",
@@ -255,6 +309,12 @@ window.PEOPLE = [
   "clue": "Tarptautinė šachmatų didmeistrė, tapusi Seimo pirmininke.",
   "aka": [],
   "fame": 34,
+  "emoji": [
+   "♟️",
+   "👩",
+   "🏛️",
+   "🇩🇰"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -280,6 +340,12 @@ window.PEOPLE = [
   "clue": "Pirmasis Lietuvos Respublikos prezidentas.",
   "aka": [],
   "fame": 51,
+  "emoji": [
+   "🏛️",
+   "📜",
+   "1️⃣",
+   "🇺🇸"
+  ],
   "credit": {
    "author": "Owned by the National Museum of Lithuania",
    "license": "CC BY-SA 2.5",
@@ -306,6 +372,12 @@ window.PEOPLE = [
   "clue": "Pirmoji ministrė pirmininkė po 1990 m. kovo 11-osios.",
   "aka": [],
   "fame": 37,
+  "emoji": [
+   "👩",
+   "📊",
+   "🏛️",
+   "1️⃣"
+  ],
   "credit": {
    "author": "Baltic Development Forum from Denmark",
    "license": "CC BY 2.0",
@@ -332,6 +404,12 @@ window.PEOPLE = [
   "clue": "Pirmasis Europos Komisijos narys, atsakingas už gynybą ir kosmosą.",
   "aka": [],
   "fame": 50,
+  "emoji": [
+   "🏛️",
+   "💶",
+   "✂️",
+   "🇪🇺"
+  ],
   "credit": {
    "author": "European Commission Audiovisual Service",
    "license": "CC BY 4.0",
@@ -384,6 +462,12 @@ window.PEOPLE = [
   "clue": "Televizijos šoumenas, kurį laiką buvęs Seimo pirmininku.",
   "aka": [],
   "fame": 8,
+  "emoji": [
+   "📺",
+   "🎙️",
+   "🏛️",
+   "⭐"
+  ],
   "credit": {
    "author": "http://www.senat.gov.pl",
    "license": "CC BY-SA 3.0 pl",
@@ -409,11 +493,27 @@ window.PEOPLE = [
   "clue": "Vadinamas tautos patriarchu, leido laikraštį „Aušra“.",
   "aka": [],
   "fame": 36,
+  "emoji": [
+   "🩺",
+   "📰",
+   "🌅",
+   "📜"
+  ],
   "credit": {
    "author": "Aleksandras Jurašaitis (1859-1915)",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Basanavicius_%281851-1927%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "Lietuviškos pasakos",
+    "rinkinys"
+   ],
+   [
+    "Aušra",
+    "laikraštis"
+   ]
+  ]
  },
  {
   "id": "Q342580",
@@ -434,7 +534,27 @@ window.PEOPLE = [
   "img": null,
   "clue": "Sukūrė Lietuvos himno žodžius ir muziką.",
   "aka": [],
-  "fame": 30
+  "fame": 30,
+  "emoji": [
+   "🩺",
+   "🎻",
+   "📰",
+   "🇱🇹"
+  ],
+  "works": [
+   [
+    "Viršininkai",
+    "satyra"
+   ],
+   [
+    "Varpas",
+    "laikraštis"
+   ],
+   [
+    "Tautiška giesmė",
+    "himnas"
+   ]
+  ]
  },
  {
   "id": "Q1291574",
@@ -454,6 +574,12 @@ window.PEOPLE = [
   "clue": "1933 m. lėktuvu „Lituanica“ perskrido Atlantą (vado vietoje).",
   "aka": [],
   "fame": 21,
+  "emoji": [
+   "✈️",
+   "🌊",
+   "🏀",
+   "1️⃣"
+  ],
   "credit": {
    "author": "Unknown authorUnknown author",
    "license": "Public domain",
@@ -474,10 +600,21 @@ window.PEOPLE = [
   "place": "Vytogala",
   "region": "Tauragės",
   "country": "Lietuva",
-  "img": null,
+  "img": "img/Q1072577.jpg",
   "clue": "Lakūnas, kurio pavardė visada tariama antra po draugo.",
   "aka": [],
-  "fame": 17
+  "fame": 17,
+  "emoji": [
+   "✈️",
+   "🌊",
+   "🔧",
+   "2️⃣"
+  ],
+  "credit": {
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File%3AS.Girenas.jpg"
+  }
  },
  {
   "id": "Q887802",
@@ -498,6 +635,12 @@ window.PEOPLE = [
   "clue": "Partizanų generolas, po mirties pripažintas valstybės vadovu.",
   "aka": [],
   "fame": 15,
+  "emoji": [
+   "🎖️",
+   "🌲",
+   "⚔️",
+   "🏛️"
+  ],
   "credit": {
    "author": "User:Henkt",
    "license": "Public domain",
@@ -525,6 +668,12 @@ window.PEOPLE = [
    "Vanagas"
   ],
   "fame": 14,
+  "emoji": [
+   "🎖️",
+   "🌲",
+   "📚",
+   "🦅"
+  ],
   "credit": {
    "author": "unspecified",
    "license": "GFDL",
@@ -550,11 +699,31 @@ window.PEOPLE = [
   "clue": "Žemaičių vyskupas, kūręs blaivybės sąjūdį ir organizavęs knygnešystę.",
   "aka": [],
   "fame": 14,
+  "emoji": [
+   "⛪",
+   "📚",
+   "🚫",
+   "🍺"
+  ],
   "credit": {
    "author": "Szymiel Bucher",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AMaciej_Wo%C5%82onczewski_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "Žemaičių vyskupystė",
+    "istorija"
+   ],
+   [
+    "Vaikų knygelė",
+    "knyga"
+   ],
+   [
+    "Palangos Juzė",
+    "apysaka"
+   ]
+  ]
  },
  {
   "id": "Q738888",
@@ -575,11 +744,31 @@ window.PEOPLE = [
   "clue": "Jo eilėraštis tapo daina „Lietuva brangi“.",
   "aka": [],
   "fame": 23,
+  "emoji": [
+   "✍️",
+   "⛪",
+   "🌸",
+   "🏰"
+  ],
   "credit": {
    "author": "andrius.v",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Maciulis-Maironis.jpg"
-  }
+  },
+  "works": [
+   [
+    "Jaunoji Lietuva",
+    "poema"
+   ],
+   [
+    "Pavasario balsai",
+    "eilėraščių rinkinys"
+   ],
+   [
+    "Lietuva brangi",
+    "eilėraštis"
+   ]
+  ]
  },
  {
   "id": "Q287069",
@@ -601,11 +790,31 @@ window.PEOPLE = [
    "Julija Žymantienė"
   ],
   "fame": 22,
+  "emoji": [
+   "✍️",
+   "👵",
+   "🌾",
+   "💵"
+  ],
   "credit": {
    "author": "Blowwhite",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File%3A%C5%BDemait%C4%97_su_A._ir_A._Bulotomis_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "Topylis",
+    "apsakymas"
+   ],
+   [
+    "Petras Kurmelis",
+    "apysaka"
+   ],
+   [
+    "Marti",
+    "apysaka"
+   ]
+  ]
  },
  {
   "id": "Q467490",
@@ -626,11 +835,31 @@ window.PEOPLE = [
   "clue": "Parašė poemą „Metai“.",
   "aka": [],
   "fame": 31,
+  "emoji": [
+   "⛪",
+   "📜",
+   "🍂",
+   "❄️"
+  ],
   "credit": {
    "author": "Hyrny",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ADonelajtis_podgl%C4%85d.jpg"
-  }
+  },
+  "works": [
+   [
+    "Pasakėčios",
+    "pasakėčios"
+   ],
+   [
+    "Pavasario linksmybės",
+    "poemos dalis"
+   ],
+   [
+    "Metai",
+    "poema"
+   ]
+  ]
  },
  {
   "id": "Q359563",
@@ -650,11 +879,35 @@ window.PEOPLE = [
   "clue": "Parašė dramų trilogiją „Mindaugas“, „Mažvydas“, „Katedra“.",
   "aka": [],
   "fame": 31,
+  "emoji": [
+   "✍️",
+   "👑",
+   "⛪",
+   "📖"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AJustinas_Marcinkevicius_by_Augustas_Didzgalvis.jpg"
-  }
+  },
+  "works": [
+   [
+    "Dvidešimtas pavasaris",
+    "poema"
+   ],
+   [
+    "Mažvydas",
+    "drama"
+   ],
+   [
+    "Katedra",
+    "drama"
+   ],
+   [
+    "Mindaugas",
+    "drama"
+   ]
+  ]
  },
  {
   "id": "Q6438276",
@@ -674,11 +927,31 @@ window.PEOPLE = [
   "clue": "Romanų ciklo „Silva rerum“ autorė.",
   "aka": [],
   "fame": 10,
+  "emoji": [
+   "✍️",
+   "🏰",
+   "🎨",
+   "👑"
+  ],
   "credit": {
    "author": "Alma Pater",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AKristina_Sabaliauskait%C4%97_2.JPG"
-  }
+  },
+  "works": [
+   [
+    "Danielius Dalba & kitos istorijos",
+    "apsakymai"
+   ],
+   [
+    "Petro imperatorė",
+    "romanas"
+   ],
+   [
+    "Silva rerum",
+    "romanų ciklas"
+   ]
+  ]
  },
  {
   "id": "Q187907",
@@ -699,11 +972,31 @@ window.PEOPLE = [
   "clue": "Poetas, ilgus metus dėstęs Jeilio universitete.",
   "aka": [],
   "fame": 20,
+  "emoji": [
+   "✍️",
+   "🎓",
+   "🇺🇸",
+   "🕊️"
+  ],
   "credit": {
    "author": "ru:User:Russianname",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AWp_venclova.jpg"
-  }
+  },
+  "works": [
+   [
+    "Kalbos ženklas",
+    "eilėraščių rinkinys"
+   ],
+   [
+    "Vilniaus vardai",
+    "knyga"
+   ],
+   [
+    "Vilnius",
+    "knyga"
+   ]
+  ]
  },
  {
   "id": "Q1899450",
@@ -728,7 +1021,21 @@ window.PEOPLE = [
    "author": "Alma Pater",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AMarius_Ivaskevicius2.JPG"
-  }
+  },
+  "works": [
+   [
+    "Išvarymas",
+    "drama"
+   ],
+   [
+    "Madagaskaras",
+    "drama"
+   ],
+   [
+    "Žali",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q221084",
@@ -749,11 +1056,31 @@ window.PEOPLE = [
   "clue": "Archeologė, iškėlusi kurganų hipotezę.",
   "aka": [],
   "fame": 59,
+  "emoji": [
+   "⛏️",
+   "🏺",
+   "🗿",
+   "🇺🇸"
+  ],
   "credit": {
    "author": "Monica Boirar",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AProf-Dr-Marija-Gimbutas-Copyright-Foto-Monica-Boirar-aka-Monica-Beurer.jpg"
-  }
+  },
+  "works": [
+   [
+    "Baltai priešistoriniais laikais",
+    "knyga"
+   ],
+   [
+    "Senoji Europa",
+    "knyga"
+   ],
+   [
+    "Deivės ir dievai",
+    "knyga"
+   ]
+  ]
  },
  {
   "id": "Q313379",
@@ -774,11 +1101,31 @@ window.PEOPLE = [
   "clue": "Semiotikas, kurio vardu vadinamas semiotinis kvadratas.",
   "aka": [],
   "fame": 32,
+  "emoji": [
+   "🔤",
+   "📚",
+   "🇫🇷",
+   "🔲"
+  ],
   "credit": {
    "author": "A. Ratkeviciene",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AAlgirdas_Julien_Greimas_2017_stamp_of_Lithuania.jpg"
-  }
+  },
+  "works": [
+   [
+    "Tautos atminties beieškant",
+    "knyga"
+   ],
+   [
+    "Apie dievus ir žmones",
+    "knyga"
+   ],
+   [
+    "Struktūrinė semantika",
+    "knyga"
+   ]
+  ]
  },
  {
   "id": "Q297137",
@@ -799,11 +1146,31 @@ window.PEOPLE = [
   "clue": "Sukūrė simfoninę poemą „Miške“ ir paveikslų ciklus „Sonatos“.",
   "aka": [],
   "fame": 44,
+  "emoji": [
+   "🎨",
+   "🎼",
+   "🌊",
+   "☀️"
+  ],
   "credit": {
    "author": "S.Fleury",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AMikalojus_Konstantinas_%C4%8Ciurlionis_photo_portrait.jpg"
-  }
+  },
+  "works": [
+   [
+    "Karalių pasaka",
+    "paveikslas"
+   ],
+   [
+    "Jūra",
+    "simfoninė poema"
+   ],
+   [
+    "Miške",
+    "simfoninė poema"
+   ]
+  ]
  },
  {
   "id": "Q459219",
@@ -825,6 +1192,12 @@ window.PEOPLE = [
    "Violeta Urmanavičiūtė"
   ],
   "fame": 19,
+  "emoji": [
+   "🎭",
+   "🎤",
+   "🇮🇹",
+   "🔁"
+  ],
   "credit": {
    "author": "Photo: Andreas Praefcke",
    "license": "Public domain",
@@ -870,11 +1243,27 @@ window.PEOPLE = [
   "clue": "Grupės „Foje“ lyderis.",
   "aka": [],
   "fame": 22,
+  "emoji": [
+   "🎸",
+   "🎤",
+   "🏆",
+   "🇪🇺"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AAndrius_Mamontovas_by_Augustas_Didzgalvis_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "We Are the Winners",
+    "daina"
+   ],
+   [
+    "Foje",
+    "grupė"
+   ]
+  ]
  },
  {
   "id": "Q1898159",
@@ -896,11 +1285,23 @@ window.PEOPLE = [
   "clue": "Parašė krepšinio himną „Trys milijonai“.",
   "aka": [],
   "fame": 8,
+  "emoji": [
+   "🎤",
+   "🏀",
+   "3️⃣",
+   "🎶"
+  ],
   "credit": {
    "author": "globalite",
    "license": "CC BY-SA 2.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AMarijonas_Mikutavi%C4%8Dius_during_EuroBasket_2011.jpg"
-  }
+  },
+  "works": [
+   [
+    "Trys milijonai",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q5110456",
@@ -922,7 +1323,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Lietuvos bardų judėjimo pradininkas, miręs 2008 m.",
   "aka": [],
-  "fame": 12
+  "fame": 12,
+  "works": [
+   [
+    "Kai aš mažas buvau",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q379909",
@@ -944,11 +1351,27 @@ window.PEOPLE = [
    "Donatas Montvydas"
   ],
   "fame": 33,
+  "emoji": [
+   "🎤",
+   "🇪🇺",
+   "🙈",
+   "2️⃣"
+  ],
   "credit": {
    "author": "Albin Olsson",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AESC2016_-_Lithuania_Meet_%26_Greet_08_%28crop%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "I've Been Waiting for This Night",
+    "daina"
+   ],
+   [
+    "Love Is Blind",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q288553",
@@ -969,11 +1392,27 @@ window.PEOPLE = [
   "clue": "Debiutinis albumas – „Aukso pieva“.",
   "aka": [],
   "fame": 20,
+  "emoji": [
+   "🎤",
+   "🎸",
+   "🌾",
+   "✨"
+  ],
   "credit": {
    "author": "Michael-stanton",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AJurga_at_Sostines_dienos_20190831_181927.jpg"
-  }
+  },
+  "works": [
+   [
+    "Instrukcija",
+    "albumas"
+   ],
+   [
+    "Aukso pieva",
+    "albumas"
+   ]
+  ]
  },
  {
   "id": "Q19341435",
@@ -993,11 +1432,27 @@ window.PEOPLE = [
   "clue": "2023 m. „Eurovizijoje“ dainavo „Stay“.",
   "aka": [],
   "fame": 35,
+  "emoji": [
+   "🎤",
+   "🇪🇺",
+   "💋",
+   "🎶"
+  ],
   "credit": {
    "author": "Ailura",
    "license": "CC BY-SA 3.0 at",
    "page": "https://commons.wikimedia.org/wiki/File%3A20150516_ESC_2015_Monika_Linkyt%C4%97_%26_Vaidas_Baumila_8399_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "This Time",
+    "daina"
+   ],
+   [
+    "Stay",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q54313595",
@@ -1019,6 +1474,12 @@ window.PEOPLE = [
    "Justė Arlauskaitė"
   ],
   "fame": 5,
+  "emoji": [
+   "🎤",
+   "🎷",
+   "🎹",
+   "🌙"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1043,11 +1504,23 @@ window.PEOPLE = [
   "clue": "2018 m. „Eurovizijoje“ dainavo „When We're Old“.",
   "aka": [],
   "fame": 27,
+  "emoji": [
+   "🎤",
+   "🇪🇺",
+   "💍",
+   "👵"
+  ],
   "credit": {
    "author": "Wouter van Vliet, EuroVisionary",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AIeva_Zasimauskait%C4%97_%283%29_20180508_EuroVisionary_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "When We're Old",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q124516154",
@@ -1067,11 +1540,23 @@ window.PEOPLE = [
   "clue": "2024 m. „Eurovizijoje“ dainavo „Luktelk“.",
   "aka": [],
   "fame": 29,
+  "emoji": [
+   "🎤",
+   "🇪🇺",
+   "⏳",
+   "🎶"
+  ],
   "credit": {
    "author": "Pedro J Pacheco",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ASilvester_Belt_01_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "Luktelk",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q598330",
@@ -1096,7 +1581,13 @@ window.PEOPLE = [
    "author": "Br.Ale.And",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AA.Orlova.png"
-  }
+  },
+  "works": [
+   [
+    "Laukinis šuo dingo",
+    "albumas"
+   ]
+  ]
  },
  {
   "id": "Q11003717",
@@ -1144,11 +1635,31 @@ window.PEOPLE = [
   "clue": "Įkūrė Laisvės TV ir surinko lėšų „Bayraktar“ dronui Ukrainai.",
   "aka": [],
   "fame": 7,
+  "emoji": [
+   "📺",
+   "✍️",
+   "🇺🇦",
+   "🛩️"
+  ],
   "credit": {
    "author": "Andrius_Tapinas.jpg: Eetuatyv derivative work: Homo ergaster (talk)",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AAndrius_Tapinas_cropped.png"
-  }
+  },
+  "works": [
+   [
+    "Maro diena",
+    "romanas"
+   ],
+   [
+    "Vilko valanda",
+    "romanas"
+   ],
+   [
+    "Laisvės TV",
+    "laida"
+   ]
+  ]
  },
  {
   "id": "Q13217623",
@@ -1170,6 +1681,12 @@ window.PEOPLE = [
   "clue": "Aktorius ir humoristas, miręs 2013 m.",
   "aka": [],
   "fame": 4,
+  "emoji": [
+   "😂",
+   "🎭",
+   "📺",
+   "🎤"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 3.0",
@@ -1219,7 +1736,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Kulinarijos laidų vedėja ir receptų knygų autorė.",
   "aka": [],
-  "fame": 1
+  "fame": 1,
+  "emoji": [
+   "🍳",
+   "📺",
+   "📚",
+   "👩"
+  ]
  },
  {
   "id": "Q16450190",
@@ -1259,11 +1782,31 @@ window.PEOPLE = [
   "clue": "Suvaidino pagrindinį vaidmenį A. Tarkovskio filme „Soliaris“.",
   "aka": [],
   "fame": 28,
+  "emoji": [
+   "🎭",
+   "🎬",
+   "🪐",
+   "🎞️"
+  ],
   "credit": {
    "author": "Aviesvaikas",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ABanionis.jpg"
-  }
+  },
+  "works": [
+   [
+    "Karalius Lyras",
+    "filmas"
+   ],
+   [
+    "Niekas nenorėjo mirti",
+    "filmas"
+   ],
+   [
+    "Soliaris",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q2992071",
@@ -1307,11 +1850,31 @@ window.PEOPLE = [
   "clue": "Pastatė „Hamletą“, kuriame pagrindinį vaidmenį atliko roko muzikantas.",
   "aka": [],
   "fame": 14,
+  "emoji": [
+   "🎭",
+   "💀",
+   "🧊",
+   "👑"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AEimuntas_Nekrosius_by_Augustas_Didzgalvis.jpg"
-  }
+  },
+  "works": [
+   [
+    "Otelas",
+    "spektaklis"
+   ],
+   [
+    "Makbetas",
+    "spektaklis"
+   ],
+   [
+    "Hamletas",
+    "spektaklis"
+   ]
+  ]
  },
  {
   "id": "Q435437",
@@ -1331,11 +1894,31 @@ window.PEOPLE = [
   "clue": "Vaidino filmuose „Misija neįmanoma“ ir „Hanibalas. Pradžia“.",
   "aka": [],
   "fame": 30,
+  "emoji": [
+   "🎭",
+   "🎬",
+   "☀️",
+   "🔥"
+  ],
   "credit": {
    "author": "Georges Biard",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AIngeborga_Dapnukaite_2009.jpg"
-  }
+  },
+  "works": [
+   [
+    "Hanibalas",
+    "filmas"
+   ],
+   [
+    "Neįmanoma misija",
+    "filmas"
+   ],
+   [
+    "Saulės nudeginti",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q4465413",
@@ -1355,11 +1938,31 @@ window.PEOPLE = [
   "clue": "Ilgus metus vadovavo Maskvos Vachtangovo teatrui.",
   "aka": [],
   "fame": 12,
+  "emoji": [
+   "🎭",
+   "🇷🇺",
+   "🏛️",
+   "🎟️"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ARimas_Tuminas_by_Augustas_Didzgalvis_%28cropped%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "Maskaradas",
+    "spektaklis"
+   ],
+   [
+    "Eugenijus Oneginas",
+    "spektaklis"
+   ],
+   [
+    "Dėdė Vania",
+    "spektaklis"
+   ]
+  ]
  },
  {
   "id": "Q552462",
@@ -1404,11 +2007,31 @@ window.PEOPLE = [
   "clue": "Kino režisierius, kurio filmai rodyti Kanų festivalyje.",
   "aka": [],
   "fame": 21,
+  "emoji": [
+   "🎬",
+   "🎞️",
+   "🏜️",
+   "🤫"
+  ],
   "credit": {
    "author": "Andriy Makukha (Amakuha)",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AOIFF_2015-07-18_212746_-_%C5%A0ar%C5%ABnas_Bartas.jpg"
-  }
+  },
+  "works": [
+   [
+    "Septyni nematomi žmonės",
+    "filmas"
+   ],
+   [
+    "Koridorius",
+    "filmas"
+   ],
+   [
+    "Trys dienos",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q2025557",
@@ -1429,6 +2052,12 @@ window.PEOPLE = [
   "clue": "Įkūrė garsųjį dramos teatrą Panevėžyje.",
   "aka": [],
   "fame": 9,
+  "emoji": [
+   "🎭",
+   "🏙️",
+   "🇫🇷",
+   "🎬"
+  ],
   "credit": {
    "author": "Kazimieras Vitkus",
    "license": "CC BY 4.0",
@@ -1454,11 +2083,31 @@ window.PEOPLE = [
   "clue": "Vadinamas Niujorko avangardinio kino krikštatėviu.",
   "aka": [],
   "fame": 33,
+  "emoji": [
+   "🎥",
+   "🗽",
+   "📔",
+   "🌾"
+  ],
   "credit": {
    "author": "Furiodetti",
    "license": "CC BY 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Mekas.jpg"
-  }
+  },
+  "works": [
+   [
+    "Semeniškių idilės",
+    "eilėraščių rinkinys"
+   ],
+   [
+    "Lost, Lost, Lost",
+    "filmas"
+   ],
+   [
+    "Walden",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q297750",
@@ -1478,6 +2127,12 @@ window.PEOPLE = [
   "clue": "Olimpinis čempionas (1988), vėliau žaidęs „Portland Trail Blazers“.",
   "aka": [],
   "fame": 54,
+  "emoji": [
+   "🏀",
+   "📏",
+   "🇺🇸",
+   "👨‍👦"
+  ],
   "credit": {
    "author": "Steve Lipofsky www.Basketballphoto.com",
    "license": "CC BY-SA 3.0",
@@ -1502,6 +2157,12 @@ window.PEOPLE = [
   "clue": "Vienas pirmųjų europiečių NBA, 1992 m. padėjęs rinktinei pasiekti olimpiadą.",
   "aka": [],
   "fame": 37,
+  "emoji": [
+   "🏀",
+   "🇺🇸",
+   "🌈",
+   "💀"
+  ],
   "credit": {
    "author": "517design",
    "license": "CC BY-SA 4.0",
@@ -1527,6 +2188,12 @@ window.PEOPLE = [
   "clue": "Įžaidėjas, vėliau treniravęs „Žalgirį“ ir „Barceloną“.",
   "aka": [],
   "fame": 35,
+  "emoji": [
+   "🏀",
+   "🎯",
+   "📋",
+   "🇪🇸"
+  ],
   "credit": {
    "author": "User:Zafer",
    "license": "CC BY-SA 4.0",
@@ -1551,6 +2218,12 @@ window.PEOPLE = [
   "clue": "Jo marškinėliai Nr. 11 iškelti „Cleveland Cavaliers“ arenoje.",
   "aka": [],
   "fame": 35,
+  "emoji": [
+   "🏀",
+   "📏",
+   "🇺🇸",
+   "🦶"
+  ],
   "credit": {
    "author": "Keith Allison",
    "license": "CC BY-SA 2.0",
@@ -1575,6 +2248,12 @@ window.PEOPLE = [
   "clue": "Centras, NBA karjerą pradėjęs „Toronto Raptors“ klube.",
   "aka": [],
   "fame": 36,
+  "emoji": [
+   "🏀",
+   "📏",
+   "🍁",
+   "🦖"
+  ],
   "credit": {
    "author": "User:Zafer",
    "license": "CC BY-SA 4.0",
@@ -1599,6 +2278,12 @@ window.PEOPLE = [
   "clue": "Legendinio krepšininko sūnus, „Sacramento Kings“ žvaigždė.",
   "aka": [],
   "fame": 36,
+  "emoji": [
+   "🏀",
+   "👨‍👦",
+   "👑",
+   "⭐"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1643,6 +2328,12 @@ window.PEOPLE = [
   "clue": "Pirmasis ne NBA žaidėjas, dalyvavęs NBA tritaškių konkurse.",
   "aka": [],
   "fame": 31,
+  "emoji": [
+   "🏀",
+   "🎯",
+   "🥇",
+   "📋"
+  ],
   "credit": {
    "author": "Sandro Halank, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
@@ -1667,6 +2358,12 @@ window.PEOPLE = [
   "clue": "JAV gimęs lietuvis, „Chicago Bulls“ žaidėjas.",
   "aka": [],
   "fame": 13,
+  "emoji": [
+   "🏀",
+   "🇺🇸",
+   "🐂",
+   "🆕"
+  ],
   "credit": {
    "author": "Brady Saylor",
    "license": "CC BY-SA 4.0",
@@ -1691,6 +2388,12 @@ window.PEOPLE = [
   "clue": "Būdama 15 metų tapo olimpine čempione Londone.",
   "aka": [],
   "fame": 48,
+  "emoji": [
+   "🏊‍♀️",
+   "🇬🇧",
+   "🥇",
+   "1️⃣5️⃣"
+  ],
   "credit": {
    "author": "nrcphotos",
    "license": "CC BY 2.0",
@@ -1716,6 +2419,12 @@ window.PEOPLE = [
   "clue": "Dukart olimpinis disko metimo čempionas.",
   "aka": [],
   "fame": 40,
+  "emoji": [
+   "🥏",
+   "🥇",
+   "🥇",
+   "👨‍👦"
+  ],
   "credit": {
    "author": "Radosław Pawłowski, Poland",
    "license": "CC BY-SA 3.0",
@@ -1740,6 +2449,12 @@ window.PEOPLE = [
   "clue": "Disko metimo pasaulio rekordininkas, olimpinio čempiono sūnus.",
   "aka": [],
   "fame": 36,
+  "emoji": [
+   "🥏",
+   "👨‍👦",
+   "📏",
+   "🌍"
+  ],
   "credit": {
    "author": "Sandro Halank, Wikimedia Commons",
    "license": "CC BY-SA 4.0",
@@ -1764,6 +2479,12 @@ window.PEOPLE = [
   "clue": "Keturis kartus laimėjo „World's Strongest Man“.",
   "aka": [],
   "fame": 23,
+  "emoji": [
+   "💪",
+   "🏋️",
+   "🚚",
+   "🌍"
+  ],
   "credit": {
    "author": "Munsterbusiness.ie",
    "license": "CC BY 3.0",
@@ -1789,6 +2510,12 @@ window.PEOPLE = [
   "clue": "2012 m. olimpinė šiuolaikinės penkiakovės čempionė.",
   "aka": [],
   "fame": 33,
+  "emoji": [
+   "🤺",
+   "🏊‍♀️",
+   "🐎",
+   "🥇"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1838,6 +2565,12 @@ window.PEOPLE = [
   "clue": "Su FC Porto laimėjo UEFA Čempionų lygą.",
   "aka": [],
   "fame": 29,
+  "emoji": [
+   "⚽",
+   "🇵🇹",
+   "🏆",
+   "📋"
+  ],
   "credit": {
    "author": "Aykhan Zayedzadeh",
    "license": "CC BY-SA 4.0",
@@ -1862,6 +2595,12 @@ window.PEOPLE = [
   "clue": "Ilgametis Dakaro ralio dalyvis.",
   "aka": [],
   "fame": 4,
+  "emoji": [
+   "🏎️",
+   "🏜️",
+   "🚙",
+   "🏁"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -1911,6 +2650,12 @@ window.PEOPLE = [
   "clue": "Socialdemokratų lyderis, 2024–2025 m. ėjęs premjero pareigas.",
   "aka": [],
   "fame": 41,
+  "emoji": [
+   "🌹",
+   "🗳️",
+   "🏛️",
+   "🧑‍💼"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY 4.0",
@@ -1936,6 +2681,12 @@ window.PEOPLE = [
   "clue": "Partijos „Nemuno aušra“ pirmininkas.",
   "aka": [],
   "fame": 11,
+  "emoji": [
+   "⚖️",
+   "🏛️",
+   "🗳️",
+   "🌅"
+  ],
   "credit": {
    "author": "ArmanaviciusZalieckasDeividas",
    "license": "CC BY-SA 4.0",
@@ -1981,6 +2732,12 @@ window.PEOPLE = [
   "clue": "Laisvės partijos steigėja ir buvusi pirmininkė.",
   "aka": [],
   "fame": 15,
+  "emoji": [
+   "🏛️",
+   "💼",
+   "🌈",
+   "🗳️"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -2006,6 +2763,12 @@ window.PEOPLE = [
   "clue": "Buvusi vidaus reikalų ministrė.",
   "aka": [],
   "fame": 11,
+  "emoji": [
+   "🏛️",
+   "👮",
+   "🛂",
+   "🗳️"
+  ],
   "credit": {
    "author": "Unknown authorUnknown author",
    "license": "GFDL",
@@ -2032,6 +2795,12 @@ window.PEOPLE = [
   "clue": "Sostinės meras, 2011 m. šarvuočiu pervažiavęs netvarkingai pastatytą automobilį.",
   "aka": [],
   "fame": 10,
+  "emoji": [
+   "🏙️",
+   "📰",
+   "🚗",
+   "🪖"
+  ],
   "credit": {
    "author": "Alma Pater",
    "license": "CC BY-SA 3.0",
@@ -2057,6 +2826,12 @@ window.PEOPLE = [
   "clue": "„Vičiūnų“ grupės įkūrėjas, tapęs Kauno meru.",
   "aka": [],
   "fame": 7,
+  "emoji": [
+   "🏙️",
+   "💼",
+   "🦀",
+   "🏛️"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -2182,6 +2957,12 @@ window.PEOPLE = [
   "clue": "Užsienio reikalų ministras 2012–2020 m.",
   "aka": [],
   "fame": 17,
+  "emoji": [
+   "🏛️",
+   "🌍",
+   "🐦",
+   "🛡️"
+  ],
   "credit": {
    "author": "Olaf Kosinsky",
    "license": "CC BY-SA 3.0",
@@ -2208,6 +2989,12 @@ window.PEOPLE = [
   "clue": "Gydytojas, sveikatos apsaugos ministras, kovojęs su alkoholio vartojimu.",
   "aka": [],
   "fame": 7,
+  "emoji": [
+   "🩺",
+   "🏛️",
+   "🚫",
+   "🍺"
+  ],
   "credit": {
    "author": "EU2017EE Estonian Presidency",
    "license": "CC BY 2.0",
@@ -2234,6 +3021,12 @@ window.PEOPLE = [
   "clue": "Istorikas, 2020–2024 m. krašto apsaugos ministras.",
   "aka": [],
   "fame": 11,
+  "emoji": [
+   "📚",
+   "🏛️",
+   "🛡️",
+   "🗂️"
+  ],
   "credit": {
    "author": "U.S. Secretary of Defense",
    "license": "CC BY 2.0",
@@ -2259,6 +3052,12 @@ window.PEOPLE = [
   "clue": "Teisininkas, 2024 m. prezidento rinkimuose užėmęs trečią vietą.",
   "aka": [],
   "fame": 6,
+  "emoji": [
+   "⚖️",
+   "🎓",
+   "🗳️",
+   "3️⃣"
+  ],
   "credit": {
    "author": "Augustas Didžgalvis",
    "license": "CC BY-SA 4.0",
@@ -2285,6 +3084,12 @@ window.PEOPLE = [
   "clue": "Gydytojas, trečiasis prezidentas, nuverstas 1926 m. perversmo metu.",
   "aka": [],
   "fame": 38,
+  "emoji": [
+   "🩺",
+   "🏛️",
+   "3️⃣",
+   "🇺🇸"
+  ],
   "credit": {
    "author": "unknown (added by arz)",
    "license": "Public domain",
@@ -2309,6 +3114,12 @@ window.PEOPLE = [
   "clue": "Antrasis Lietuvos prezidentas, agronomas, išgyvenęs Sibiro lagerius.",
   "aka": [],
   "fame": 36,
+  "emoji": [
+   "🌾",
+   "🏛️",
+   "2️⃣",
+   "❄️"
+  ],
   "credit": {
    "author": "nežinomas",
    "license": "CC BY-SA 2.5",
@@ -2334,6 +3145,12 @@ window.PEOPLE = [
   "clue": "„Achemos grupės“ vadovas, trumpai buvęs ministru pirmininku.",
   "aka": [],
   "fame": 22,
+  "emoji": [
+   "💼",
+   "🧪",
+   "🏛️",
+   "💰"
+  ],
   "credit": {
    "author": "Kusurija",
    "license": "CC BY-SA 3.0",
@@ -2359,11 +3176,31 @@ window.PEOPLE = [
   "clue": "Pirmasis Lietuvos istoriją parašęs lietuvių kalba.",
   "aka": [],
   "fame": 23,
+  "emoji": [
+   "📜",
+   "🏰",
+   "🌳",
+   "✍️"
+  ],
   "credit": {
    "author": "Jonas Zenkevičius / Jan Zienkiewicz (1825-1888)",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3ASimonas_Daukantas.png"
-  }
+  },
+  "works": [
+   [
+    "Istorija žemaitiška",
+    "istorija"
+   ],
+   [
+    "Darbai senųjų lietuvių ir žemaičių",
+    "istorija"
+   ],
+   [
+    "Būdas senovės lietuvių, kalnėnų ir žemaičių",
+    "istorija"
+   ]
+  ]
  },
  {
   "id": "Q294136",
@@ -2384,6 +3221,12 @@ window.PEOPLE = [
   "clue": "1831 m. sukilimo dalyvė, vadinama lietuviškąja Žana d'Ark.",
   "aka": [],
   "fame": 65,
+  "emoji": [
+   "👩",
+   "🐎",
+   "⚔️",
+   "🇵🇱"
+  ],
   "credit": {
    "author": "Józef Straszewicz",
    "license": "Public domain",
@@ -2411,11 +3254,27 @@ window.PEOPLE = [
    "Daumantas"
   ],
   "fame": 7,
+  "emoji": [
+   "🌲",
+   "🎖️",
+   "✍️",
+   "📖"
+  ],
   "credit": {
    "author": "Genocido aukų muziejus",
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3ALuk%C5%A1a_Juozas_%28surname_Daumantas%2C_Vytis%2C_Juodis%2C_Skirmantas%2C_Skraj%C5%ABnas%29.jpg"
-  }
+  },
+  "works": [
+   [
+    "Partizanai",
+    "atsiminimai"
+   ],
+   [
+    "Partizanai už geležinės uždangos",
+    "atsiminimai"
+   ]
+  ]
  },
  {
   "id": "Q1376572",
@@ -2436,6 +3295,12 @@ window.PEOPLE = [
   "clue": "Kardinolas, sovietmečiu leidęs „Lietuvos Katalikų Bažnyčios kroniką“.",
   "aka": [],
   "fame": 23,
+  "emoji": [
+   "⛪",
+   "📰",
+   "⛓️",
+   "🔴"
+  ],
   "credit": {
    "author": "Juliux",
    "license": "CC BY-SA 3.0",
@@ -2463,11 +3328,27 @@ window.PEOPLE = [
    "Vilhelmas Storosta"
   ],
   "fame": 31,
+  "emoji": [
+   "🧘",
+   "🌱",
+   "📚",
+   "🔥"
+  ],
   "credit": {
    "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AVydunas.jpg"
-  }
+  },
+  "works": [
+   [
+    "Septyni šimtmečiai vokiečių ir lietuvių santykių",
+    "knyga"
+   ],
+   [
+    "Amžina ugnis",
+    "drama"
+   ]
+  ]
  },
  {
   "id": "Q462166",
@@ -2486,11 +3367,31 @@ window.PEOPLE = [
   "img": null,
   "clue": "Poetė, parašiusi poemą „Eglė žalčių karalienė“.",
   "aka": [],
-  "fame": 25
+  "fame": 25,
+  "emoji": [
+   "✍️",
+   "👩",
+   "🐎",
+   "🌸"
+  ],
+  "works": [
+   [
+    "Anksti rytą",
+    "eilėraščių rinkinys"
+   ],
+   [
+    "Diemedžiu žydėsiu",
+    "eilėraščių rinkinys"
+   ],
+   [
+    "Eglė žalčių karalienė",
+    "poema"
+   ]
+  ]
  },
  {
   "id": "Q1376466",
-  "name": "Jonas Biliūnas Marčiūs",
+  "name": "Jonas Biliūnas",
   "gender": "m",
   "field": "Literatūra",
   "roles": [
@@ -2505,7 +3406,25 @@ window.PEOPLE = [
   "img": null,
   "clue": "Lyrinės prozos pradininkas, apsakymo „Kliudžiau“ autorius.",
   "aka": [],
-  "fame": 13
+  "fame": 13,
+  "works": [
+   [
+    "Ubagas",
+    "apsakymas"
+   ],
+   [
+    "Laimės žiburys",
+    "apysaka"
+   ],
+   [
+    "Kliudžiau",
+    "apsakymas"
+   ],
+   [
+    "Liūdna pasaka",
+    "apysaka"
+   ]
+  ]
  },
  {
   "id": "Q1124485",
@@ -2527,7 +3446,21 @@ window.PEOPLE = [
   "aka": [
    "Putinas"
   ],
-  "fame": 11
+  "fame": 11,
+  "works": [
+   [
+    "Tarp dviejų aušrų",
+    "eilėraščių rinkinys"
+   ],
+   [
+    "Sukilėliai",
+    "romanas"
+   ],
+   [
+    "Altorių šešėly",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q571888",
@@ -2548,11 +3481,31 @@ window.PEOPLE = [
   "clue": "Parašė „Dievų mišką“ apie Štuthofo koncentracijos stovyklą.",
   "aka": [],
   "fame": 15,
+  "emoji": [
+   "✍️",
+   "⛓️",
+   "🌲",
+   "📖"
+  ],
   "credit": {
    "author": "Adomas Kliučinskis, uploaded by Rimantas Lazdynas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3ASruogaBalys.jpg"
-  }
+  },
+  "works": [
+   [
+    "Kazimieras Sapiega",
+    "drama"
+   ],
+   [
+    "Milžino paunksmė",
+    "drama"
+   ],
+   [
+    "Dievų miškas",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q570952",
@@ -2572,7 +3525,23 @@ window.PEOPLE = [
   "img": null,
   "clue": "Poemos „Anykščių šilelis“ autorius, vėliau Seinų vyskupas.",
   "aka": [],
-  "fame": 23
+  "fame": 23,
+  "emoji": [
+   "⛪",
+   "✍️",
+   "🌲",
+   "🪓"
+  ],
+  "works": [
+   [
+    "Kelionė Peterburkan",
+    "poema"
+   ],
+   [
+    "Anykščių šilelis",
+    "poema"
+   ]
+  ]
  },
  {
   "id": "Q1958817",
@@ -2595,11 +3564,27 @@ window.PEOPLE = [
    "Vaižgantas"
   ],
   "fame": 12,
+  "emoji": [
+   "⛪",
+   "✍️",
+   "👨‍👩‍👦",
+   "🌤️"
+  ],
   "credit": {
    "author": "Adomas Kliučinskis, uploaded by Rimantas Lazdynas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3ATumasVai%C5%BEgantasJ.jpg"
-  }
+  },
+  "works": [
+   [
+    "Pragiedruliai",
+    "romanas"
+   ],
+   [
+    "Dėdės ir dėdienės",
+    "apysaka"
+   ]
+  ]
  },
  {
   "id": "Q707346",
@@ -2621,7 +3606,27 @@ window.PEOPLE = [
   "aka": [
    "Vincas Krėvė-Mickevičius"
   ],
-  "fame": 21
+  "fame": 21,
+  "emoji": [
+   "✍️",
+   "🗡️",
+   "🏰",
+   "📜"
+  ],
+  "works": [
+   [
+    "Šarūnas",
+    "drama"
+   ],
+   [
+    "Dainavos šalies senų žmonių padavimai",
+    "padavimai"
+   ],
+   [
+    "Skirgaila",
+    "drama"
+   ]
+  ]
  },
  {
   "id": "Q459271",
@@ -2640,7 +3645,21 @@ window.PEOPLE = [
   "img": null,
   "clue": "Romano „Aukštujų Šimonių likimas“ autorė.",
   "aka": [],
-  "fame": 14
+  "fame": 14,
+  "works": [
+   [
+    "Pavasarių audroj",
+    "romanas"
+   ],
+   [
+    "Vilius Karalius",
+    "romanas"
+   ],
+   [
+    "Aukštujų Šimonių likimas",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q4993839",
@@ -2659,7 +3678,23 @@ window.PEOPLE = [
   "img": null,
   "clue": "JAV gimusi rašytoja, romano „Tarp pilkų debesų“ autorė.",
   "aka": [],
-  "fame": 19
+  "fame": 19,
+  "emoji": [
+   "✍️",
+   "🇺🇸",
+   "❄️",
+   "📚"
+  ],
+  "works": [
+   [
+    "Druska jūrai",
+    "romanas"
+   ],
+   [
+    "Tarp pilkų debesų",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q438597",
@@ -2684,7 +3719,21 @@ window.PEOPLE = [
    "author": "Kimodin",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3ASigitas_Parulskis.JPG"
-  }
+  },
+  "works": [
+   [
+    "Murmanti siena",
+    "romanas"
+   ],
+   [
+    "Tamsa ir partneriai",
+    "romanas"
+   ],
+   [
+    "Trys sekundės dangaus",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q383772",
@@ -2704,7 +3753,21 @@ window.PEOPLE = [
   "img": null,
   "clue": "Rašytoja, keliavusi po Tibetą, romano „Ragana ir lietus“ autorė.",
   "aka": [],
-  "fame": 29
+  "fame": 29,
+  "works": [
+   [
+    "Placebas",
+    "romanas"
+   ],
+   [
+    "Mėnulio vaikai",
+    "romanas"
+   ],
+   [
+    "Ragana ir lietus",
+    "romanas"
+   ]
+  ]
  },
  {
   "id": "Q12672095",
@@ -2763,7 +3826,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Biochemikas, vienas CRISPR genų redagavimo atradėjų.",
   "aka": [],
-  "fame": 9
+  "fame": 9,
+  "emoji": [
+   "🧬",
+   "🔬",
+   "✂️",
+   "🏆"
+  ]
  },
  {
   "id": "Q717629",
@@ -2840,7 +3909,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Mados dizaineris, kuriantis ir teatro kostiumus.",
   "aka": [],
-  "fame": 2
+  "fame": 2,
+  "emoji": [
+   "👗",
+   "✂️",
+   "🎨",
+   "💃"
+  ]
  },
  {
   "id": "Q2926088",
@@ -2859,7 +3934,23 @@ window.PEOPLE = [
   "img": null,
   "clue": "Kompozitorius, oratorijos „Paskutinės pagonių apeigos“ autorius.",
   "aka": [],
-  "fame": 16
+  "fame": 16,
+  "emoji": [
+   "🎼",
+   "🗿",
+   "🔥",
+   "🌳"
+  ],
+  "works": [
+   [
+    "Lokys",
+    "opera"
+   ],
+   [
+    "Paskutinės pagonių apeigos",
+    "oratorija"
+   ]
+  ]
  },
  {
   "id": "Q11201210",
@@ -2878,7 +3969,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Sopranas, išgarsėjusi Salomėjos vaidmeniu Zalcburgo festivalyje.",
   "aka": [],
-  "fame": 18
+  "fame": 18,
+  "emoji": [
+   "🎭",
+   "🎤",
+   "🇦🇲",
+   "🗡️"
+  ]
  },
  {
   "id": "Q2745408",
@@ -2919,7 +4016,17 @@ window.PEOPLE = [
   "img": null,
   "clue": "Kolumbijoje gimęs atlikėjas, grupės „InCulto“ lyderis.",
   "aka": [],
-  "fame": 4
+  "fame": 4,
+  "works": [
+   [
+    "Eastern European Funk",
+    "daina"
+   ],
+   [
+    "InCulto",
+    "grupė"
+   ]
+  ]
  },
  {
   "id": "Q1388171",
@@ -2938,7 +4045,19 @@ window.PEOPLE = [
   "img": null,
   "clue": "2013 m. „Eurovizijoje“ dainavo „Something“.",
   "aka": [],
-  "fame": 31
+  "fame": 31,
+  "emoji": [
+   "🎤",
+   "🎸",
+   "🇪🇺",
+   "2️⃣0️⃣1️⃣3️⃣"
+  ],
+  "works": [
+   [
+    "Something",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q110655487",
@@ -2960,7 +4079,19 @@ window.PEOPLE = [
   "aka": [
    "Monika Liubinaitė"
   ],
-  "fame": 29
+  "fame": 29,
+  "emoji": [
+   "🎤",
+   "🇪🇺",
+   "💇‍♀️",
+   "🎞️"
+  ],
+  "works": [
+   [
+    "Sentimentai",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q85640258",
@@ -2980,7 +4111,23 @@ window.PEOPLE = [
   "img": null,
   "clue": "Grupės „The Roop“ solistas („Discoteque“).",
   "aka": [],
-  "fame": 3
+  "fame": 3,
+  "emoji": [
+   "🎤",
+   "🕺",
+   "🇪🇺",
+   "🔥"
+  ],
+  "works": [
+   [
+    "On Fire",
+    "daina"
+   ],
+   [
+    "Discoteque",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q359556",
@@ -3002,7 +4149,19 @@ window.PEOPLE = [
   "aka": [
    "Dmitrijus Šavrovas"
   ],
-  "fame": 23
+  "fame": 23,
+  "emoji": [
+   "🎤",
+   "🎹",
+   "🇪🇺",
+   "❤️"
+  ],
+  "works": [
+   [
+    "Love",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q410210",
@@ -3021,7 +4180,19 @@ window.PEOPLE = [
   "img": null,
   "clue": "1999 m. „Eurovizijoje“ žemaitiškai dainavo „Strazdas“.",
   "aka": [],
-  "fame": 18
+  "fame": 18,
+  "emoji": [
+   "🎤",
+   "🇪🇺",
+   "🐦",
+   "🌳"
+  ],
+  "works": [
+   [
+    "Strazdas",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q1342090",
@@ -3041,7 +4212,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Pirmasis Lietuvos atstovas „Eurovizijoje“ (1994).",
   "aka": [],
-  "fame": 15
+  "fame": 15,
+  "works": [
+   [
+    "Lopšinė mylimai",
+    "daina"
+   ]
+  ]
  },
  {
   "id": "Q86003152",
@@ -3084,7 +4261,19 @@ window.PEOPLE = [
    "Marijus Adomaitis",
    "Mario Basanov"
   ],
-  "fame": 4
+  "fame": 4,
+  "emoji": [
+   "🎧",
+   "🎛️",
+   "🐘",
+   "🇬🇧"
+  ],
+  "works": [
+   [
+    "Walking with Elephants",
+    "kūrinys"
+   ]
+  ]
  },
  {
   "id": "Q12340927",
@@ -3388,7 +4577,21 @@ window.PEOPLE = [
   "img": null,
   "clue": "Filmų „Gražuolė“ ir „Velnio nuotaka“ režisierius.",
   "aka": [],
-  "fame": 7
+  "fame": 7,
+  "works": [
+   [
+    "Velnio nuotaka",
+    "filmas"
+   ],
+   [
+    "Paskutinė atostogų diena",
+    "filmas"
+   ],
+   [
+    "Gražuolė",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q348537",
@@ -3407,7 +4610,23 @@ window.PEOPLE = [
   "img": null,
   "clue": "Filmo „Niekas nenorėjo mirti“ režisierius.",
   "aka": [],
-  "fame": 17
+  "fame": 17,
+  "emoji": [
+   "🎬",
+   "🌲",
+   "🔫",
+   "💀"
+  ],
+  "works": [
+   [
+    "Adomas nori būti žmogumi",
+    "filmas"
+   ],
+   [
+    "Niekas nenorėjo mirti",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q694971",
@@ -3445,7 +4664,21 @@ window.PEOPLE = [
   "img": null,
   "clue": "Kino režisierius, nuo 8-ojo dešimtmečio kuriantis vaidybinius filmus.",
   "aka": [],
-  "fame": 9
+  "fame": 9,
+  "works": [
+   [
+    "Dievų miškas",
+    "filmas"
+   ],
+   [
+    "Vilko dantų karoliai",
+    "filmas"
+   ],
+   [
+    "Moteris ir keturi jos vyrai",
+    "filmas"
+   ]
+  ]
  },
  {
   "id": "Q4102578",
@@ -3698,7 +4931,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "2017 m. pasaulio disko metimo čempionas.",
   "aka": [],
-  "fame": 28
+  "fame": 28,
+  "emoji": [
+   "🥏",
+   "🥇",
+   "🌍",
+   "2️⃣0️⃣1️⃣7️⃣"
+  ]
  },
  {
   "id": "Q242117",
@@ -3717,7 +4956,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Septynkovininkė, 2004 m. Atėnų olimpinė vicečempionė.",
   "aka": [],
-  "fame": 24
+  "fame": 24,
+  "emoji": [
+   "🏃‍♀️",
+   "7️⃣",
+   "🥈",
+   "🏅"
+  ]
  },
  {
   "id": "Q14404741",
@@ -3755,7 +5000,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Irkluotojas, daugkartinis Europos čempionas.",
   "aka": [],
-  "fame": 20
+  "fame": 20,
+  "emoji": [
+   "🚣",
+   "🌊",
+   "💪",
+   "🥈"
+  ]
  },
  {
   "id": "Q44125",
@@ -3774,7 +5025,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "1998 m. pasaulio plento čempionė, 2000 m. olimpinė prizininkė.",
   "aka": [],
-  "fame": 20
+  "fame": 20,
+  "emoji": [
+   "🚴‍♀️",
+   "🌍",
+   "🏆",
+   "🥉"
+  ]
  },
  {
   "id": "Q1159277",
@@ -3794,7 +5051,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Pirmasis Lietuvos olimpinis čempionas (1968, boksas).",
   "aka": [],
-  "fame": 16
+  "fame": 16,
+  "emoji": [
+   "🥊",
+   "🥇",
+   "🇲🇽",
+   "1️⃣9️⃣6️⃣8️⃣"
+  ]
  },
  {
   "id": "Q20893948",
@@ -3813,7 +5076,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Profesionalus boksininkas, WBA pasaulio čempionas.",
   "aka": [],
-  "fame": 12
+  "fame": 12,
+  "emoji": [
+   "🥊",
+   "🇺🇸",
+   "🏆",
+   "💥"
+  ]
  },
  {
   "id": "Q971513",
@@ -3834,7 +5103,13 @@ window.PEOPLE = [
   "aka": [
    "Aleksandr Kazakevič"
   ],
-  "fame": 17
+  "fame": 17,
+  "emoji": [
+   "🤼",
+   "🥇",
+   "🇰🇷",
+   "1️⃣9️⃣8️⃣8️⃣"
+  ]
  },
  {
   "id": "Q952007",
@@ -3853,7 +5128,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Šoko ant ledo poroje su žmona – pasaulio čempionato bronza.",
   "aka": [],
-  "fame": 15
+  "fame": 15,
+  "emoji": [
+   "⛸️",
+   "👨",
+   "👫",
+   "🕺"
+  ]
  },
  {
   "id": "Q270327",
@@ -3872,7 +5153,13 @@ window.PEOPLE = [
   "img": null,
   "clue": "Maskvoje gimusi šokėja ant ledo, su vyru atstovavusi Lietuvai.",
   "aka": [],
-  "fame": 18
+  "fame": 18,
+  "emoji": [
+   "⛸️",
+   "👩",
+   "👫",
+   "🇷🇺"
+  ]
  },
  {
   "id": "Q118847991",
@@ -3894,7 +5181,13 @@ window.PEOPLE = [
    "Nicka",
    "B-Girl Nicka"
   ],
-  "fame": 19
+  "fame": 19,
+  "emoji": [
+   "💃",
+   "🎧",
+   "🔄",
+   "🥈"
+  ]
  },
  {
   "id": "Q503216",

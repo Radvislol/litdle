@@ -1,13 +1,25 @@
-/* Litdle – guess the daily Lithuanian. No build step, no dependencies. */
+/* Litdle: guess the daily Lithuanian. No build step, no dependencies. */
 (() => {
   "use strict";
 
   // ---------- config ----------
   const EPOCH = "2026-12-10";       // puzzle #1
-  const SHUFFLE_SEED = 20261548;    // changing this reshuffles every future day
-  const HINT_AT = { clue: 4, initials: 8, photo: 12 }; // guesses before each hint unlocks
-  const CLOSE_YEARS = 5;            // birth years this close turn orange
+  const SHUFFLE_SEED = 20261548;    // fallback order for days past the end of js/schedule.js
+  const HINT_AT = { clue: 4, initials: 8, photo: 12 }; // classic: guesses before each hint unlocks
+  const EXTRA_AT = { field: 5, clue: 8 };               // emoji, works, photo: misses before these show
+  const PIXELS = [6, 9, 13, 19, 28, 42];                // photo: columns of pixels after 0, 1, 2… misses
+  const CLOSE_YEARS = 5;            // birth years this close turn yellow
   const TZ = "Europe/Vilnius";
+
+  // Modes. "store" and "stats" keep the keys earlier versions used, so nobody loses a streak.
+  const MODES = {
+    classic: { label: "Klasika", title: "Kas šiandien slepiasi?", store: "daily", stats: "stats", share: "Litdle" },
+    emoji: { label: "Emoji", title: "Kas slepiasi už šių emoji?", store: "day:emoji", stats: "stats:emoji", share: "Litdle Emoji", pool: p => p.emoji && p.emoji.length },
+    works: { label: "Kūriniai", title: "Kieno šie kūriniai?", store: "day:works", stats: "stats:works", share: "Litdle Kūriniai", pool: p => p.works && p.works.length },
+    photo: { label: "Nuotrauka", title: "Kas šioje nuotraukoje?", store: "day:photo", stats: "stats:photo", share: "Litdle Nuotrauka", pool: p => p.img },
+    endless: { label: "Begalinis", store: "endless" },
+  };
+  const DAILY = ["classic", "emoji", "works", "photo"];
 
   // role key -> [masculine, feminine] label
   const ROLES = {
@@ -36,6 +48,7 @@
     skater: ["Šokėjas ant ledo", "Šokėja ant ledo"], dancer: ["Šokėjas", "Šokėja"], violinist: ["Smuikininkas", "Smuikininkė"],
   };
   const COUNTRY_SHORT = { "Jungtinės Amerikos Valstijos": "JAV" };
+  const MONTHS = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio", "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"];
 
   // ---------- data ----------
   const PEOPLE = window.PEOPLE.slice().sort((a, b) => a.id.localeCompare(b.id));
@@ -48,9 +61,7 @@
   // "Best-known" = top half by number of Wikipedia language editions (fame), used by endless mode.
   const FAME_CUT = (() => { const f = PEOPLE.map(p => p.fame || 0).sort((a, b) => b - a); return f[Math.floor(f.length / 2)] || 0; })();
   const isKnown = p => (p.fame || 0) >= FAME_CUT;
-
-  // Endless-mode filter chips: only fields big enough to play several rounds in.
-  const MIN_FIELD = 5;
+  const MIN_FIELD = 5; // endless filter chips only for fields big enough to play several rounds in
   const FIELDS = [...new Set(PEOPLE.map(p => p.field))]
     .filter(f => PEOPLE.filter(p => p.field === f).length >= MIN_FIELD)
     .sort((a, b) => a.localeCompare(b, "lt"));
@@ -71,7 +82,7 @@
   };
   const guessesWord = n => plural(n, "spėjimas", "spėjimai", "spėjimų");
   const guessesWordAcc = n => plural(n, "spėjimą", "spėjimus", "spėjimų");
-  const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const missesGen = n => plural(n, "klaidos", "klaidų", "klaidų"); // after "po": po 1 klaidos, po 5 klaidų
 
   function vilniusParts(d = new Date()) {
     const f = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
@@ -81,6 +92,7 @@
   }
   const utc = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
   const dayNumber = iso => Math.round((utc(iso) - utc(EPOCH)) / 864e5);
+  const ltDate = iso => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8)} d.`;
 
   function mulberry32(a) {
     return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -101,12 +113,22 @@
     }
     return a;
   }
-  // Fixed shuffled order; day N takes the Nth person, so nobody repeats until everyone has had a turn.
-  const ORDER = shuffle(PEOPLE.map(p => p.id), mulberry32(SHUFFLE_SEED));
-  // Daily answers come from js/schedule.js (fixed in advance, so adding people never changes past days).
-  // Days beyond the schedule fall back to the seeded shuffle.
-  const SCHED = (window.SCHEDULE && window.SCHEDULE.epoch === EPOCH ? window.SCHEDULE.ids : []);
-  const targetForDay = n => BY_ID[SCHED[n]] || BY_ID[ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length]];
+
+  // Daily answers come from js/schedule.js, fixed in advance so adding people never changes past days.
+  // Days beyond the schedule fall back to a seeded shuffle of the mode's pool.
+  const SCHEDULE = window.SCHEDULE && window.SCHEDULE.epoch === EPOCH ? window.SCHEDULE : { ids: [], modes: {} };
+  const fallback = {};
+  function targetFor(m, n) {
+    const info = MODES[m], list = m === "classic" ? SCHEDULE.ids : (SCHEDULE.modes || {})[m] || [];
+    const p = BY_ID[list[n]];
+    if (p && (!info.pool || info.pool(p))) return p;
+    if (!fallback[m]) {
+      const pool = PEOPLE.filter(x => !info.pool || info.pool(x)).map(x => x.id);
+      fallback[m] = shuffle(pool, mulberry32(SHUFFLE_SEED + DAILY.indexOf(m)));
+    }
+    const o = fallback[m];
+    return BY_ID[o[((n % o.length) + o.length) % o.length]];
+  }
 
   function age(p) {
     if (p.died) return null;
@@ -116,7 +138,7 @@
     return a;
   }
 
-  // ---------- comparison ----------
+  // ---------- comparison (classic) ----------
   function compare(g, t) {
     const gr = new Set(g.roles), tr = new Set(t.roles);
     const shared = [...gr].filter(r => tr.has(r)).length;
@@ -137,21 +159,22 @@
   }
 
   // ---------- state ----------
-  // A round: { target, guesses: [ids], won, gaveUp, hint: null | "clue" | "initials" }.
-  // Everything shown on screen is derived from the round, so a new round can never inherit old hints.
-  let mode = "daily";
+  // A round: { target, guesses: [ids], won, gaveUp, hint }. Everything on screen is derived from it,
+  // so a new round can never inherit an old one's hints.
+  let mode = "classic";
   let today = vilniusParts().date;
   let state;
 
+  function savedDaily(m) {
+    const n = dayNumber(today), target = targetFor(m, n);
+    const saved = store.get(MODES[m].store, null);
+    return saved && saved.day === today && saved.target === target.id ? saved : null;
+  }
   function loadState() {
     today = vilniusParts().date;
-    if (mode === "daily") {
-      const n = dayNumber(today);
-      const target = targetForDay(n);
-      const saved = store.get("daily", null);
-      state = saved && saved.day === today && saved.target === target.id
-        ? { ...saved, target }
-        : { day: today, target, guesses: [], won: false, hint: null };
+    if (mode !== "endless") {
+      const n = dayNumber(today), target = targetFor(mode, n), saved = savedDaily(mode);
+      state = saved ? { ...saved, target } : { day: today, target, guesses: [], won: false, hint: null };
       state.number = n + 1;
     } else {
       const saved = store.get("endless", null);
@@ -161,23 +184,25 @@
     state.hint ??= null;
   }
   function saveState() {
-    store.set(mode, { ...state, target: state.target.id });
+    store.set(MODES[mode].store, { ...state, target: state.target.id });
   }
+  const misses = () => state.guesses.filter(id => id !== state.target.id).length;
+  const isDone = () => state.won || state.gaveUp;
 
-  // Endless mode deals from a shuffled deck: every person (in the chosen field) comes up once
-  // before anyone repeats, today's daily answer is never dealt, and a new deck never starts
-  // with the person you just played.
+  // Endless mode deals from a shuffled deck: everyone in the chosen field comes up once before anyone
+  // repeats, today's classic answer is never dealt, and a new deck never starts with the last person.
   function endlessFilter() { const f = store.get("endlessFilter", "all"); return FIELDS.includes(f) ? f : "all"; }
   function endlessLevel() { return store.get("endlessLevel", "known") === "all" ? "all" : "known"; }
   const inEndlessPool = (p, filter = endlessFilter(), level = endlessLevel()) =>
     (filter === "all" || p.field === filter) && (level === "all" || isKnown(p));
   function drawEndless(prevId) {
     const filter = endlessFilter(), level = endlessLevel(), key = filter + "|" + level;
-    const dailyId = targetForDay(dayNumber(today)).id;
+    const dailyId = targetFor("classic", dayNumber(today)).id;
     let pool = PEOPLE.filter(p => inEndlessPool(p) && p.id !== dailyId).map(p => p.id);
     if (!pool.length) pool = PEOPLE.filter(p => inEndlessPool(p)).map(p => p.id);
+    if (!pool.length) pool = PEOPLE.filter(p => inEndlessPool(p, filter, "all")).map(p => p.id); // no well-known people in this field
     if (!pool.length) pool = PEOPLE.map(p => p.id);
-    let deck = store.get("endlessDeck", null);
+    const deck = store.get("endlessDeck", null);
     const valid = deck && deck.filter === key && Array.isArray(deck.ids);
     let ids = valid ? deck.ids.filter(id => pool.includes(id) && id !== prevId) : [];
     if (!ids.length) {
@@ -201,14 +226,14 @@
   // ---------- stats ----------
   const blankStats = () => ({ played: 0, won: 0, streak: 0, maxStreak: 0, lastWin: null, dist: {} });
   function recordDailyWin() {
-    const st = store.get("stats", blankStats());
+    const key = MODES[mode].stats, st = store.get(key, blankStats());
     st.played++; st.won++;
     st.streak = st.lastWin != null && dayNumber(st.lastWin) === dayNumber(today) - 1 ? st.streak + 1 : 1;
     st.maxStreak = Math.max(st.maxStreak, st.streak);
     st.lastWin = today;
     const k = Math.min(state.guesses.length, 10);
     st.dist[k] = (st.dist[k] || 0) + 1;
-    store.set("stats", st);
+    store.set(key, st);
   }
   function recordEndless(won) {
     const st = store.get("statsEndless", { played: 0, won: 0, guesses: 0, best: null });
@@ -220,38 +245,47 @@
     store.set("statsEndless", st);
   }
   function renderStats() {
-    const st = store.get("stats", blankStats());
-    const streak = st.lastWin && dayNumber(today) - dayNumber(st.lastWin) <= 1 ? st.streak : 0;
-    const total = Object.entries(st.dist).reduce((s, [k, v]) => s + k * v, 0);
-    const tiles = list => list.map(([v, l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join("");
-    $("#stats").innerHTML = tiles([
-      [st.won, "Atspėta"], [st.won ? (total / st.won).toFixed(1) : "–", "Vid. spėjimų"], [streak, "Serija"], [st.maxStreak, "Geriausia serija"],
-    ]);
+    const rows = DAILY.map(m => {
+      const st = store.get(MODES[m].stats, blankStats());
+      const streak = st.lastWin && dayNumber(today) - dayNumber(st.lastWin) <= 1 ? st.streak : 0;
+      const total = Object.entries(st.dist).reduce((s, [k, v]) => s + k * v, 0);
+      return `<tr><td>${MODES[m].label}</td><td>${st.won}</td><td>${st.won ? (total / st.won).toFixed(1) : "–"}</td><td>${streak}</td><td>${st.maxStreak}</td></tr>`;
+    }).join("");
+    $("#stats").innerHTML = `<thead><tr><th></th><th>Atspėta</th><th>Vidutiniškai spėjimų</th><th>Serija</th><th>Geriausia serija</th></tr></thead><tbody>${rows}</tbody>`;
+    const dm = DAILY.includes(mode) ? mode : "classic";
+    const st = store.get(MODES[dm].stats, blankStats());
+    $("#dist-title").textContent = `${MODES[dm].label}: per kiek spėjimų`;
     const max = Math.max(1, ...Object.values(st.dist));
-    const todayK = mode === "daily" && state.won ? Math.min(state.guesses.length, 10) : null;
+    const todayK = mode === dm && state.won ? Math.min(state.guesses.length, 10) : null;
     $("#dist").innerHTML = Array.from({ length: 10 }, (_, i) => i + 1).map(k => {
       const v = st.dist[k] || 0;
-      return `<div class="bar${k === todayK ? " today" : ""}"><span>${k === 10 ? "10+" : k}</span><i style="width:${Math.max(8, v / max * 100)}%">${v}</i></div>`;
+      return `<div class="bar${k === todayK ? " today" : ""}"><span>${k === 10 ? "10+" : k}</span><i style="width:${Math.max(6, v / max * 100)}%">${v}</i></div>`;
     }).join("");
     const se = store.get("statsEndless", { played: 0, won: 0, guesses: 0, best: null });
-    $("#stats-endless").innerHTML = tiles([
-      [se.played, "Sužaista"], [se.won, "Atspėta"], [se.won ? (se.guesses / se.won).toFixed(1) : "–", "Vid. spėjimų"], [se.best ?? "–", "Geriausias"],
-    ]);
+    $("#stats-endless").textContent = se.played
+      ? `Sužaista ${se.played}, atspėta ${se.won}${se.won ? `, vidutiniškai ${(se.guesses / se.won).toFixed(1)} spėjimo, geriausiai per ${se.best}` : ""}.`
+      : "Dar nežaidei.";
   }
 
-  // ---------- rendering ----------
-  function avatar(p, cls = "avatar") {
+  // ---------- shared pieces ----------
+  function avatar(p, cls = "avatar", photo = true) {
     const initials = p.name.split(/[\s-]+/).filter(w => /^\p{Lu}/u.test(w)).slice(0, 2).map(w => w[0]).join("");
     const box = el("div", cls, esc(initials));
-    if (p.img) {
+    if (p.img && photo) {
       const img = new Image();
       img.alt = ""; img.decoding = "async"; img.src = p.img;
       img.onload = () => { box.textContent = ""; box.appendChild(img); };
     }
     return box;
   }
+  function maskName(name) {
+    return name.split(" ").map(w => w.split("-").map(part =>
+      [...part].map((ch, i) => (i === 0 ? ch : /\p{L}/u.test(ch) ? "_" : ch)).join("")
+    ).join("-")).join(" ");
+  }
 
-  // At most 3 roles fit in a card; the rest go behind "+N" (all are listed in the tooltip).
+  // ---------- classic board ----------
+  // At most 3 roles fit in a tile; the rest go behind "+N" (all are listed in the tooltip).
   function rolesHtml(g, f) {
     const labels = g.roles.map(k => (ROLES[k] || [k, k])[f]);
     const more = labels.length > 3 ? ` <span class="more">+${labels.length - 3}</span>` : "";
@@ -274,52 +308,127 @@
       [c.gender, lbl("Lytis") + (f ? "Moteris" : "Vyras")],
       [c.field, lbl("Sritis") + esc(g.field)],
       [c.roles, lbl("Veikla") + rolesHtml(g, f)],
-      [c.born, lbl("Gimė") + `<b>${g.born}</b>${c.dir ? `<span class="arrow" aria-label="${c.dir === "up" ? "vėliau" : "anksčiau"}">${c.dir === "up" ? "↑" : "↓"}</span>` : ""}<small>${a != null ? a + " m." : "✝ " + g.died}</small>`],
+      [c.born, lbl("Gimė") + `<b>${g.born}${c.dir ? ` <span class="arrow" aria-label="${c.dir === "up" ? "vėliau" : "anksčiau"}">${c.dir === "up" ? "↑" : "↓"}</span>` : ""}</b><small>${a != null ? a + " m." : "mirė " + g.died}</small>`],
       [c.place, lbl("Gimtinė") + `${esc(g.place)}<small>${esc(placeSub(g))}</small>`],
       [c.status, lbl("Statusas") + (g.died ? (f ? "Mirusi" : "Miręs") : (f ? "Gyva" : "Gyvas"))],
     ];
     cells.forEach((x, i) => {
       const cell = x instanceof Element ? x : el("div", "cell " + x[0], x[1]);
-      if (animate) { cell.classList.add("reveal"); cell.style.animationDelay = `${i * 0.12}s`; }
+      if (animate) { cell.classList.add("reveal"); cell.style.animationDelay = `${i * 0.1}s`; }
       r.appendChild(cell);
     });
     return r;
   }
 
-  function maskName(name) {
-    return name.split(" ").map(w => w.split("-").map(part =>
-      [...part].map((ch, i) => (i === 0 ? ch : /\p{L}/u.test(ch) ? "_" : ch)).join("")
-    ).join("-")).join(" ");
-  }
-
   function renderHints() {
-    const n = state.guesses.length, done = state.won || state.gaveUp;
-    document.querySelectorAll(".hint").forEach(btn => {
+    const box = $("#hints");
+    box.hidden = !(mode === "classic" || mode === "endless");
+    if (box.hidden) return;
+    const n = state.guesses.length, done = isDone();
+    box.querySelectorAll(".hint").forEach(btn => {
       const at = HINT_AT[btn.dataset.hint], left = at - n;
       btn.disabled = left > 0 && !done;
       btn.classList.toggle("open", state.hint === btn.dataset.hint);
+      btn.setAttribute("aria-expanded", state.hint === btn.dataset.hint);
       btn.querySelector(".hint-sub").textContent = btn.disabled ? `dar ${left} ${guessesWord(left)}` : state.hint === btn.dataset.hint ? "Slėpti" : "Rodyti";
       btn.querySelector(".hint-bar i").style.width = `${Math.min(100, n / at * 100)}%`;
     });
-    const box = $("#hint-text"), t = state.target;
-    box.hidden = !state.hint;
-    if (state.hint === "clue") box.textContent = t.clue;
-    else if (state.hint === "initials") box.innerHTML = `<code>${esc(maskName(t.name))}</code>`;
+    const text = $("#hint-text"), t = state.target;
+    text.hidden = !state.hint;
+    text.textContent = "";
+    if (state.hint === "clue") text.textContent = t.clue;
+    else if (state.hint === "initials") text.innerHTML = `<code>${esc(maskName(t.name))}</code>`;
     else if (state.hint === "photo") {
-      box.textContent = "";
       if (t.img) {
         // the photo sharpens a little with every guess after it unlocks
         const blur = Math.max(4, 16 - (n - HINT_AT.photo) * 2);
         const fig = el("div", "blur-photo");
-        const img = new Image(); img.alt = "Užuomina: sulieta nuotrauka"; img.src = t.img; img.style.filter = `blur(${blur}px) grayscale(.3)`;
+        const img = new Image(); img.alt = "Sulieta nuotrauka"; img.src = t.img; img.style.filter = `blur(${blur}px)`;
         fig.appendChild(img);
-        box.appendChild(fig);
-        box.appendChild(el("small", null, "Su kiekvienu spėjimu nuotrauka ryškėja."));
+        text.appendChild(fig);
+        text.appendChild(el("small", null, "Su kiekvienu spėjimu nuotrauka ryškėja."));
       } else {
-        box.textContent = `Nuotraukos neturime, bet štai dar viena užuomina: gimė ${t.place}${t.region ? ` (${t.region} apskr.)` : ""}.`;
+        text.textContent = `Nuotraukos neturime, tad kita užuomina: gimė ${t.place}${t.region ? ` (${t.region} apskr.)` : ""}.`;
       }
     }
-    else box.textContent = "";
+  }
+
+  // ---------- emoji, works, photo ----------
+  let lastShown = { key: null, n: 0 }; // to animate only what has just opened
+
+  function extrasHtml() {
+    const m = misses(), done = isDone(), t = state.target;
+    const line = (at, label, value) => {
+      const open = done || m >= at;
+      return `<li class="${open ? "open" : ""}">${label}: ${open ? `<b>${esc(value)}</b>` : `atsivers po ${at} ${missesGen(at)}`}</li>`;
+    };
+    return `<ul class="extras">${line(EXTRA_AT.field, "Sritis", t.field)}${line(EXTRA_AT.clue, "Užuomina", t.clue)}</ul>`;
+  }
+
+  function renderStage() {
+    const stage = $("#stage");
+    stage.hidden = !(mode === "emoji" || mode === "works" || mode === "photo");
+    if (stage.hidden) return;
+    const t = state.target, m = misses(), done = isDone();
+    const key = mode + ":" + t.id;
+    const before = lastShown.key === key ? lastShown.n : Infinity;
+    let shown;
+    if (mode === "emoji") {
+      shown = done ? t.emoji.length : Math.min(t.emoji.length, 1 + m);
+      stage.innerHTML = `<div class="emoji-row" role="img" aria-label="Emoji užuominos">${t.emoji.map((e, i) =>
+        i < shown ? `<div class="emoji-slot${i >= before ? " new" : ""}">${esc(e)}</div>` : `<div class="emoji-slot hidden">${i + 1}</div>`
+      ).join("")}</div>${extrasHtml()}`;
+    } else if (mode === "works") {
+      shown = done ? t.works.length : Math.min(t.works.length, 1 + m);
+      stage.innerHTML = `<ol class="works">${t.works.map(([title, kind], i) =>
+        i < shown
+          ? `<li class="${i >= before ? "new" : ""}"><span class="w-title">„${esc(title)}“<span class="w-kind">${esc(kind)}</span></span></li>`
+          : `<li class="hidden"><span class="w-title">Atsivers po ${i} ${missesGen(i)}</span></li>`
+      ).join("")}</ol>${extrasHtml()}`;
+    } else {
+      const level = done ? PIXELS.length : Math.min(PIXELS.length, m);
+      shown = level;
+      stage.innerHTML = `<div class="photo-stage"><canvas width="440" height="550" aria-label="Supikseliuota nuotrauka"></canvas>
+        <div><p>${done ? "Visa nuotrauka." : level === PIXELS.length ? "Daugiau ryškiau nebus." : "Su kiekviena klaida nuotrauka ryškėja."}</p>
+        <div class="steps" aria-hidden="true">${Array.from({ length: PIXELS.length + 1 }, (_, i) => `<i class="${i <= level ? "on" : ""}"></i>`).join("")}</div></div></div>${extrasHtml()}`;
+      drawPixels(stage.querySelector("canvas"), t.img, done ? 0 : PIXELS[level] || 0);
+    }
+    lastShown = { key, n: shown };
+  }
+
+  // Draws the portrait at `cols` pixels across (0 = full detail).
+  function drawPixels(canvas, src, cols) {
+    const img = new Image();
+    img.onload = () => {
+      const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      if (!cols) { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, 0, 0, W, H); return; }
+      const rows = Math.round(cols * H / W);
+      const off = document.createElement("canvas"); off.width = cols; off.height = rows;
+      off.getContext("2d").drawImage(img, 0, 0, cols, rows);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, W, H);
+    };
+    img.src = src;
+  }
+
+  function tryItem(g, animate) {
+    const ok = g.id === state.target.id;
+    const li = el("li", "try" + (ok ? " ok" : "") + (animate ? " reveal" : ""));
+    li.appendChild(avatar(g));
+    li.appendChild(el("span", "t-name", esc(g.name)));
+    if (!ok && g.field === state.target.field) li.appendChild(el("span", "t-tag", "ta pati sritis"));
+    return li;
+  }
+
+  // ---------- page ----------
+  function renderTabs() {
+    document.querySelectorAll(".tab").forEach(b => {
+      const m = b.dataset.mode, on = m === mode;
+      b.setAttribute("aria-selected", on);
+      const solved = DAILY.includes(m) && savedDaily(m)?.won;
+      b.innerHTML = esc(MODES[m].label) + (solved ? `<span class="tick" aria-label="atspėta">✓</span>` : "");
+    });
   }
 
   function renderChips() {
@@ -328,43 +437,50 @@
     if (chips.hidden) return;
     const f = endlessFilter(), lv = endlessLevel();
     const count = field => PEOPLE.filter(p => inEndlessPool(p, field, lv)).length;
-    const levels = [["known", "Žinomiausi"], ["all", "Visi, ir sunkesni"]];
+    const levels = [["known", "Tik žinomiausi"], ["all", "Visi"]];
     chips.innerHTML =
-      `<div class="seg" role="group" aria-label="Sunkumas">${levels.map(([k, l]) =>
+      `<div class="seg" role="group" aria-label="Kas gali pasitaikyti">${levels.map(([k, l]) =>
         `<button class="seg-btn${k === lv ? " on" : ""}" data-level="${k}" aria-pressed="${k === lv}">${l}</button>`).join("")}</div>` +
-      `<div class="chip-row">${["all", ...FIELDS].map(x =>
+      `<div class="chip-row">${["all", ...FIELDS].filter(x => x === f || count(x)).map(x =>
         `<button class="chip${x === f ? " on" : ""}" data-f="${esc(x)}" aria-pressed="${x === f}">${x === "all" ? "Visos sritys" : esc(x)}<small>${count(x)}</small></button>`
       ).join("")}</div>`;
   }
 
   function render({ animateLast = false } = {}) {
-    const rows = $("#rows");
-    rows.innerHTML = "";
+    document.body.dataset.mode = mode;
     const gs = state.guesses.map(id => BY_ID[id]).filter(Boolean);
-    gs.slice().reverse().forEach((g, i) => rows.appendChild(row(g, animateLast && i === 0)));
-    $("#board").hidden = !gs.length;
-    $("#legend").hidden = !gs.length;
+    const n = gs.length, done = isDone();
+    const classic = mode === "classic" || mode === "endless";
 
-    const n = gs.length, done = state.won || state.gaveUp;
-    const count = n ? ` · <b>${n}</b> ${guessesWord(n)}` : "";
-    if (mode === "daily") {
-      $("#status-title").textContent = state.won ? "Šiandienos lietuvis atspėtas!" : "Kas šiandien slepiasi?";
-      $("#status-meta").innerHTML = `Litdle <b>#${state.number}</b>${count}`;
-      const y = targetForDay(dayNumber(today) - 1);
-      $("#yesterday").innerHTML = state.number > 1 ? `Vakar buvo: <b>${esc(y.name)}</b>` : "";
+    const rows = $("#rows"), tries = $("#tries");
+    rows.innerHTML = ""; tries.innerHTML = "";
+    if (classic) gs.slice().reverse().forEach((g, i) => rows.appendChild(row(g, animateLast && i === 0)));
+    else gs.slice().reverse().forEach((g, i) => tries.appendChild(tryItem(g, animateLast && i === 0)));
+    $("#board").hidden = !classic || !n;
+    $("#legend").hidden = !classic || !n;
+    tries.hidden = classic || !n;
+
+    const count = n ? `, ${n} ${guessesWord(n)}` : "";
+    if (mode !== "endless") {
+      $("#status-title").textContent = state.won ? "Atspėta!" : MODES[mode].title;
+      $("#status-meta").innerHTML = `Nr. ${state.number}, ${ltDate(today)}${count}`;
+      const y = targetFor(mode, dayNumber(today) - 1);
+      $("#yesterday").innerHTML = state.number > 1 ? `Vakar buvo <b>${esc(y.name)}</b>.` : "";
     } else {
       const f = endlessFilter();
-      $("#status-title").textContent = state.won ? "Atspėta! Nori dar?" : state.gaveUp ? "Kitą kartą pavyks!" : "Atsitiktinis lietuvis";
-      $("#status-meta").innerHTML = `${endlessLevel() === "known" ? "Žinomiausi" : "Visi"} · ${f === "all" ? "visos sritys" : esc(f)}${count}` +
-        (!done && n ? ` · <button class="linkish" id="give-up">Pasiduoti</button>` : "") +
-        (!done && !n ? ` · <button class="linkish" id="skip">Kitas</button>` : "");
+      $("#status-title").textContent = state.won ? "Atspėta! Dar vienas?" : state.gaveUp ? "Kitą kartą pavyks" : "Atsitiktinis lietuvis";
+      $("#status-meta").innerHTML = `${endlessLevel() === "known" ? "Tik žinomiausi" : "Visi"}, ${f === "all" ? "visos sritys" : esc(f)}${count}.` +
+        (!done && n ? ` <button class="linkish" id="give-up">Pasiduoti</button>` : "") +
+        (!done && !n ? ` <button class="linkish" id="skip">Kitas</button>` : "");
       $("#yesterday").textContent = "";
     }
+    renderTabs();
     renderChips();
-    $("#guess-form").hidden = done;
     renderHints();
+    renderStage();
+    $("#guess-form").hidden = done;
     clearTimeout(render.winTimer);
-    if (done) render.winTimer = setTimeout(renderWin, animateLast ? 7 * 120 + 450 : 0);
+    if (done) render.winTimer = setTimeout(renderWin, animateLast ? (classic ? 7 * 100 + 450 : 350) : 0);
     else { $("#win").hidden = true; clearInterval(countdownTimer); }
   }
 
@@ -372,33 +488,32 @@
   function renderWin() {
     const t = state.target, n = state.guesses.length, w = $("#win");
     const title = state.won
-      ? (n === 1 ? "Iš pirmo karto! Neįtikėtina!" : `Atspėjai per ${n} ${guessesWordAcc(n)}!`)
+      ? (n === 1 ? "Iš pirmo karto." : `Atspėjai per ${n} ${guessesWordAcc(n)}.`)
       : "Teisingas atsakymas";
-    const sub = [t.field, `${t.born}${t.died ? "–" + t.died : ""}`, t.place].filter(Boolean).join(" · ");
+    const sub = [t.field, `${t.born}${t.died ? "–" + t.died : ""}`, t.place].filter(Boolean).join(", ");
     const wiki = `https://lt.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(t.name)}`;
     const cr = t.credit;
-    w.className = "win" + (state.won ? "" : " lost");
+    const next = DAILY.find(m => m !== mode && !savedDaily(m)?.won);
     w.innerHTML = `
-      <div class="sash" aria-hidden="true"></div>
       <h2>${title}</h2>
       <div class="who"></div>
-      <p class="clue">„${esc(t.clue)}“</p>
+      <p class="clue">${esc(t.clue)}</p>
       <div class="actions">
-        ${mode === "daily" ? `<button class="btn" id="share">Dalintis rezultatu</button>` : `<button class="btn" id="next">Kitas lietuvis</button>`}
-        ${mode === "daily" ? `<button class="btn ghost" id="to-endless">Žaisti begalinį</button>` : ""}
-        <a class="btn ghost" href="${wiki}" target="_blank" rel="noopener">Vikipedija</a>
+        ${mode !== "endless" ? `<button class="btn small" id="share">Dalintis rezultatu</button>` : `<button class="btn small" id="next">Kitas lietuvis</button>`}
+        ${mode !== "endless" ? `<button class="btn small ghost" id="to-next">${next ? `Toliau: ${MODES[next].label}` : "Žaisti begalinį"}</button>` : ""}
+        <a class="btn small ghost" href="${wiki}" target="_blank" rel="noopener">Vikipedijoje</a>
       </div>
-      ${cr ? `<p class="photo-credit">Nuotr.: <a href="${esc(cr.page)}" target="_blank" rel="noopener">${esc(cr.author)}</a>, ${esc(cr.license)}</p>` : ""}
-      ${mode === "daily" ? `<div class="countdown">Kitas dienos lietuvis po<b id="cd">--:--:--</b></div>` : ""}`;
+      ${cr ? `<p class="photo-credit">Nuotrauka: <a href="${esc(cr.page)}" target="_blank" rel="noopener">${esc(cr.author)}</a>, ${esc(cr.license)}</p>` : ""}
+      ${mode !== "endless" ? `<p class="countdown">Kitas galvosūkis po<b id="cd">--:--:--</b></p>` : ""}`;
     const who = w.querySelector(".who");
     who.appendChild(avatar(t));
     who.appendChild(el("div", null, `<b>${esc(t.name)}</b><span>${esc(sub)}</span>`));
     w.hidden = false;
     $("#share")?.addEventListener("click", doShare);
-    $("#next")?.addEventListener("click", () => { startNewEndless(); $("#guess-input").focus(); });
-    $("#to-endless")?.addEventListener("click", () => setMode("endless"));
+    $("#next")?.addEventListener("click", () => { startNewEndless(); input.focus(); });
+    $("#to-next")?.addEventListener("click", () => { setMode(next || "endless"); scrollTo({ top: 0 }); });
     clearInterval(countdownTimer);
-    if (mode === "daily") { tick(); countdownTimer = setInterval(tick, 1000); }
+    if (mode !== "endless") { tick(); countdownTimer = setInterval(tick, 1000); }
   }
   function tick() {
     const p = vilniusParts();
@@ -409,16 +524,21 @@
   }
 
   function shareText() {
-    const sq = { ok: "🟩", part: "🟧", no: "🟥" };
-    const lines = state.guesses.map(id => {
-      const c = compare(BY_ID[id], state.target);
-      const born = c.born === "ok" ? "🟩" : c.dir === "up" ? "⬆️" : "⬇️";
-      return [sq[c.gender], sq[c.field], sq[c.roles], born, sq[c.place], sq[c.status]].join("");
-    });
-    const shown = lines.length > 8 ? [...lines.slice(0, 7), `… +${lines.length - 8}`, lines[lines.length - 1]] : lines;
-    const n = state.guesses.length;
-    const hints = Object.keys(HINT_AT).filter(h => n >= HINT_AT[h]).length;
-    return `Litdle #${state.number} 🇱🇹\nAtspėjau per ${n} ${guessesWordAcc(n)}${hints ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${location.origin}${location.pathname}`;
+    const n = state.guesses.length, url = `${location.origin}${location.pathname}`;
+    if (mode === "classic") {
+      const sq = { ok: "🟩", part: "🟨", no: "⬜" };
+      const lines = state.guesses.map(id => {
+        const c = compare(BY_ID[id], state.target);
+        const born = c.born === "ok" ? "🟩" : c.dir === "up" ? "⬆️" : "⬇️";
+        return [sq[c.gender], sq[c.field], sq[c.roles], born, sq[c.place], sq[c.status]].join("");
+      });
+      const shown = lines.length > 8 ? [...lines.slice(0, 7), `… +${lines.length - 8}`, lines[lines.length - 1]] : lines;
+      const hints = Object.keys(HINT_AT).filter(h => n >= HINT_AT[h]).length;
+      return `Litdle #${state.number}\nAtspėjau per ${n} ${guessesWordAcc(n)}${hints ? "" : " be užuominų"}\n\n${shown.join("\n")}\n\n${url}`;
+    }
+    const marks = state.guesses.map(id => id === state.target.id ? "🟩" : "⬜");
+    const line = marks.length > 12 ? [...marks.slice(0, 10), "…", marks[marks.length - 1]].join("") : marks.join("");
+    return `${MODES[mode].share} #${state.number}\nAtspėjau per ${n} ${guessesWordAcc(n)}\n${line}\n\n${url}`;
   }
   async function doShare() {
     const text = shareText();
@@ -426,7 +546,7 @@
       try { await navigator.share({ text }); return; }
       catch (e) { if (e && e.name === "AbortError") return; /* share sheet unavailable: copy instead */ }
     }
-    try { await navigator.clipboard.writeText(text); toast("Nukopijuota! Įklijuok draugams."); }
+    try { await navigator.clipboard.writeText(text); toast("Nukopijuota. Įklijuok draugams."); }
     catch { toast("Nepavyko nukopijuoti."); }
   }
 
@@ -436,31 +556,14 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
-  function confetti() {
-    if (reducedMotion()) return;
-    const box = $("#confetti"), colors = ["#fdb913", "#2c9f5d", "#c1272d", "#f3f1e7"];
-    for (let i = 0; i < 90; i++) {
-      const c = el("i");
-      c.style.left = `${Math.random() * 100}vw`;
-      c.style.background = colors[i % colors.length];
-      c.style.setProperty("--dx", `${(Math.random() - .5) * 220}px`);
-      c.style.setProperty("--rot", `${Math.random() * 900 - 450}deg`);
-      c.style.animationDuration = `${1.8 + Math.random() * 1.6}s`;
-      c.style.animationDelay = `${Math.random() * .4}s`;
-      box.appendChild(c);
-    }
-    setTimeout(() => { box.innerHTML = ""; }, 4200);
-  }
-
   // ---------- guessing ----------
   function submitGuess(p) {
-    if (!p || state.won || state.gaveUp) return;
+    if (!p || isDone()) return;
     if (state.guesses.includes(p.id)) { toast("Šį asmenį jau spėjai."); return; }
     state.guesses.push(p.id);
     if (p.id === state.target.id) {
       state.won = true;
-      if (mode === "daily") recordDailyWin(); else recordEndless(true);
-      setTimeout(confetti, 7 * 120 + 300);
+      if (mode === "endless") recordEndless(true); else recordDailyWin();
     }
     saveState();
     input.value = ""; closeSuggest();
@@ -488,7 +591,7 @@
       .slice(0, 8)
       .map(x => x.p);
   }
-  // Bold the typed part of the name (accent-insensitive).
+  // Underline the typed part of the name (accent-insensitive).
   function highlightName(name, q) {
     const nq = norm(q.trim());
     const i = nq ? norm(name).indexOf(nq) : -1;
@@ -504,7 +607,7 @@
       const li = el("li");
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", i === active);
-      li.appendChild(avatar(p));
+      li.appendChild(avatar(p, "avatar", mode !== "photo")); // in the photo puzzle, faces in the list would give it away
       li.appendChild(el("div", null, `<div class="s-name">${highlightName(p.name, input.value)}</div><div class="s-sub">${esc(p.field)}</div>`));
       li.onmousedown = e => { e.preventDefault(); submitGuess(p); };
       list.appendChild(li);
@@ -537,13 +640,11 @@
   // ---------- modes, hints, dialogs ----------
   function setMode(m) {
     mode = m;
-    document.querySelectorAll(".mode").forEach(b => {
-      const on = b.dataset.mode === m; b.classList.toggle("active", on); b.setAttribute("aria-selected", on);
-    });
     clearInterval(countdownTimer);
+    input.value = ""; closeSuggest();
     loadState(); render();
   }
-  document.querySelectorAll(".mode").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode); });
   document.querySelectorAll(".hint").forEach(b => b.onclick = () => {
     state.hint = state.hint === b.dataset.hint ? null : b.dataset.hint;
     saveState(); renderHints();
@@ -552,7 +653,7 @@
     const seg = e.target.closest(".seg-btn");
     if (seg) {
       if (seg.dataset.level === endlessLevel()) return;
-      if (state.guesses.length && !state.won && !state.gaveUp) recordEndless(false);
+      if (state.guesses.length && !isDone()) recordEndless(false);
       store.set("endlessLevel", seg.dataset.level);
       startNewEndless();
       toast(seg.dataset.level === "known" ? "Tik žinomiausi lietuviai" : "Visi lietuviai, ir mažiau žinomi");
@@ -561,7 +662,7 @@
     const chip = e.target.closest(".chip");
     if (chip) {
       if (chip.dataset.f === endlessFilter()) return;
-      if (state.guesses.length && !state.won && !state.gaveUp) recordEndless(false);
+      if (state.guesses.length && !isDone()) recordEndless(false);
       store.set("endlessFilter", chip.dataset.f);
       startNewEndless();
       toast(chip.dataset.f === "all" ? "Naujas lietuvis iš visų sričių" : `Naujas lietuvis: ${chip.dataset.f}`);
@@ -571,6 +672,7 @@
       startNewEndless();
     }
   });
+  $(".brand").onclick = e => { e.preventDefault(); setMode("classic"); };
   $("#btn-help").onclick = () => $("#dlg-help").showModal();
   $("#btn-stats").onclick = () => { renderStats(); $("#dlg-stats").showModal(); };
   $("#btn-credits").onclick = () => {
@@ -579,14 +681,14 @@
       PEOPLE.filter(p => p.credit).sort((a, b) => a.name.localeCompare(b.name, "lt")).forEach(p => {
         const li = el("li");
         li.appendChild(avatar(p));
-        li.appendChild(el("div", null, `<b>${esc(p.name)}</b><br><a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${esc(p.credit.author)}</a> · ${esc(p.credit.license)}`));
+        li.appendChild(el("div", null, `<b>${esc(p.name)}</b><br><a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${esc(p.credit.author)}</a>, ${esc(p.credit.license)}`));
         ul.appendChild(li);
       });
     }
     $("#dlg-credits").showModal();
   };
   document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
-  $("#count").textContent = `${PEOPLE.length} ${plural(PEOPLE.length, "asmenybė", "asmenybės", "asmenybių")} duomenų bazėje`;
+  $("#count").textContent = `Duomenų bazėje ${PEOPLE.length} ${plural(PEOPLE.length, "asmenybė", "asmenybės", "asmenybių")}.`;
 
   // ---------- start ----------
   loadState();
