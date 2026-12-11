@@ -1,9 +1,11 @@
 # Publishes the game to GitHub Pages, and once a week refreshes its data.
 #
-# - Every push to the default branch: deploy the site as it is.
+# - Every push to the default branch: run the tests, then deploy the site as it is.
 # - Every Monday (and when started by hand from the Actions tab): rebuild js/data.js and
 #   js/schedule.js from Wikidata and Wikipedia, download any portraits still missing, extend the
-#   daily schedules, commit the result, then deploy.
+#   daily schedules, check the data, commit the result, then test and deploy.
+#   The rebuild stops (and nothing is committed or deployed) if Wikipedia gives a new warning that
+#   isn't in scripts/accepted_issues.json: the run's summary lists it. See the README.
 #
 # One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Site
@@ -32,6 +34,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Rebuild data, schedules and portraits
         run: |
           set -o pipefail
@@ -42,13 +47,15 @@ jobs:
           {
             echo "### Data rebuild"
             echo '```'
-            grep -E "wrote|schedule:|CHECK|WORK|MISSING|INCOMPLETE|image skipped" build.log || echo "(no output)"
+            grep -E "wrote|schedule:|accepted|STOP|CHECK|WORK|MISSING|INCOMPLETE|image skipped|--accept" build.log || echo "(no output)"
             echo '```'
             echo "Portraits: $(ls img | wc -l)"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the new data
+        run: node --test tests/*.test.mjs
       - name: Commit changes
         run: |
-          git add js img scripts/views.json
+          git add js img scripts/views.json scripts/accepted_issues.json
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           new=$(git diff --cached --name-only --diff-filter=A -- img | wc -l)
           git config user.name "github-actions[bot]"
@@ -56,10 +63,37 @@ jobs:
           git commit -m "Weekly data rebuild ($new new portraits)"
           git push
 
+  # The data checks and the browser tests (tests/), on the code that is about to be deployed.
+  test:
+    needs: rebuild
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the branch tip, including the rebuild's commit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Keep the failure traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
+
   # Packaging and deploying are separate jobs (as in GitHub's own Pages template): if the deploy hits
   # a passing GitHub error, "Re-run failed jobs" retries only the deploy, with the package already made.
   package:
-    needs: rebuild
+    needs: test
     if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions:

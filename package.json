@@ -1,0 +1,13 @@
+{
+  "name": "litdle",
+  "private": true,
+  "description": "Tests for the Litdle site. The site itself needs no build step and no dependencies.",
+  "scripts": {
+    "test": "npm run test:data && npm run test:browser",
+    "test:data": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

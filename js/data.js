@@ -2842,7 +2842,7 @@ window.PEOPLE = [
   "emoji": [
    "🥏",
    "🥇",
-   "🥇",
+   "2️⃣",
    "👨‍👦"
   ],
   "credit": {
@@ -7181,7 +7181,7 @@ window.PEOPLE = [
   "region": "Vilniaus",
   "country": "Lietuva",
   "img": "img/Q218186.jpg",
-  "clue": "Didysis kunigaikštis, laimėjęs Žalgirio mūšį; jo valdoma LDK siekė Juodąją jūrą.",
+  "clue": "Valdovas, laimėjęs Žalgirio mūšį; jo valdoma LDK siekė Juodąją jūrą.",
   "aka": [],
   "fame": 97,
   "emoji": [

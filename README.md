@@ -66,12 +66,14 @@ scripts/people.json     ← edit this: lt.wikipedia title, field, roles, clue, e
 scripts/build_data.py   ← fetches Wikidata facts and writes js/data.js
 js/data.js              ← generated, don't edit by hand
 scripts/views.json      ← generated lt.wikipedia page views, used for fame
+scripts/accepted_issues.json ← builder warnings checked by a person and left as they are (see below)
 js/schedule.js          ← generated daily answers for every puzzle, one per day (past days, today and tomorrow never change)
 img/Q….jpg              ← generated portrait crops (+ author/licence in data.js)
 img/icon-*.png          ← app icons (192, 512, maskable 512, apple-touch 180)
 manifest.webmanifest    ← makes the site installable
 sw.js                   ← offline copy of the game (service worker)
 js/prefs.js             ← applies the saved theme and palette before the page paints
+tests/                  ← data checks (*.test.mjs) and browser tests (browser/*.spec.mjs)
 ```
 
 **Fame.** Each person gets a `fame` score from 0 to 100 that mixes two percentiles: how many Wikipedia language editions have an article about them (40%, how known abroad) and how often their lt.wikipedia article was read in the last 60 days (60%, how known at home). The page views live in `scripts/views.json` and each rebuild averages the new numbers with the old, so a week in the news moves someone only part way. Daily answers come from the best-known 65% (`DAILY_FAME_SHARE`), and endless mode's *Žinomiausi* uses the top half.
@@ -79,6 +81,8 @@ js/prefs.js             ← applies the saved theme and palette before the page 
 **Cross-check.** Wikidata is sometimes wrong about Lithuanian birthplaces (it once had Jurga Šeduikytė born in Telšiai instead of Klaipėda). The builder compares each birth year and birthplace with the opening line of the person's lt.wikipedia article and prints `CHECK` lines where they disagree. Fix those with an override in `people.json` (e.g. `"place": "Klaipėda", "region": "Klaipėdos"`); an overridden field is no longer reported.
 
 **Works are checked too.** A work only reaches the game if its title appears in the person's lt.wikipedia article; the rest are printed as `WORK not in article, left out`. Where the article words it differently (it calls Kudirka "Lietuvos himno autorius" rather than naming *Tautiška giesmė*), list the title in `worksChecked` after checking it yourself.
+
+**New warnings stop the build.** `CHECK` and `WORK` lines, and people missing from lt.wikipedia (`MISSING`) or without a birth year or place (`INCOMPLETE`), are warnings. If one appears that isn't in `scripts/accepted_issues.json`, the builder stops with `STOP: … new warning(s)` and writes neither `js/data.js` nor `js/schedule.js`, so a Wikidata edit can't slip a wrong birthplace or work into the game unnoticed. Fix it in `people.json` and run again, or, if the game is right as it is, run with `--accept` to record every current warning as checked. Accepted warnings that stop occurring are dropped from the file, so they'd stop the build again if they came back.
 
 **Quotes come from lt.wikiquote.** For everyone whose Wikidata entry links to a Lithuanian Wikiquote page, the builder takes the numbered quotes on it, skipping sections about the person (*Apie …*), quotes that name them (they'd give it away), and anything shorter than 30 or longer than 220 characters. It keeps up to 12 per person and fetches the pages afresh on every run, so new quotes turn up by themselves. People with at least 3 make the quote pool (19 so far). The quote's source, if the page gives one, only shows after the round. To drop a bad quote, add its opening words to `quotesSkip` in `people.json`. The game picks three quotes per round, the same three for everyone on a given day.
 
@@ -104,10 +108,23 @@ Rebuilding keeps the whole schedule in `js/schedule.js` as it is (dropping only 
 
 `.github/workflows/site.yml` does both:
 
-- **Every push** to `claude/happy-planck-r2bx7r` publishes the site to GitHub Pages (`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `img/`).
-- **Every Monday** (or by hand: Actions → Site → Run workflow) it runs `scripts/build_data.py`, which refreshes facts from Wikidata, downloads portraits still missing from `img/` and extends the schedules. Changes are committed by `github-actions[bot]` and published. The run's summary lists the `CHECK`, `WORK` and `MISSING` lines that need a human look.
+- **Every push** to `claude/happy-planck-r2bx7r` runs the tests and, if they pass, publishes the site to GitHub Pages (`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `img/`).
+- **Every Monday** (or by hand: Actions → Site → Run workflow) it runs `scripts/build_data.py`, which refreshes facts from Wikidata, downloads portraits still missing from `img/` and extends the schedules. If the data checks pass, the changes are committed by `github-actions[bot]`, tested and published. The run's summary lists the warnings; if the builder stopped on a new one, the run fails, nothing changes on the site, and the summary says which warning to look at.
 
 One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## Tests
+
+```
+npm install             # once: the Playwright test runner (uses Chromium; `npx playwright install chromium` if you have none)
+npm test                # everything
+npm run test:data       # data checks only, a second or two, no browser
+npm run test:browser    # plays the game in Chromium against a local copy of the site
+```
+
+The **data checks** (`tests/data.test.mjs`) read `js/data.js` and `js/schedule.js` and fail on: missing or malformed fields, duplicate people, roles with no label, clues that contain the person's surname, portraits without a file or a credit, emoji sets that aren't four different emoji, a schedule that runs out within a year or names someone outside its pool, the same person answering two puzzles on one day or the same puzzle two days running, and files the page or the service worker asks for that don't exist.
+
+The **browser tests** (`tests/browser/`) play every daily puzzle at a fixed date and time, endless mode for every puzzle type and filter, the archive, the settings, the share picture, offline play after one visit, and check that nothing spills sideways on a small phone or in the tiles. Any error in the page's console fails a test.
 
 ## Ideas for later
 - More quotes: the quote pool is only as big as lt.wikiquote. Adding pages there (with sources) grows it automatically.
