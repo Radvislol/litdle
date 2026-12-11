@@ -330,7 +330,21 @@ def confirmed_works(p, text):
 IMG_REFUSED = 0  # consecutive rate-limit refusals; after a few we stop asking this run
 IMG_WAIT_BUDGET = 20 * 60  # seconds this run may spend waiting out image rate limits
 
-def download_thumb(file_name, dest):
+def thumb_urls(files):
+    """Commons file name -> address of a standard-size thumbnail, 50 files per API call."""
+    out = {}
+    for batch in chunks(sorted(set(files))):
+        d = get("https://commons.wikimedia.org/w/api.php", {"action": "query", "prop": "imageinfo", "iiprop": "url",
+                "iiurlwidth": 330, "titles": "|".join("File:" + f for f in batch)})["query"]
+        alias = {x["to"]: x["from"] for x in d.get("normalized", [])}
+        for page in d["pages"]:
+            url = ((page.get("imageinfo") or [{}])[0]).get("thumburl")
+            if url:
+                t = alias.get(page["title"], page["title"])
+                out[t.split(":", 1)[1]] = url
+    return out
+
+def download_thumb(file_name, dest, url):
     """Save a cropped, resized JPEG portrait; skip if it already exists.
     Rate limits are waited out for up to IMG_WAIT_BUDGET in all; after that, three refusals in a row
     leave the rest for the next run."""
@@ -340,11 +354,8 @@ def download_thumb(file_name, dest):
     if IMG_REFUSED >= 3:
         return False
     from PIL import Image, ImageOps
-    # Ask the API for the thumbnail's address: it points at a standard, cached size, which Wikimedia
-    # serves freely, while Special:FilePath redirects are throttled hard.
-    pages = get("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": "File:" + file_name,
-                "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 330})["query"]["pages"]
-    url = ((pages[0].get("imageinfo") or [{}])[0]).get("thumburl")
+    # url comes from thumb_urls(): a standard, cached size, which Wikimedia serves far more freely
+    # than Special:FilePath redirects.
     if not url:
         print("  image skipped:", file_name, "(no such file on Commons)", file=sys.stderr)
         return False
@@ -429,12 +440,14 @@ def main():
         out.append(entry)
     # Portraits: artifact pages may only load their own files, so keep local copies + credits.
     credits = commons_credits([e["img"] for e in out if e["img"] and not e["img"].startswith("img/")])
+    urls = thumb_urls([e["img"] for e in out if e["img"] and not e["img"].startswith("img/")
+                       and not (IMG_DIR / f"{e['id']}.jpg").exists()])
     for e in out:
         f = e["img"]
         if not f or f.startswith("img/"):
             continue
         dest = IMG_DIR / f"{e['id']}.jpg"
-        if download_thumb(f, dest):
+        if download_thumb(f, dest, urls.get(f)):
             e["img"] = f"img/{dest.name}"
             e["credit"] = credits.get(f.replace("_", " ")) or credits.get(f)
         else:
