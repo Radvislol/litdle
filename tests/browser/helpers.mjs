@@ -58,3 +58,22 @@ export async function guess(page, name) {
 }
 
 export const stored = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem("litdle:" + k)), key);
+
+// Switches to a daily puzzle by its step, or to endless mode through the menu.
+export async function go(page, mode) {
+  if (mode === "endless") return menu(page, "#open-endless");
+  await page.locator(`.tab[data-mode=${mode}]`).click();
+}
+
+// Opens the menu and picks an entry (e.g. "#open-archive", "#btn-stats"); without one, leaves the menu open.
+export async function menu(page, entry) {
+  await page.locator("#btn-menu").click();
+  await expect(page.locator("#dlg-menu")).toBeVisible();
+  if (entry) await page.locator(entry).click();
+}
+
+// Opens endless mode's choices.
+export async function endlessOptions(page) {
+  await page.locator("#endless-opts").click();
+  await expect(page.locator("#dlg-endless")).toBeVisible();
+}

@@ -1,9 +1,9 @@
 // Settings, the share picture, and offline play.
-import { test, expect, open, answer, wrongPeople, guess } from "./helpers.mjs";
+import { test, expect, open, answer, wrongPeople, guess, go, menu } from "./helpers.mjs";
 
 test("the colour-blind palette and theme are applied, kept and used in shared text", async ({ page, context }) => {
   await open(page);
-  await page.locator("#btn-settings").click();
+  await menu(page);
   await page.locator("[data-setting=palette] [data-v=contrast]").click();
   await page.locator("[data-setting=theme] [data-v=dark]").click();
   await page.keyboard.press("Escape");
@@ -44,8 +44,8 @@ test("after one visit the game opens and plays offline", async ({ page, context 
   }), { timeout: 30_000 }).toBeGreaterThan(200);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator(".tab")).toHaveCount(6);
-  await page.locator(".tab[data-mode=photo]").click();
+  await expect(page.locator(".tab")).toHaveCount(5);
+  await go(page, "photo");
   const t = await answer(page, "photo");
   await guess(page, t.name);
   await expect(page.locator("#win .who img")).toBeVisible();

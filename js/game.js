@@ -95,6 +95,7 @@
   const guessesWord = n => plural(n, "spėjimas", "spėjimai", "spėjimų");
   const guessesWordAcc = n => plural(n, "spėjimą", "spėjimus", "spėjimų");
   const missesGen = n => plural(n, "klaidos", "klaidų", "klaidų"); // after "po": po 1 klaidos, po 5 klaidų
+  const guessesGen = n => plural(n, "spėjimo", "spėjimų", "spėjimų"); // po 1 spėjimo, po 4 spėjimų
 
   function vilniusParts(d = new Date()) {
     const f = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
@@ -394,49 +395,47 @@
     return r;
   }
 
+  // Classic hints open by themselves after 4, 8 and 12 guesses (the share text counts them as used from then on).
   function renderHints() {
-    const box = $("#hints");
-    box.hidden = kind() !== "classic";
+    const box = $("#hints"), n = state.guesses.length;
+    box.hidden = kind() !== "classic" || isDone() || !n;
     if (box.hidden) return;
-    const n = state.guesses.length, done = isDone();
-    box.querySelectorAll(".hint").forEach(btn => {
-      const at = HINT_AT[btn.dataset.hint], left = at - n;
-      btn.disabled = left > 0 && !done;
-      btn.classList.toggle("open", state.hint === btn.dataset.hint);
-      btn.setAttribute("aria-expanded", state.hint === btn.dataset.hint);
-      btn.querySelector(".hint-sub").textContent = btn.disabled ? `dar ${left} ${guessesWord(left)}` : state.hint === btn.dataset.hint ? "Slėpti" : "Rodyti";
-      btn.querySelector(".hint-bar i").style.width = `${Math.min(100, n / at * 100)}%`;
-    });
-    const text = $("#hint-text"), t = state.target;
-    text.hidden = !state.hint;
-    text.textContent = "";
-    if (state.hint === "clue") text.textContent = t.clue;
-    else if (state.hint === "initials") text.innerHTML = `<code>${esc(maskName(t.name))}</code>`;
-    else if (state.hint === "photo") {
-      if (t.img) {
-        // the photo sharpens a little with every guess after it unlocks
-        const blur = Math.max(4, 16 - (n - HINT_AT.photo) * 2);
+    const t = state.target, names = { clue: "Užuomina", initials: "Inicialai", photo: "Nuotrauka" };
+    const open = Object.keys(HINT_AT).filter(h => n >= HINT_AT[h]);
+    const next = Object.keys(HINT_AT).find(h => n < HINT_AT[h]);
+    box.innerHTML = "";
+    for (const h of open) {
+      const item = el("div", "hint-item" + (n === HINT_AT[h] ? " new" : ""), `<b>${names[h]}</b>`);
+      if (h === "clue") item.appendChild(el("p", null, esc(t.clue)));
+      else if (h === "initials") item.appendChild(el("p", null, `<code>${esc(maskName(t.name))}</code>`));
+      else if (t.img) {
+        // the photo sharpens a little with every guess after it opens
         const fig = el("div", "blur-photo");
-        const img = new Image(); img.alt = "Sulieta nuotrauka"; img.src = t.img; img.style.filter = `blur(${blur}px)`;
+        const img = new Image(); img.alt = "Sulieta nuotrauka"; img.src = t.img;
+        img.style.filter = `blur(${Math.max(4, 16 - (n - HINT_AT.photo) * 2)}px)`;
         fig.appendChild(img);
-        text.appendChild(fig);
-        text.appendChild(el("small", null, "Su kiekvienu spėjimu nuotrauka ryškėja."));
-      } else {
-        text.textContent = `Nuotraukos neturime, tad kita užuomina: gimė ${t.place}${t.region ? ` (${t.region} apskr.)` : ""}.`;
-      }
+        item.appendChild(fig);
+      } else item.appendChild(el("p", null, esc(`Gimė ${t.place}${t.region ? ` (${t.region} apskr.)` : ""}.`)));
+      box.appendChild(item);
+    }
+    if (next) {
+      const left = HINT_AT[next] - n;
+      box.appendChild(el("p", "hint-next", `${open.length ? "Kita užuomina" : "Užuomina"} atsivers po ${open.length || n ? "dar " : ""}${left} ${guessesGen(left)}.`));
     }
   }
 
   // ---------- emoji, works, photo ----------
   let lastShown = { key: null, n: 0 }; // to animate only what has just opened
 
+  // Field and clue for the emoji, works, photo and quote puzzles: what has opened, and when the next one will.
   function extrasHtml() {
     const m = misses(), done = isDone(), t = state.target;
-    const line = (at, label, value) => {
-      const open = done || m >= at;
-      return `<li class="${open ? "open" : ""}">${label}: ${open ? `<b>${esc(value)}</b>` : `atsivers po ${at} ${missesGen(at)}`}</li>`;
-    };
-    return `<ul class="extras">${line(EXTRA_AT.field, "Sritis", t.field)}${line(EXTRA_AT.clue, "Užuomina", t.clue)}</ul>`;
+    const items = [["field", "Sritis", t.field], ["clue", "Užuomina", t.clue]];
+    const open = items.filter(([k]) => done || m >= EXTRA_AT[k]);
+    const next = items.find(([k]) => !done && m < EXTRA_AT[k]);
+    const lines = open.map(([, label, value]) => `<li class="open">${label}: <b>${esc(value)}</b></li>`);
+    if (next && m) lines.push(`<li>${next[1]} atsivers po dar ${EXTRA_AT[next[0]] - m} ${missesGen(EXTRA_AT[next[0]] - m)}.</li>`);
+    return lines.length ? `<ul class="extras">${lines.join("")}</ul>` : "";
   }
 
   function renderStage() {
@@ -507,34 +506,31 @@
 
   // ---------- page ----------
   function renderTabs() {
-    document.querySelectorAll(".tab").forEach(b => {
-      const m = b.dataset.mode, on = m === mode;
+    document.querySelectorAll(".tab").forEach((b, i) => {
+      const m = b.dataset.mode, on = m === mode, solved = !!savedDaily(m)?.won;
       b.setAttribute("aria-selected", on);
-      const solved = DAILY.includes(m) && savedDaily(m)?.won;
-      b.innerHTML = esc(MODES[m].label) + (solved ? `<span class="tick" aria-label="atspėta">✓</span>` : "");
+      b.classList.toggle("solved", solved);
+      b.querySelector(".num").textContent = solved ? "✓" : i + 1;
+      b.setAttribute("aria-label", `${MODES[m].label}${solved ? ", atspėta" : ""}`);
     });
-    // keep the chosen tab in view when the row scrolls sideways on narrow screens
-    const bar = $(".tabs-in"), on = bar.querySelector(".tab[aria-selected=true]");
-    if (on && (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth))
-      bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
   }
 
+  // The choices for endless mode, in their own dialog.
   function renderChips() {
-    const chips = $("#chips");
-    chips.hidden = mode !== "endless";
-    if (chips.hidden) return;
     const f = endlessFilter(), lv = endlessLevel(), kd = endlessKind();
     const count = field => PEOPLE.filter(p => inEndlessPool(p, field, lv)).length;
     const levels = [["known", "Tik žinomiausi"], ["all", "Visi"]];
-    chips.innerHTML =
-      `<div class="chip-row kinds" role="group" aria-label="Galvosūkis">${DAILY.map(k =>
+    $("#chips").innerHTML =
+      `<h3>Galvosūkis</h3><div class="chip-row kinds" role="group" aria-label="Galvosūkis">${DAILY.map(k =>
         `<button class="chip kind${k === kd ? " on" : ""}" data-kind="${k}" aria-pressed="${k === kd}">${MODES[k].label}</button>`).join("")}</div>` +
-      `<div class="seg" role="group" aria-label="Kas gali pasitaikyti">${levels.map(([k, l]) =>
+      `<h3>Kas gali pasitaikyti</h3><div class="seg" role="group" aria-label="Kas gali pasitaikyti">${levels.map(([k, l]) =>
         `<button class="seg-btn${k === lv ? " on" : ""}" data-level="${k}" aria-pressed="${k === lv}">${l}</button>`).join("")}</div>` +
-      `<div class="chip-row">${["all", ...FIELDS].filter(x => x === f || x === "all" || count(x) >= MIN_CHIP).map(x =>
-        `<button class="chip${x === f ? " on" : ""}" data-f="${esc(x)}" aria-pressed="${x === f}">${x === "all" ? "Visos sritys" : esc(x)}<small>${count(x)}</small></button>`
+      `<h3>Sritis</h3><div class="chip-row">${["all", ...FIELDS].filter(x => x === f || x === "all" || count(x) >= MIN_CHIP).map(x =>
+        `<button class="chip${x === f ? " on" : ""}" data-f="${esc(x)}" aria-pressed="${x === f}">${x === "all" ? "Visos" : esc(x)}<small>${count(x)}</small></button>`
       ).join("")}</div>`;
   }
+  const endlessSummary = () => [MODES[endlessKind()].label, endlessLevel() === "known" ? "tik žinomiausi" : "visi",
+    endlessFilter() === "all" ? "visos sritys" : esc(endlessFilter())].join(" · ");
 
   function render({ animateLast = false } = {}) {
     document.body.dataset.mode = mode;
@@ -555,22 +551,15 @@
     $("#status-how").hidden = n > 0 || done; // only until the first guess
     if (mode !== "endless") {
       const past = state.day !== today;
-      $("#status-title").textContent = state.won ? "Atspėta!" : MODES[mode].title;
+      $("#status-title").textContent = MODES[mode].title;
       $("#status-meta").innerHTML = `${past ? "Archyvas: " : ""}Nr. ${state.number}, ${ltDate(state.day)}${count}` +
-        (past ? ` <button class="linkish" id="to-today">Grįžti į šiandieną</button>`
-          : dayNumber(today) > 0 ? ` <button class="linkish" id="open-archive">Ankstesni galvosūkiai</button>` : "");
-      const y = targetFor(mode, dayNumber(today) - 1);
-      $("#yesterday").innerHTML = !past && state.number > 1 ? `Vakar buvo <b>${esc(y.name)}</b>.` : "";
+        (past ? ` · <button class="linkish" id="to-today">Grįžti į šiandieną</button>` : "");
     } else {
-      const f = endlessFilter();
       $("#status-title").textContent = state.won ? "Atspėta! Dar vienas?" : state.gaveUp ? "Kitą kartą pavyks" : classic ? "Atsitiktinis lietuvis" : MODES[kind()].title;
-      $("#status-meta").innerHTML = `${endlessLevel() === "known" ? "Tik žinomiausi" : "Visi"}, ${f === "all" ? "visos sritys" : esc(f)}${count}.` +
-        (!done && n ? ` <button class="linkish" id="give-up">Pasiduoti</button>` : "") +
-        (!done && !n ? ` <button class="linkish" id="skip">Kitas</button>` : "");
-      $("#yesterday").textContent = "";
+      $("#status-meta").innerHTML = `<b>Begalinis:</b> ${endlessSummary()} · <button class="linkish" id="endless-opts">Keisti</button>` +
+        (done ? "" : n ? ` · <button class="linkish" id="give-up">Pasiduoti</button>` : ` · <button class="linkish" id="skip">Kitas</button>`);
     }
     renderTabs();
-    renderChips();
     renderHints();
     renderStage();
     $("#guess-form").hidden = done;
@@ -594,25 +583,26 @@
     const daily = mode !== "endless", past = daily && state.day !== today;
     const next = DAILY.find(m => m !== mode && !savedDaily(m)?.won);
     const older = past && state.number > 1 ? state.number - 2 : null; // day index of the puzzle before this one
-    const onward = past
-      ? `<button class="btn small ghost" id="to-older">${older != null ? `Ankstesnis: Nr. ${older + 1}` : "Grįžti į šiandieną"}</button>`
-      : daily ? `<button class="btn small ghost" id="to-next">${next ? `Toliau: ${MODES[next].label}` : "Žaisti begalinį"}</button>` : "";
+    const btn = (id, label, ghost) => `<button class="btn small${ghost ? " ghost" : ""}" id="${id}">${label}</button>`;
+    const actions = !daily ? btn("next", "Kitas lietuvis")
+      : past ? btn("share", "Dalintis") + btn("to-older", older != null ? `Ankstesnis: Nr. ${older + 1}` : "Grįžti į šiandieną", true)
+      : next ? btn("to-next", `Toliau: ${MODES[next].label} →`) + btn("share", "Dalintis", true)
+      : btn("share", "Dalintis") + btn("to-next", "Žaisti begalinį", true);
+    const y = daily && !past && state.number > 1 ? targetFor(mode, dayNumber(today) - 1) : null;
     w.innerHTML = `
       <h2>${title}</h2>
       ${state.won && daily && !past ? `<p class="streak">${streakText()}</p>` : ""}
       <div class="who"></div>
       <p class="clue">${esc(t.clue)}</p>
-      <div class="actions">
-        ${daily ? `<button class="btn small" id="share">Dalintis</button><button class="btn small ghost" id="share-img" title="Rezultatas paveikslėliu, pvz. „Instagram“ istorijai">Paveikslėlis</button>` : `<button class="btn small" id="next">Kitas lietuvis</button>`}
-        ${onward}
-        <a class="btn small ghost" href="${wiki}" target="_blank" rel="noopener">Vikipedijoje</a>
-      </div>
-      <p class="report"><a href="${reportUrl(t)}" target="_blank" rel="noopener">Pastebėjai klaidą? Pranešk</a></p>
+      <div class="actions">${actions}</div>
+      <p class="win-links">${daily ? `<button class="linkish" id="share-img">Dalintis paveikslėliu</button> · ` : ""}<span class="report"><a href="${reportUrl(t)}" target="_blank" rel="noopener">Pastebėjai klaidą?</a></span></p>
       ${cr ? `<p class="photo-credit">Nuotrauka: <a href="${esc(cr.page)}" target="_blank" rel="noopener">${esc(cr.author)}</a>, ${esc(cr.license)}</p>` : ""}
-      ${daily && !past ? `<p class="countdown">Kitas galvosūkis po<b id="cd">--:--:--</b></p>` : ""}`;
+      ${daily && !past ? `<p class="countdown">Kitas galvosūkis po<b id="cd">--:--:--</b></p>` : ""}
+      ${y ? `<p class="yesterday">Vakar buvo <b>${esc(y.name)}</b>.</p>` : ""}`;
+
     const who = w.querySelector(".who");
     who.appendChild(avatar(t));
-    who.appendChild(el("div", null, `<b>${esc(t.name)}</b><span>${esc(sub)}</span>`));
+    who.appendChild(el("div", null, `<a class="who-name" href="${wiki}" target="_blank" rel="noopener" title="Skaityti Vikipedijoje">${esc(t.name)}<span aria-hidden="true"> ↗</span></a><span>${esc(sub)}</span>`));
     w.hidden = false;
     $("#share")?.addEventListener("click", doShare);
     $("#share-img")?.addEventListener("click", shareImage);
@@ -883,19 +873,22 @@
     scrollTo({ top: 0 });
   });
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode); });
-  document.querySelectorAll(".hint").forEach(b => b.onclick = () => {
-    state.hint = state.hint === b.dataset.hint ? null : b.dataset.hint;
-    saveState(); renderHints();
-  });
   $("#status").addEventListener("click", e => {
-    if (e.target.id === "open-archive") { renderArchive(); $("#dlg-archive").showModal(); return; }
-    if (e.target.id === "to-today") { openDay(null); return; }
+    if (e.target.id === "to-today") openDay(null);
+    else if (e.target.id === "endless-opts") { renderChips(); $("#dlg-endless").showModal(); }
+    else if (e.target.id === "give-up") {
+      state.gaveUp = true; recordEndless(false); saveState(); render();
+      count(`begalinis/${state.kind || "classic"}/pasiduota/${state.target.name}`);
+    } else if (e.target.id === "skip") startNewEndless();
+  });
+  // Changing a choice deals a new person straight away (an unfinished round counts as not solved).
+  $("#chips").addEventListener("click", e => {
     const kb = e.target.closest("[data-kind]");
     if (kb) {
       if (kb.dataset.kind === endlessKind()) return;
       if (state.guesses.length && !isDone()) recordEndless(false);
       store.set("endlessKind", kb.dataset.kind);
-      startNewEndless();
+      startNewEndless(); renderChips();
       return;
     }
     const seg = e.target.closest(".seg-btn");
@@ -903,8 +896,7 @@
       if (seg.dataset.level === endlessLevel()) return;
       if (state.guesses.length && !isDone()) recordEndless(false);
       store.set("endlessLevel", seg.dataset.level);
-      startNewEndless();
-      toast(seg.dataset.level === "known" ? "Tik žinomiausi lietuviai" : "Visi lietuviai, ir mažiau žinomi");
+      startNewEndless(); renderChips();
       return;
     }
     const chip = e.target.closest(".chip");
@@ -912,18 +904,17 @@
       if (chip.dataset.f === endlessFilter()) return;
       if (state.guesses.length && !isDone()) recordEndless(false);
       store.set("endlessFilter", chip.dataset.f);
-      startNewEndless();
-      toast(chip.dataset.f === "all" ? "Naujas lietuvis iš visų sričių" : `Naujas lietuvis: ${chip.dataset.f}`);
-    } else if (e.target.id === "give-up") {
-      state.gaveUp = true; recordEndless(false); saveState(); render();
-      count(`begalinis/${state.kind || "classic"}/pasiduota/${state.target.name}`);
-    } else if (e.target.id === "skip") {
-      startNewEndless();
+      startNewEndless(); renderChips();
     }
   });
   $(".brand").onclick = e => { e.preventDefault(); setMode("classic"); };
   $("#btn-help").onclick = () => $("#dlg-help").showModal();
-  $("#btn-stats").onclick = () => { renderStats(); $("#dlg-stats").showModal(); };
+  // The menu: each entry closes it and opens what it names.
+  const fromMenu = fn => () => { $("#dlg-menu").close(); fn(); };
+  $("#btn-menu").onclick = () => { renderInstall(); $("#open-archive").hidden = dayNumber(today) < 1; $("#dlg-menu").showModal(); };
+  $("#open-endless").onclick = fromMenu(() => { if (mode !== "endless") setMode("endless"); scrollTo({ top: 0 }); });
+  $("#open-archive").onclick = fromMenu(() => { if (mode === "endless") setMode("classic"); renderArchive(); $("#dlg-archive").showModal(); });
+  $("#btn-stats").onclick = fromMenu(() => { renderStats(); $("#dlg-stats").showModal(); });
   $("#btn-credits").onclick = () => {
     const ul = $("#credits");
     if (!ul.children.length) {
@@ -948,19 +939,18 @@
     if (settings.palette === "contrast") r.dataset.palette = "contrast"; else delete r.dataset.palette;
     document.querySelectorAll('meta[name="theme-color"]').forEach(m =>
       m.content = THEME_COLOUR[settings.theme] || THEME_COLOUR[m.media.includes("dark") ? "dark" : "light"]);
-    document.querySelectorAll("#dlg-settings [data-setting]").forEach(grp => grp.querySelectorAll(".seg-btn").forEach(b => {
+    document.querySelectorAll("#dlg-menu [data-setting]").forEach(grp => grp.querySelectorAll(".seg-btn").forEach(b => {
       const on = b.dataset.v === settings[grp.dataset.setting];
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     }));
   }
-  $("#dlg-settings").addEventListener("click", e => {
+  $("#dlg-menu").addEventListener("click", e => {
     const b = e.target.closest(".seg-btn"), grp = b?.closest("[data-setting]");
     if (!grp) return;
     settings[grp.dataset.setting] = b.dataset.v;
     store.set("settings", settings);
     applySettings();
   });
-  $("#btn-settings").onclick = () => { renderInstall(); $("#dlg-settings").showModal(); };
 
   // ---------- install and offline ----------
   // Browsers that support it offer "install" through beforeinstallprompt; iPhone and iPad need Safari's
@@ -970,8 +960,7 @@
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   function renderInstall() {
     const can = !!installPrompt && !standalone();
-    $("#btn-install").hidden = !can || store.get("installDismissed", false);
-    $("#btn-install-2").hidden = !can;
+    $("#btn-install").hidden = !can;
     $("#install-text").textContent = standalone() ? "Litdle jau įdiegta. Žaisti galima ir be interneto."
       : can ? "Įdiek Litdle kaip programėlę: ji atsidarys be naršyklės juostų ir veiks be interneto."
       : isIOS() ? "iPhone ar iPad: „Safari“ spausk „Bendrinti“, tada „Į pradžios ekraną“. Žaidimas veiks ir be interneto."
@@ -981,13 +970,11 @@
     if (!installPrompt) return;
     installPrompt.prompt();
     const choice = await installPrompt.userChoice.catch(() => null);
-    if (choice?.outcome !== "accepted") store.set("installDismissed", true); // stop offering it in the masthead
     installPrompt = null; renderInstall();
   }
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; renderInstall(); });
   addEventListener("appinstalled", () => { installPrompt = null; renderInstall(); toast("Litdle įdiegta."); });
   $("#btn-install").onclick = install;
-  $("#btn-install-2").onclick = install;
   if ("serviceWorker" in navigator && isSecureContext)
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* not allowed here, e.g. inside an embed */ }));
   addEventListener("offline", () => toast("Nėra interneto, bet žaisti galima."));

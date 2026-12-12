@@ -1,22 +1,22 @@
 // The five daily puzzles: guessing, hints, winning, ticks, sharing.
-import { test, expect, open, answer, wrongPeople, guess, stored } from "./helpers.mjs";
+import { test, expect, open, answer, wrongPeople, guess, stored, go } from "./helpers.mjs";
 
-test("classic: tiles for each guess, hints unlock, a win is saved and shared", async ({ page, context }) => {
+test("classic: tiles for each guess, hints open by themselves, a win is saved and shared", async ({ page, context }) => {
   await open(page);
   const t = await answer(page, "classic");
   const wrong = await wrongPeople(page, 4);
   for (const p of wrong) await guess(page, p.name);
   await expect(page.locator("#rows .row")).toHaveCount(4);
   await expect(page.locator("#rows .row").first().locator(".cell")).toHaveCount(7);
-  await expect(page.locator(".hint[data-hint=clue]")).toBeEnabled();
-  await expect(page.locator(".hint[data-hint=initials]")).toBeDisabled();
-  await page.locator(".hint[data-hint=clue]").click();
-  await expect(page.locator("#hint-text")).toHaveText(t.clue);
+  // the first hint has opened by itself, and the page says when the next one will
+  await expect(page.locator("#hints .hint-item")).toHaveCount(1);
+  await expect(page.locator("#hints .hint-item p")).toHaveText(t.clue);
+  await expect(page.locator("#hints .hint-next")).toHaveText("Kita užuomina atsivers po dar 4 spėjimų.");
 
   await guess(page, t.name);
   await expect(page.locator("#win")).toBeVisible();
   await expect(page.locator("#win h2")).toHaveText("Atspėjai per 5 spėjimus.");
-  await expect(page.locator('.tab[data-mode=classic] .tick')).toBeVisible();
+  await expect(page.locator('.tab[data-mode=classic] ')).toHaveClass(/solved/);
   const stats = await stored(page, "stats");
   expect(stats.won).toBe(1);
   expect(stats.dist["5"]).toBe(1);
@@ -40,7 +40,7 @@ test("classic: tiles for each guess, hints unlock, a win is saved and shared", a
 for (const [mode, selector] of [["emoji", ".emoji-slot:not(.hidden)"], ["works", ".works li:not(.hidden)"], ["quote", ".quotes blockquote"]]) {
   test(`${mode}: one clue at first, one more per miss, then a win`, async ({ page }) => {
     await open(page);
-    await page.locator(`.tab[data-mode=${mode}]`).click();
+    await go(page, mode);
     const t = await answer(page, mode);
     await expect(page.locator(selector)).toHaveCount(1);
     const wrong = await wrongPeople(page, 2);
@@ -50,14 +50,14 @@ for (const [mode, selector] of [["emoji", ".emoji-slot:not(.hidden)"], ["works",
     await expect(page.locator(".tries .try")).toHaveCount(2);
     await guess(page, t.name);
     await expect(page.locator("#win")).toBeVisible();
-    await expect(page.locator(`.tab[data-mode=${mode}] .tick`)).toBeVisible();
+    await expect(page.locator(`.tab[data-mode=${mode}]`)).toHaveClass(/solved/);
     expect((await stored(page, "stats:" + mode)).won).toBe(1);
   });
 }
 
 test("photo: the portrait sharpens with each miss and faces are hidden in suggestions", async ({ page }) => {
   await open(page);
-  await page.locator(".tab[data-mode=photo]").click();
+  await go(page, "photo");
   const t = await answer(page, "photo");
   await expect(page.locator(".photo-stage .steps i.on")).toHaveCount(1);
   await page.locator("#guess-input").fill(t.name.slice(0, 3));
@@ -72,7 +72,7 @@ test("photo: the portrait sharpens with each miss and faces are hidden in sugges
 
 test("after a win, the next button goes to the next unsolved puzzle", async ({ page }) => {
   await open(page);
-  await page.locator(".tab[data-mode=emoji]").click();
+  await go(page, "emoji");
   await guess(page, (await answer(page, "emoji")).name);
   await page.locator("#to-next").click();
   await expect(page.locator(".tab[aria-selected=true]")).toHaveAttribute("data-mode", "classic");

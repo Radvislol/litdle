@@ -38,22 +38,19 @@
   <div class="wrap bar-in">
     <a class="brand" href="#" aria-label="Litdle"><span class="flag" aria-hidden="true"></span>Litdle</a>
     <div class="bar-tools">
-      <button class="tool" id="btn-help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M11 16.5h2v2h-2zM12 5.5a3.6 3.6 0 0 0-3.6 3.6h2a1.6 1.6 0 1 1 2.4 1.4c-1.2.7-1.8 1.4-1.8 3v.5h2V14c0-.9.3-1.2 1.1-1.7A3.6 3.6 0 0 0 12 5.5z"/></svg><span>Taisyklės</span></button>
-      <button class="tool" id="btn-install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg><span>Įdiegti</span></button>
-      <button class="tool" id="btn-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20h3.5V11H4zm6.25 0h3.5V4h-3.5zM16.5 20H20v-6h-3.5z"/></svg><span>Statistika</span></button>
-      <button class="tool" id="btn-settings" aria-label="Nustatymai"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button>
+      <button class="tool" id="btn-help" aria-label="Kaip žaisti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M11 16.5h2v2h-2zM12 5.5a3.6 3.6 0 0 0-3.6 3.6h2a1.6 1.6 0 1 1 2.4 1.4c-1.2.7-1.8 1.4-1.8 3v.5h2V14c0-.9.3-1.2 1.1-1.7A3.6 3.6 0 0 0 12 5.5z"/></svg><span>Taisyklės</span></button>
+      <button class="tool" id="btn-menu" aria-label="Meniu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span>Meniu</span></button>
     </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Žaidimai">
-  <div class="wrap tabs-in" role="tablist">
-    <button role="tab" class="tab" data-mode="classic">Klasika</button>
-    <button role="tab" class="tab" data-mode="emoji">Emoji</button>
-    <button role="tab" class="tab" data-mode="works">Kūriniai</button>
-    <button role="tab" class="tab" data-mode="photo">Nuotrauka</button>
-    <button role="tab" class="tab" data-mode="quote">Citata</button>
-    <button role="tab" class="tab" data-mode="endless">Begalinis</button>
+<nav class="steps" aria-label="Šiandienos galvosūkiai">
+  <div class="wrap steps-in" role="tablist">
+    <button role="tab" class="tab" data-mode="classic"><i class="num">1</i><span>Klasika</span></button>
+    <button role="tab" class="tab" data-mode="emoji"><i class="num">2</i><span>Emoji</span></button>
+    <button role="tab" class="tab" data-mode="works"><i class="num">3</i><span>Kūriniai</span></button>
+    <button role="tab" class="tab" data-mode="photo"><i class="num">4</i><span>Nuotrauka</span></button>
+    <button role="tab" class="tab" data-mode="quote"><i class="num">5</i><span>Citata</span></button>
   </div>
 </nav>
 
@@ -62,14 +59,6 @@
     <h1 id="status-title">Kas šiandien slepiasi?</h1>
     <p class="how" id="status-how"></p>
     <p class="meta" id="status-meta"></p>
-    <div class="controls" id="chips" hidden></div>
-  </section>
-
-  <section class="hints" id="hints" hidden>
-    <button class="hint" data-hint="clue" disabled><b>Užuomina</b><span class="hint-sub"></span><i class="hint-bar"><i></i></i></button>
-    <button class="hint" data-hint="initials" disabled><b>Inicialai</b><span class="hint-sub"></span><i class="hint-bar"><i></i></i></button>
-    <button class="hint" data-hint="photo" disabled><b>Nuotrauka</b><span class="hint-sub"></span><i class="hint-bar"><i></i></i></button>
-    <div class="hint-text" id="hint-text" hidden></div>
   </section>
 
   <section class="stage" id="stage" hidden></section>
@@ -78,10 +67,12 @@
     <div class="search">
       <input id="guess-input" type="text" placeholder="Rašyk vardą ar pavardę" aria-label="Spėjimas"
              role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" spellcheck="false">
+      <button type="submit" class="go" aria-label="Spėti"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></button>
       <ul id="suggestions" role="listbox" hidden></ul>
     </div>
-    <button type="submit" class="btn">Spėti</button>
   </form>
+
+  <section class="hints" id="hints" aria-live="polite" hidden></section>
 
   <section class="win" id="win" hidden></section>
 
@@ -98,42 +89,33 @@
     <span><i class="sw ok"></i>sutampa</span>
     <span><i class="sw part"></i>iš dalies</span>
     <span><i class="sw no"></i>nesutampa</span>
-    <span>↑ daugiau: ieškomas asmuo vyresnis</span>
-    <span>↓ mažiau: jaunesnis</span>
+    <span>↑ ieškomas vyresnis, ↓ jaunesnis</span>
   </p>
-
-  <p class="yesterday" id="yesterday"></p>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>Duomenys iš <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ir lietuviškos Vikipedijos, nuotraukos iš <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (<button class="linkish" id="btn-credits">autoriai ir licencijos</button>), citatos iš <a href="https://lt.wikiquote.org" target="_blank" rel="noopener">Vikicitatų</a> (CC BY-SA).</p>
-    <p id="count"></p>
-    <p>Radai klaidą? <a href="https://github.com/radvislol/litdle/issues/new?template=klaida.yml" target="_blank" rel="noopener">Pranešk</a>.<span id="privacy" hidden> Lankomumą skaičiuoja <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, be slapukų ir be asmeninių duomenų.</span></p>
+    <p>Duomenys iš <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ir lietuviškos Vikipedijos, nuotraukos iš <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (<button class="linkish" id="btn-credits">autoriai ir licencijos</button>), citatos iš <a href="https://lt.wikiquote.org" target="_blank" rel="noopener">Vikicitatų</a> (CC BY-SA).<span id="privacy" hidden> Lankomumą skaičiuoja <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, be slapukų ir be asmeninių duomenų.</span></p>
   </div>
 </footer>
 
 <dialog id="dlg-help" class="dlg">
   <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
   <h2 tabindex="-1" autofocus>Kaip žaisti</h2>
-  <p>Kasdien penki galvosūkiai apie žinomus lietuvius: politikus, dainininkus, sportininkus, aktorius, rašytojus ir istorines asmenybes. Spėjimų kiek nori, bet kuo mažiau, tuo geriau. Nauji galvosūkiai kasdien vidurnaktį Lietuvos laiku.</p>
-  <h3>Klasika</h3>
-  <p>Po kiekvieno spėjimo matai, kiek jis artimas atsakymui:</p>
+  <p>Kasdien penki galvosūkiai apie žinomus lietuvius. Rašyk vardą ir rinkis iš sąrašo. Spėjimų kiek nori, bet kuo mažiau, tuo geriau.</p>
+  <h3>1. Klasika</h3>
+  <p>Langeliai parodo, kuo spėtas asmuo panašus į ieškomą:</p>
   <div class="legend-demo">
     <div class="cell ok">Sutampa</div><div class="cell part">Iš dalies</div><div class="cell no">Nesutampa</div><div class="cell no"><b>62 m.</b><span class="dir">↑ daugiau</span></div>
   </div>
   <ul class="rules">
-    <li><b>Veikla</b> iš dalies, kai sutampa bent viena profesija ar pareigos.</li>
-    <li><b>Amžius</b>: „↑&nbsp;daugiau“ reiškia, kad ieškomas asmuo vyresnis, „↓&nbsp;mažiau“ – jaunesnis. Iš dalies, kai skirtumas iki 5 metų. Mirusiems rodoma, kiek metų jiems būtų dabar.</li>
-    <li><b>Gimtinė</b> iš dalies, kai ta pati apskritis arba ta pati užsienio šalis.</li>
+    <li><b>Amžius</b>: ↑ – ieškomas asmuo vyresnis, ↓ – jaunesnis. Iš dalies, kai skirtumas iki 5 metų.</li>
+    <li><b>Veikla</b> iš dalies, kai sutampa bent viena profesija; <b>gimtinė</b>, kai ta pati apskritis ar užsienio šalis.</li>
   </ul>
-  <p>Po 4 spėjimų gali pažiūrėti užuominą, po 8 – inicialus, po 12 – sulietą nuotrauką.</p>
-  <h3>Emoji, Kūriniai, Nuotrauka, Citata</h3>
-  <p>Iš pradžių matai vieną emoji, vieną kūrinį, vieną citatą arba stipriai supikseliuotą nuotrauką. Po kiekvieno klaidingo spėjimo atsiveria daugiau. Po 5 klaidų parodoma sritis, po 8 – užuomina.</p>
-  <h3>Begalinis</h3>
-  <p>Bet kuris iš penkių galvosūkių, tik be galo. Gali rinktis galvosūkį, sritį ir ar spėti tik žinomiausius.</p>
-  <h3>Archyvas</h3>
-  <p>Praleidai dieną? Paspausk „Ankstesni galvosūkiai“ po pavadinimu. Archyvo galvosūkiai serijos ir statistikos nekeičia.</p>
+  <h3>2–5. Emoji, kūriniai, nuotrauka, citata</h3>
+  <p>Kiekviena klaida atveria daugiau: dar vieną emoji, kūrinį ar citatą, arba ryškesnę nuotrauką.</p>
+  <p class="muted small">Užstrigus užuominos atsiveria pačios. Nauji galvosūkiai kasdien vidurnaktį Lietuvos laiku. Begalinis režimas, praleistos dienos ir statistika yra meniu.</p>
+  <form method="dialog"><button class="btn wide">Žaisti</button></form>
 </dialog>
 
 <dialog id="dlg-stats" class="dlg">
@@ -146,9 +128,15 @@
   <div class="muted" id="stats-endless"></div>
 </dialog>
 
-<dialog id="dlg-settings" class="dlg">
+<dialog id="dlg-menu" class="dlg">
   <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
-  <h2 tabindex="-1" autofocus>Nustatymai</h2>
+  <h2 tabindex="-1" autofocus>Meniu</h2>
+  <div class="menu-list">
+    <button class="menu-item" id="open-endless"><b>Begalinis režimas</b><span>Spėk kiek nori, galima rinktis sritį</span></button>
+    <button class="menu-item" id="open-archive"><b>Ankstesni galvosūkiai</b><span>Sužaisk praleistas dienas</span></button>
+    <button class="menu-item" id="btn-stats"><b>Statistika</b><span>Serijos ir rezultatai</span></button>
+    <a class="menu-item" href="https://github.com/radvislol/litdle/issues/new?template=klaida.yml" target="_blank" rel="noopener"><b>Pranešti apie klaidą</b><span>Neteisinga data, vieta ar užuomina</span></a>
+  </div>
   <h3>Tema</h3>
   <div class="seg" role="group" aria-label="Tema" data-setting="theme">
     <button class="seg-btn" data-v="auto">Auto</button><button class="seg-btn" data-v="light">Šviesi</button><button class="seg-btn" data-v="dark">Tamsi</button>
@@ -157,11 +145,19 @@
   <div class="seg" role="group" aria-label="Spalvos" data-setting="palette">
     <button class="seg-btn" data-v="normal">Žalia–geltona</button><button class="seg-btn" data-v="contrast">Oranžinė–mėlyna</button>
   </div>
-  <p class="muted small">„Auto“ tema seka įrenginio nustatymus. Oranžinė–mėlyna lengviau skiriama, jei sunku atskirti žalią nuo raudonos. Langeliuose tada atsiranda ir ženklai: ✓ sutampa, ≈ iš dalies.</p>
   <div class="palette-demo" aria-hidden="true"><div class="cell ok">Sutampa</div><div class="cell part">Iš dalies</div><div class="cell no">Nesutampa</div></div>
+  <p class="muted small">Oranžinė–mėlyna lengviau skiriama, jei sunku atskirti žalią nuo raudonos.</p>
   <h3>Programėlė</h3>
   <p id="install-text" class="small"></p>
-  <button class="btn small" id="btn-install-2" hidden>Įdiegti Litdle</button>
+  <button class="btn small" id="btn-install" hidden>Įdiegti Litdle</button>
+  <p class="muted small" id="count"></p>
+</dialog>
+
+<dialog id="dlg-endless" class="dlg">
+  <form method="dialog"><button class="close" aria-label="Uždaryti">×</button></form>
+  <h2 tabindex="-1" autofocus>Begalinis režimas</h2>
+  <div class="controls" id="chips"></div>
+  <form method="dialog"><button class="btn wide">Žaisti</button></form>
 </dialog>
 
 <dialog id="dlg-archive" class="dlg">

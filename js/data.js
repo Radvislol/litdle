@@ -756,7 +756,7 @@ window.PEOPLE = [
    "1️⃣"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AS.Darius.jpg"
   }
@@ -786,7 +786,7 @@ window.PEOPLE = [
    "2️⃣"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AS.Girenas.jpg"
   }
@@ -3213,7 +3213,7 @@ window.PEOPLE = [
    "🗳️"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "GFDL",
    "page": "https://commons.wikimedia.org/wiki/File%3AAgn%C4%97_Bilotait%C4%97%2C_portretas.jpg"
   }
@@ -3977,7 +3977,7 @@ window.PEOPLE = [
    "✍️"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AVincasMPutinas.jpg"
   },
@@ -4172,7 +4172,7 @@ window.PEOPLE = [
    "📜"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AV.Kreve.jpg"
   },
@@ -4516,7 +4516,7 @@ window.PEOPLE = [
    "😈"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "CC BY 3.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AAntanas-Zmuidzinavicius-1954-01-namie.jpg"
   }
@@ -6335,7 +6335,7 @@ window.PEOPLE = [
   "aka": [],
   "fame": 51,
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AKazimieras_B%C5%ABga.jpg"
   }
@@ -6366,7 +6366,7 @@ window.PEOPLE = [
    "📝"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AJonas_Jablonskis.jpg"
   },
@@ -6601,7 +6601,7 @@ window.PEOPLE = [
   "aka": [],
   "fame": 18,
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3ANuotrauka._Kazys_Pak%C5%A1tas.jpg"
   }
@@ -7237,7 +7237,7 @@ window.PEOPLE = [
    "🇵🇱"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AJogaila_of_Lithuania.Image_from_around_1475-1480.jpg"
   }
@@ -7390,7 +7390,7 @@ window.PEOPLE = [
    "⛓️"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AKiejstut.JPG"
   }
@@ -7475,7 +7475,7 @@ window.PEOPLE = [
    "✡️"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "CC BY 4.0",
    "page": "https://commons.wikimedia.org/wiki/File%3AOna_%C5%A0imait%C4%97%2C_Vilnius_University_Librarian%2C_Righteous_Among_the_Nations.png"
   }
@@ -7601,7 +7601,7 @@ window.PEOPLE = [
   "aka": [],
   "fame": 22,
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File%3AAntanas_Mackevi%C4%8Dius_%28cropped%29.jpeg"
   }
@@ -8666,7 +8666,7 @@ window.PEOPLE = [
    "🏰"
   ],
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AJuozas_Gruodis.jpg"
   }
@@ -8794,7 +8794,7 @@ window.PEOPLE = [
   "aka": [],
   "fame": 19,
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File%3AUn%C4%97_Babickait%C4%97_in_1939.jpeg"
   }
@@ -9626,7 +9626,7 @@ window.PEOPLE = [
   "aka": [],
   "fame": 40,
   "credit": {
-   "author": "Unknown authorUnknown author",
+   "author": "nežinomas",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File%3AM._Martinaitis_1985.png"
   },

@@ -1,5 +1,5 @@
 // Link previews, the mistake report link and (optional) visitor counts.
-import { test, expect, open, answer, wrongPeople, guess } from "./helpers.mjs";
+import { test, expect, open, answer, wrongPeople, guess, go, menu } from "./helpers.mjs";
 
 test("the page has a link preview whose picture is served", async ({ page, request }) => {
   await open(page);
@@ -52,13 +52,13 @@ test("with a GoatCounter code, starting and solving today's puzzles is counted, 
 
   for (const p of await wrongPeople(page, 3)) await guess(page, p.name);
   await guess(page, (await answer(page, "classic")).name);
-  await page.locator(".tab[data-mode=emoji]").click();
+  await go(page, "emoji");
   await guess(page, (await answer(page, "emoji")).name);
-  await page.locator(".tab[data-mode=endless]").click();
+  await go(page, "endless");
   await guess(page, await page.evaluate(() => PEOPLE.find(p => p.id === JSON.parse(localStorage.getItem("litdle:endless")).target).name));
   if (n > 1) {
-    await page.locator(".tab[data-mode=classic]").click();
-    await page.locator("#open-archive").click();
+    await go(page, "classic");
+    await menu(page, "#open-archive");
     await page.locator('#archive button[data-n="0"]').click();
     await guess(page, await page.evaluate(() => PEOPLE.find(p => p.id === SCHEDULE.ids[0]).name));
   }

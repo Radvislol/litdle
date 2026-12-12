@@ -55,7 +55,8 @@ test("clues don't give the surname away", () => {
 test("portraits exist and have a credit", () => {
   assert.deepEqual(problems(PEOPLE.filter(p => p.img), p =>
     !/^img\/Q\d+\.jpg$/.test(p.img) ? `path ${p.img}` : !exists(p.img) ? "file missing" :
-    !(p.credit?.page && p.credit?.license) ? "no credit" : null), []);
+    !(p.credit?.page && p.credit?.license) ? "no credit" :
+    /^(.{4,}?)\s*\1$/.test(p.credit.author) ? `doubled author "${p.credit.author}"` : null), []);
 });
 
 test("emoji, works and quotes are well formed", () => {

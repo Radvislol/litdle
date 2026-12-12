@@ -6,18 +6,17 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no server. Open 
 
 ## How to play
 
-There are five daily puzzles, each with its own hidden person; new ones arrive at midnight Lithuanian time. Everyone gets the same puzzles on the same day.
+There are five daily puzzles, numbered 1–5 across the top of the page, each with its own hidden person; new ones arrive at midnight Lithuanian time. Everyone gets the same puzzles on the same day. Everything else (endless mode, earlier days, stats, theme, installing, reporting a mistake) is in the **Meniu** at the top right, so the page itself only shows the puzzle.
 
-| Tab | What you see | What opens up as you miss |
+| Puzzle | What you see | What opens up as you miss |
 |---|---|---|
 | **Klasika** | a grid of tiles comparing your guess with the answer (below) | a clue after 4 guesses, initials after 8, a blurred photo after 12 |
 | **Emoji** | one of four emoji describing the person | another emoji with each miss |
 | **Kūriniai** | one of the person's famous works (book, song, film, play…) | another work with each miss |
 | **Nuotrauka** | the portrait at 6 pixels across | a sharper portrait with each miss |
 | **Citata** | one thing the person said or wrote (from lt.wikiquote) | another quote with each miss, three in all |
-| **Begalinis** | any of the five puzzles, as many rounds as you like | |
 
-In the emoji, works, photo and quote puzzles the person's field shows after 5 misses and the written clue after 8, and a wrong guess from the same field is marked *ta pati sritis*.
+In the emoji, works, photo and quote puzzles the person's field shows after 5 misses and the written clue after 8 (a line under the puzzle says when the next one comes), and a wrong guess from the same field is marked *ta pati sritis*.
 
 In **Klasika**, a row of tiles flips open after each guess:
 
@@ -30,12 +29,12 @@ In **Klasika**, a row of tiles flips open after each guess:
 | **Gimtinė** (birthplace, with county) | same place | same county (or same foreign country) | different |
 | **Statusas** (alive / deceased) | same | – | different |
 
-Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a written **clue** unlocks, after 8 the **initials** (`A_____ S______`), and after 12 a **blurred photo** that sharpens with every further guess.
+Guesses are unlimited; the goal is to need as few as possible. Hints open by themselves under the input: after 4 guesses a written **clue**, after 8 the **initials** (`A_____ S______`), and after 12 a **blurred photo** that sharpens with every further guess. A line says how many guesses until the next one. A result shared without reaching the first hint says *be užuominų*.
 
 ### Features
-- **Daily puzzles** with a puzzle number, countdown, yesterday's answer and a tick on each tab you've solved. After a win, a button takes you to the next unsolved puzzle. No two puzzles share a person on the same day.
-- **Endless mode** for every puzzle type. It deals from a shuffled deck (crypto RNG): everyone comes up once before anyone repeats, and today's daily answer for that puzzle is never dealt. You can choose the puzzle, a difficulty (*Žinomiausi*, the best-known half, or *Visi*, everyone) and a field (Sportas, Muzika, Politika…), skip a person or give up. Each puzzle type keeps its own endless stats.
-- **Archive** (*Ankstesni galvosūkiai* under the title): replay any earlier day of the puzzle you're on. Archive games are saved separately, never change streaks or stats, and share as `Litdle #4 (archyvas)`.
+- **Daily puzzles** with a puzzle number, countdown, yesterday's answer and a green tick on each step you've solved. After a win, *Toliau* takes you to the next unsolved puzzle, and after the fifth, to endless mode. No two puzzles share a person on the same day.
+- **Endless mode** (Meniu → *Begalinis režimas*) for every puzzle type. It deals from a shuffled deck (crypto RNG): everyone comes up once before anyone repeats, and today's daily answer for that puzzle is never dealt. A line under the title shows the current choices; *Keisti* opens them: the puzzle, a difficulty (*Tik žinomiausi*, the best-known half, or *Visi*, everyone) and a field (Sportas, Muzika, Politika…). You can also skip a person or give up. Each puzzle type keeps its own endless stats.
+- **Archive** (Meniu → *Ankstesni galvosūkiai*): replay any earlier day of the puzzle you're on. Archive games are saved separately, never change streaks or stats, and share as `Litdle #4 (archyvas)`.
 - **Share button** that copies an emoji grid without spoilers:
   ```
   Litdle #12
@@ -47,10 +46,10 @@ Guesses are unlimited; the goal is to need as few as possible. After 4 guesses a
   🟩🟩🟩🟩🟩🟩
   ```
   The other puzzles share one line, e.g. `Litdle Emoji #12` and `⬜⬜🟩`.
-- **Share as a picture** (*Paveikslėlis*): the same grid drawn as a square-or-taller 1080 px PNG in the site's newspaper style, for Instagram stories or Messenger. Phones open the share sheet with the image; computers download it.
-- **Installs like an app and works offline.** `manifest.webmanifest` makes it installable (an *Įdiegti* button appears where the browser offers it; the settings explain Safari's *Į pradžios ekraną* on iPhone). `sw.js` keeps a copy of the game: pages and scripts come from the network when it answers within 4 seconds and from the cache otherwise, and after the first visit every portrait is cached in the background, so all puzzles work without a connection.
-- **Settings** (gear icon): theme (auto, light, dark) and a colour-blind palette that swaps green and yellow for orange and blue, adds ✓ and ≈ marks to the tiles, and uses 🟧🟦 in shared results. Each tile also carries a hidden "sutampa / iš dalies / nesutampa" label for screen readers.
-- **Stats** for every puzzle: wins, average guesses, streaks, guess distribution (kept in `localStorage`).
+- **Share as a picture** (*Dalintis paveikslėliu*, under the share button): the same grid drawn as a square-or-taller 1080 px PNG in the site's newspaper style, for Instagram stories or Messenger. Phones open the share sheet with the image; computers download it.
+- **Installs like an app and works offline.** `manifest.webmanifest` makes it installable (the menu has an *Įdiegti* button where the browser offers it, and explains Safari's *Į pradžios ekraną* on iPhone). `sw.js` keeps a copy of the game: pages and scripts come from the network when it answers within 4 seconds and from the cache otherwise, and after the first visit every portrait is cached in the background, so all puzzles work without a connection.
+- **Settings** (in the menu): theme (auto, light, dark) and a colour-blind palette that swaps green and yellow for orange and blue, adds ✓ and ≈ marks to the tiles, and uses 🟧🟦 in shared results. Each tile also carries a hidden "sutampa / iš dalies / nesutampa" label for screen readers.
+- **Stats** (in the menu) for every puzzle: wins, average guesses, streaks, guess distribution (kept in `localStorage`).
 - **Diacritic-insensitive search** that highlights the match: `sarunas` finds *Šarūnas*, and aliases work (`Donatas Montvydas` → Donny Montell).
 - **Portraits** stored locally in `img/` (240×300 JPEG crops from Wikimedia Commons), with an author and licence credit for every photo.
 - **Phone layout:** each guess becomes a compact card (portrait and name, then 6 labelled tiles), so there's no sideways scrolling.
@@ -136,7 +135,7 @@ A puzzle with many starts but few `atspeta`, or mostly `11+`, had an answer that
 
 ### Mistake reports
 
-The answer card and the footer link to a short GitHub form (`.github/ISSUE_TEMPLATE/klaida.yml`) with the person and the puzzle already filled in. Reports arrive as issues in this repository, and GitHub emails you about each one. Players need a GitHub account to send one.
+The answer card and the menu link to a short GitHub form (`.github/ISSUE_TEMPLATE/klaida.yml`) with the person and the puzzle already filled in. Reports arrive as issues in this repository, and GitHub emails you about each one. Players need a GitHub account to send one.
 
 ### Your own domain
 

@@ -227,7 +227,14 @@ def commons_credits(files):
                          "license": val("LicenseShortName") or "žr. Commons",
                          "page": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_"))}
         cache.update(out); CREDITS_CACHE.parent.mkdir(exist_ok=True); CREDITS_CACHE.write_text(json.dumps(cache))
-    return out
+    return {f: {**c, "author": clean_author(c["author"])} for f, c in out.items()}
+
+def clean_author(a):
+    """Commons' Artist field, readable: its "Unknown author" template often comes out twice in a row."""
+    a = re.sub(r"\s+", " ", a).strip()
+    m = re.fullmatch(r"(.{4,}?)\s*\1", a)
+    if m: a = m.group(1)
+    return "nežinomas" if re.fullmatch(r"(?i)unknown( author)?|anonymous|autor nieznany", a) else a
 
 def intros(titles):
     """lt.wikipedia intro text per title (cached), used to cross-check Wikidata facts."""
